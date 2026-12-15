@@ -281,7 +281,23 @@
   function closeMenus() {
     Array.prototype.forEach.call(document.querySelectorAll('.menu.open'), function (m) {
       m.classList.remove('open');
+      m.classList.remove('up');
+      var card = m.closest('.book-card');
+      if (card) card.classList.remove('menu-open');
     });
+  }
+
+  /* 菜单贴着卡片底部，空间不够时向上弹出，避免被视口裁掉 */
+  function openMenu(menu, card) {
+    closeMenus();
+    menu.classList.add('open');
+    card.classList.add('menu-open');
+    var trigger = menu.parentNode.querySelector('[data-act="menu"]');
+    if (!trigger) return;
+    var rect = trigger.getBoundingClientRect();
+    var need = menu.offsetHeight + 14;
+    var below = window.innerHeight - rect.bottom;
+    if (below < need && rect.top > need) menu.classList.add('up');
   }
 
   el.shelf.addEventListener('click', function (e) {
@@ -303,8 +319,8 @@
     if (act === 'menu') {
       var menu = actEl.parentNode.querySelector('.menu');
       var wasOpen = menu.classList.contains('open');
-      closeMenus();
-      if (!wasOpen) menu.classList.add('open');
+      if (wasOpen) closeMenus();
+      else openMenu(menu, card);
       e.stopPropagation();
       return;
     }
