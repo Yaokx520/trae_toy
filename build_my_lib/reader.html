@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小馆 · 正在打开</title>
+<script>
+  /* 兼容旧链接：reader.html?book=xxx&page=n → index.html#/read/xxx/p/n */
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var id = p.get('book') || '';
+    var page = p.get('page') || '';
+    var hash = id ? '#/read/' + encodeURIComponent(id) + (page ? '/p/' + page : '') : '#/';
+    location.replace('index.html' + hash);
+  })();
+</script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:40px;color:#5F564B">
+  正在打开阅读器…如果页面没有自动跳转，请<a href="index.html">返回书架</a>。
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小馆 · build_my_lib 使用说明书</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Source Han Serif SC", "Noto Serif SC", "SimSun", "Songti SC", serif;
+    color: #1F1B16;
+    font-size: 10.5pt;
+    line-height: 1.85;
+    background: #fff;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 18mm 18mm 15mm;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page::after {
+    content: attr(data-page);
+    position: absolute; right: 18mm; bottom: 8mm;
+    font-size: 8pt; color: #948A7C; letter-spacing: .1em;
+  }
+
+  /* 封面 */
+  .cover { background: #F7F3EA; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .seal {
+    width: 62px; height: 62px; border-radius: 14px;
+    background: #A8352A; color: #FFF9F0;
+    display: grid; place-items: center;
+    font-size: 32px; letter-spacing: 0;
+  }
+  .cover h1 { font-size: 34pt; margin: 26px 0 6px; letter-spacing: .06em; line-height: 1.25; }
+  .cover .sub { font-size: 13pt; color: #5F564B; letter-spacing: .22em; font-family: "Microsoft YaHei", sans-serif; }
+  .cover .line { width: 64px; height: 3px; background: #A8352A; margin: 22px 0; }
+  .cover .intro { font-size: 10.5pt; color: #4A4238; max-width: 128mm; line-height: 1.95; }
+  .cover .meta {
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 8.5pt; color: #948A7C; line-height: 2;
+  }
+  .cover .meta b { color: #1F1B16; font-weight: 600; }
+  .cover .demo-note {
+    border-left: 3px solid #A8352A;
+    padding: 8px 0 8px 14px;
+    margin-top: 28px;
+    font-size: 9.5pt;
+    color: #5F564B;
+    background: rgba(168,53,42,.04);
+  }
+
+  /* 通用排版 */
+  h2 {
+    font-size: 16pt; margin: 0 0 4px; letter-spacing: .04em;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  h2 .num {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: #A8352A; font-size: 12pt; letter-spacing: .08em;
+  }
+  .h-rule { height: 1px; background: #E3DAC9; margin: 10px 0 18px; }
+  h3 { font-size: 11.5pt; margin: 18px 0 6px; letter-spacing: .02em; }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul, ol { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  .muted { color: #6B6157; }
+  .small { font-size: 9pt; }
+  .red { color: #A8352A; }
+  .mono, code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt; background: #F5F0E6; padding: 1px 5px; border-radius: 3px;
+  }
+  kbd {
+    font-family: "Microsoft YaHei", sans-serif; font-size: 8.5pt;
+    border: 1px solid #D8CEBB; border-bottom-width: 2px; border-radius: 4px;
+    padding: 0 5px; background: #FDFBF6; color: #3A332B;
+  }
+
+  /* 步骤 */
+  .steps { counter-reset: step; margin: 6px 0 4px; }
+  .step {
+    position: relative; padding: 0 0 14px 40px;
+    border-left: 1px solid #E3DAC9; margin-left: 12px;
+  }
+  .step:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: -13px; top: 0;
+    width: 25px; height: 25px; border-radius: 50%;
+    background: #A8352A; color: #FFF9F0;
+    display: grid; place-items: center;
+    font-family: "Microsoft YaHei", sans-serif; font-size: 9pt;
+  }
+  .step b { display: block; font-size: 10.5pt; margin-bottom: 1px; }
+  .step p { margin: 0; font-size: 9.6pt; color: #4A4238; }
+
+  /* 卡片 */
+  .cards { display: flex; gap: 10px; margin: 12px 0 16px; }
+  .card {
+    flex: 1; border: 1px solid #E3DAC9; border-radius: 8px;
+    padding: 12px 13px; background: #FDFBF6;
+  }
+  .card h4 { margin: 0 0 4px; font-size: 10.5pt; }
+  .card p { margin: 0; font-size: 9pt; color: #5F564B; line-height: 1.7; }
+  .card .k { color: #A8352A; font-family: "Microsoft YaHei", sans-serif; font-size: 8pt; letter-spacing: .1em; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9.2pt; }
+  th, td { border-bottom: 1px solid #E9E1D2; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { font-family: "Microsoft YaHei", sans-serif; font-size: 8.6pt; color: #6B6157; font-weight: 600; background: #FBF8F1; }
+  td code { background: transparent; padding: 0; color: #3A5A6E; }
+
+  /* 界面示意 */
+  .mock {
+    border: 1px solid #DCD3C2; border-radius: 10px; overflow: hidden;
+    margin: 12px 0 16px; background: #fff;
+  }
+  .mock-bar {
+    background: #F7F3EA; border-bottom: 1px solid #E9E1D2;
+    padding: 6px 10px; display: flex; align-items: center; gap: 8px;
+    font-family: "Microsoft YaHei", sans-serif; font-size: 8pt; color: #6B6157;
+  }
+  .mock-dot { width: 8px; height: 8px; border-radius: 50%; background: #A8352A; }
+  .mock-body { padding: 12px; display: flex; gap: 10px; }
+  .mock-drop {
+    flex: 1; border: 1.5px dashed #C9BCA5; border-radius: 8px;
+    padding: 14px; text-align: center; color: #6B6157; font-size: 9pt;
+    background: #FFFDF8;
+  }
+  .mock-btn {
+    display: inline-block; background: #A8352A; color: #FFF9F0;
+    border-radius: 5px; padding: 2px 9px; font-size: 8.2pt;
+    font-family: "Microsoft YaHei", sans-serif;
+  }
+  .mock-book { width: 58px; }
+  .mock-cover { height: 74px; border-radius: 4px; background: linear-gradient(150deg, #7C5A46, #4A3125); }
+  .mock-title { height: 6px; background: #E3DAC9; border-radius: 3px; margin-top: 6px; }
+  .mock-title.s { width: 60%; }
+
+  .callout {
+    background: #FBF6EC; border: 1px solid #E3DAC9; border-left: 3px solid #A8352A;
+    border-radius: 4px; padding: 10px 13px; font-size: 9.2pt; color: #4A4238;
+    margin: 12px 0;
+  }
+  .callout b { color: #A8352A; }
+  .two-col { display: flex; gap: 16px; }
+  .two-col > div { flex: 1; }
+  .tree { font-family: Consolas, monospace; font-size: 8.4pt; line-height: 1.85; color: #3A332B; }
+  .tree span { color: #948A7C; }
+  .foot-note { font-size: 8.2pt; color: #948A7C; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- 1 封面 -->
+<section class="page cover" data-page="">
+  <div>
+    <div class="seal">馆</div>
+    <h1>小馆</h1>
+    <div class="sub">BUILD MY LIBRARY</div>
+    <div class="line"></div>
+    <p class="intro">
+      一份关于「自己搭建在线图书馆」的说明书：如何把自己的 PDF、Word、文本与表格上传进来，
+      如何给某一页加书签，如何让阅读进度自动记住，
+      以及这些数据究竟存在哪里。
+    </p>
+    <div class="demo-note">
+      这份 PDF 本身就是示例文件——你可以把说明书上传到书架，
+      用最直观的方式走一遍完整的「上传 → 阅读 → 记录」流程。
+    </div>
+  </div>
+  <div class="meta">
+    <b>文档版本</b>　v1.0<br>
+    <b>适用项目</b>　Online_lib / build_my_lib<br>
+    <b>运行形态</b>　纯前端静态页面（无需后端、无需登录）<br>
+    <b>发布日期</b>　2026-12-15
+  </div>
+</section>
+
+<!-- 2 目录与定位 -->
+<section class="page" data-page="02">
+  <h2><span class="num">00</span>写在前面</h2>
+  <div class="h-rule"></div>
+  <p>
+    公共网盘里的书，往往要登录、要会员、要下载客户端；而自己电脑里的 PDF，
+    又常常散落在十几个文件夹里，换一台设备就找不到了。
+  </p>
+  <p>
+    <b>小馆（build_my_lib）</b>想解决的就是这两件小事：把你手上的 PDF、Word、TXT、Excel 拖进浏览器，
+    它们就会变成一座可以随身打开的小图书馆——有封面、有目录、有书签、有进度。
+    没有账号体系，没有服务器，你的书不会离开你的设备。
+  </p>
+  <div class="cards">
+    <div class="card"><span class="k">上传</span><h4>拖进来就行</h4><p>批量拖入 PDF / Word / TXT / Excel，自动读页数或字数、内嵌书名作者，PDF 还会把首页渲染成封面。</p></div>
+    <div class="card"><span class="k">阅读</span><h4>像真的书</h4><p>PDF 单页画布渲染，Word 与表格按文档流排版；键盘翻页、缩放、手机滑动。</p></div>
+    <div class="card"><span class="k">记录</span><h4>书签与进度</h4><p>任意页面加书签、写备注；关掉浏览器再打开，仍停在原处。</p></div>
+  </div>
+
+  <h3>目录</h3>
+  <table>
+    <tr><th style="width:52px">页码</th><th>内容</th></tr>
+    <tr><td>03</td><td>三步上手：上传、阅读、记录</td></tr>
+    <tr><td>04</td><td>示例：把这份说明书加入图书馆</td></tr>
+    <tr><td>05</td><td>阅读器：翻页、缩放与书签</td></tr>
+    <tr><td>06</td><td>阅读进度与书架统计</td></tr>
+    <tr><td>07</td><td>分馆、数据存储与备份迁移</td></tr>
+    <tr><td>08</td><td>部署到自己的网址</td></tr>
+    <tr><td>09</td><td>常见问题与技术架构</td></tr>
+  </table>
+  <p class="foot-note">说明：文中「点击」在触屏设备上等同「轻点」；快捷键在 Windows 与 macOS 下一致。</p>
+</section>
+
+<!-- 3 三步上手 -->
+<section class="page" data-page="03">
+  <h2><span class="num">01</span>三步上手</h2>
+  <div class="h-rule"></div>
+  <p class="muted">不需要注册，不需要安装。打开页面，从第 1 步开始。</p>
+
+  <div class="steps">
+    <div class="step">
+      <b>上传一本书</b>
+      <p>进入首页，把文件直接拖进虚线框；或者点击虚线框、右上角「＋ 上传文件」按钮选择。支持 .pdf、.docx、.txt、.md、.xlsx、.xls、.csv，可一次选多个，导入时逐个解析。</p>
+    </div>
+    <div class="step">
+      <b>确认书目信息</b>
+      <p>导入后会自动生成封面卡片。若书名不理想，点卡片右下角「⋯ → 编辑信息」，修改书名、作者与标签（标签用逗号分隔，用于之后的筛选）。</p>
+    </div>
+    <div class="step">
+      <b>开始阅读与记录</b>
+      <p>点「开始阅读」进入阅读器。翻到想记住的位置，打开右侧「书签」面板，写一句备注并添加；下次打开这本书会直接停在上次的位置。</p>
+    </div>
+  </div>
+
+  <div class="mock">
+    <div class="mock-bar"><span class="mock-dot"></span> 小馆 · 我的在线图书馆 <span style="margin-left:auto">书签 3　⚙　＋ 上传 PDF</span></div>
+    <div class="mock-body">
+      <div class="mock-drop">
+        ⇪　把 PDF 拖到这里，或点击选择文件<br>
+        <span style="font-size:8pt;color:#948A7C">支持批量上传；书籍只保存在本机浏览器</span><br><br>
+        <span class="mock-btn">载入示例：使用说明书</span>
+      </div>
+      <div style="width:58px">
+        <div class="mock-cover"></div>
+        <div class="mock-title"></div>
+        <div class="mock-title s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>关于「书籍不离开设备」</b>　小馆没有任何后端接口。上传动作只是把 PDF 二进制写进浏览器自带的
+    IndexedDB 数据库，刷新、关电脑都不会消失；但清除浏览器数据或换浏览器就会消失，因此请定期导出备份（见第 07 页）。
+  </div>
+</section>
+
+<!-- 4 示例 -->
+<section class="page" data-page="04">
+  <h2><span class="num">02</span>示例：把这份说明书加入书架</h2>
+  <div class="h-rule"></div>
+  <p>为了让第一次使用的人不必先去找一本书，首页提供了一个示例入口，它走的是与「上传本地文件」完全相同的导入管线。</p>
+
+  <h3>方式一：一键载入（推荐先试这个）</h3>
+  <div class="steps">
+    <div class="step"><b>点击虚线框右侧的「载入示例：使用说明书」</b><p>页面会请求 <code>docs/build_my_lib-manual.pdf</code>，也就是你正在读的这份文档。</p></div>
+    <div class="step"><b>等待解析完成</b><p>过程包括：读取页数 → 提取内嵌标题与作者 → 把第一页渲染成封面图。页面上会出现「正在载入示例说明书…」的提示。</p></div>
+    <div class="step"><b>书架出现卡片</b><p>卡片标题为「小馆 · 使用说明书」，标签为「示例 / 说明书」，封面即本文档第一页。</p></div>
+    <div class="step"><b>点「开始阅读」</b><p>进入阅读器后，你可以立刻在第 3 页加一个书签，返回书架就能看到进度条与书签数。</p></div>
+  </div>
+
+  <h3>方式二：当作普通文件上传</h3>
+  <ol>
+    <li>把本文件保存到电脑（从浏览器下载，或直接使用项目里的 <span class="mono">docs/build_my_lib-manual.pdf</span>）。</li>
+    <li>在首页点击虚线框或「＋ 上传 PDF」，选中该文件。</li>
+    <li>解析完成后，同样会在书架生成一张卡片。</li>
+    <li>如果书名显示为文件名，用「⋯ → 编辑信息」改成你喜欢的名字即可。</li>
+  </ol>
+
+  <div class="callout">
+    <b>这套流程对所有支持的文件都适用</b>　不同来源的 PDF 内嵌信息质量差别很大：扫描件通常没有标题、作者，页数也可能很大（首次解析稍慢）。
+    小馆的兜底策略是——内嵌标题优先，其次用文件名清洗（去掉【】[] 等推广后缀，若以《》开头则括号内视为书名、其后视为作者）。
+  </div>
+
+  <p class="foot-note">提示：示例文件也会占用存储空间（约 1 MB 级别）。不想要时，卡片「⋯ → 从书架移除」即可，连同书签与进度一并删除。</p>
+</section>
+
+<!-- 5 阅读器 -->
+<section class="page" data-page="05">
+  <h2><span class="num">03</span>阅读器：翻页、缩放与书签</h2>
+  <div class="h-rule"></div>
+  <p>PDF 走分页画布：PDF.js 把当前页绘制成位图，在任何浏览器里显示效果一致，也不依赖系统的 PDF 阅读器。Word、TXT 与表格走文档流：转换成排版好的 HTML，按滚动位置记录进度，书签记的是百分比而不是页码。</p>
+
+  <h3>翻页</h3>
+  <table>
+    <tr><th style="width:34%">方式</th><th>说明</th></tr>
+    <tr><td>底部 ‹ › 按钮</td><td>上一页 / 下一页，首末页自动禁用</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd> 或 <kbd>PageUp</kbd> <kbd>PageDown</kbd></td><td>键盘翻页，<kbd>空格</kbd> 等同下一页</td></tr>
+    <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>跳到首页 / 末页</td></tr>
+    <tr><td>页码输入框</td><td>输入数字回车，直接跳转</td></tr>
+    <tr><td>左右滑动</td><td>触屏设备上水平滑动翻页</td></tr>
+  </table>
+
+  <h3>缩放</h3>
+  <p>右上角 <kbd>−</kbd> <kbd>＋</kbd> 调整缩放，<b>「适宽」</b>按钮把页面恢复到刚好铺满阅读区。缩放比例的基准是「适宽 = 100%」，范围 50%–300%，翻页或调整窗口大小后保持不变。</p>
+
+  <h3>书签</h3>
+  <div class="two-col">
+    <div>
+      <ul>
+        <li>点右上角「书签」或 <kbd>☰</kbd> 打开右侧面板</li>
+        <li>输入框可写一句备注（可留空），回车即添加</li>
+        <li>面板里点书签跳到对应页，点 <b>✕</b> 删除</li>
+        <li>快捷键 <kbd>B</kbd> 快速给当前页加书签</li>
+      </ul>
+    </div>
+    <div>
+      <div class="mock" style="margin:0">
+        <div class="mock-bar"><span class="mock-dot"></span> 书签面板</div>
+        <div style="padding:10px 12px;font-size:8.6pt;color:#5F564B;font-family:'Microsoft YaHei',sans-serif">
+          给第 12 页写个备注（可选）　<span class="mock-btn">添加</span>
+          <div style="margin-top:10px;border-top:1px solid #E9E1D2;padding-top:8px">
+            <b style="color:#A8352A">P12</b>　这一节的论证方式可以借用<br>
+            <b style="color:#A8352A">P48</b>　第 48 页
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>首页顶部的「书签」按钮则会汇总<b>整个分馆</b>的书签：按时间倒序列出书名、页码与备注，点任意一条可直接跳到那本书的那一页。</p>
+</section>
+
+<!-- 6 进度 -->
+<section class="page" data-page="06">
+  <h2><span class="num">04</span>阅读进度与书架统计</h2>
+  <div class="h-rule"></div>
+  <p>进度不需要手动保存：每次翻页后约 0.45 秒，当前页会写回本地数据库；关闭标签页时也会立即补写一次。</p>
+
+  <h3>进度是怎么算的</h3>
+  <table>
+    <tr><th style="width:30%">字段</th><th>含义</th></tr>
+    <tr><td><code>page</code> / <code>total</code></td><td>当前页 / 总页数</td></tr>
+    <tr><td><code>percent</code></td><td>page ÷ total，四舍五入到整数百分比</td></tr>
+    <tr><td><code>finished</code></td><td>翻到最后一页即视为「已读完」</td></tr>
+    <tr><td><code>updatedAt</code></td><td>最后阅读时间，用于「最近阅读」排序与「继续阅读」入口</td></tr>
+  </table>
+
+  <h3>书架上看得到什么</h3>
+  <ul>
+    <li>每张卡片下方一条进度条，以及「第 12 / 240 页 · 5%」这样的文字；</li>
+    <li>封面左上角的状态角标：未开始 / 在读 / 已读完；</li>
+    <li>首屏统计：藏书册数、在读、已读完、书签数、累计读到的页数；</li>
+    <li>右上角「继续阅读」按钮，一键回到最近在读的那本书。</li>
+  </ul>
+
+  <div class="callout">
+    <b>与「真实读完」的差别</b>　进度按页码线性估算，不区分正文与附录；若你习惯跳读，进度条只代表「翻到过哪一页」，而不是「读了多少内容」。
+    对工具书与诗集这类非线性阅读的材料，建议用书签而不是进度来标记位置。
+  </div>
+
+  <h3>排序与筛选</h3>
+  <p>工具条支持按「最近阅读 / 最近添加 / 阅读进度 / 书名」排序，按标签筛选，或直接搜索书名、作者、标签、文件名；右上角可在网格与列表两种视图间切换。</p>
+</section>
+
+<!-- 7 分馆与数据 -->
+<section class="page" data-page="07">
+  <h2><span class="num">05</span>分馆、数据存储与备份</h2>
+  <div class="h-rule"></div>
+  <h3>分馆</h3>
+  <p>顶栏左侧的下拉框管理分馆：<b>＋</b> 新建（例如「技术书」「睡前小说」），下拉切换。书籍只属于创建时所在的分馆；删除分馆会连同其中的书籍、书签、进度一起删除，因此设置里需要二次确认。</p>
+
+  <h3>数据存在哪里</h3>
+  <p>全部数据保存在当前浏览器的 IndexedDB 中，数据库名为 <code>build_my_lib</code>，共五张表：</p>
+  <table>
+    <tr><th style="width:26%">表</th><th>内容</th></tr>
+    <tr><td><code>libraries</code></td><td>分馆名称、简介、创建与更新时间</td></tr>
+    <tr><td><code>books</code></td><td>书目：书名、作者、标签、格式、页数、封面图、文件大小、是否已附文件</td></tr>
+    <tr><td><code>files</code></td><td>PDF 原文（Blob），按书目 id 关联</td></tr>
+    <tr><td><code>bookmarks</code></td><td>书签：所属书、页码、备注、创建时间</td></tr>
+    <tr><td><code>progress</code></td><td>阅读进度：当前页、总页数、百分比、是否读完</td></tr>
+  </table>
+
+  <h3>备份与迁移</h3>
+  <ol>
+    <li>设置面板 → <b>导出备份（.json）</b>：导出书目、书签与进度。<span class="red">不含 PDF 原文</span>，因此文件很小。</li>
+    <li>在新设备或新浏览器里打开小馆 → 设置 → <b>导入备份</b>，选择刚才的 JSON。</li>
+    <li>缺文件的书会显示「待补传」角标，点「补传 PDF」选中同名文件即可；页数、封面会重新计算，书签与进度原样保留。</li>
+  </ol>
+  <div class="callout">
+    <b>为什么要排除原文</b>　一本 20 MB 的书转成 JSON 会变成近 30 MB 的文本，导入导出都容易卡死；分离「元数据」与「原文」，备份才足够轻，迁移也更可控。
+  </div>
+  <p class="foot-note">注意：不同浏览器的存储互相隔离（Chrome 与 Edge 各存一份）；无痕窗口的数据在关闭窗口后清空。</p>
+</section>
+
+<!-- 8 部署 -->
+<section class="page" data-page="08">
+  <h2><span class="num">06</span>部署到自己的网址</h2>
+  <div class="h-rule"></div>
+  <p>小馆是纯静态项目：一堆 HTML / CSS / JS 加一个本地化的 PDF.js，没有构建步骤，也没有任何服务端接口。因此任何静态托管都能用。</p>
+
+  <h3>目录结构</h3>
+  <div class="tree">
+    build_my_lib/<br>
+    ├── index.html　　<span># 书架页</span><br>
+    ├── reader.html　 <span># 旧链接跳转（阅读器已并入 index.html 的 #/read 视图）</span><br>
+    ├── assets/<br>
+    │　 ├── css/app.css<br>
+    │　 ├── js/ db.js · store.js · pdfdoc.js · formats.js · ui.js · shelf.js · reader.js · app.js<br>
+    │　 └── vendor/ pdfjs · mammoth（Word）· xlsx（表格）<br>
+    └── docs/build_my_lib-manual.pdf　<span># 本说明书，同时是上传示例</span>
+  </div>
+
+  <h3>三种常见做法</h3>
+  <table>
+    <tr><th style="width:28%">场景</th><th>做法</th></tr>
+    <tr><td>放到已有站点</td><td>把 <code>build_my_lib</code> 整个目录拷到站点根目录即可，例如 <code>https://你的域名/build_my_lib/index.html</code>。项目内全部使用相对路径，放子目录无需改代码。</td></tr>
+    <tr><td>独立仓库（如 tushuguan）</td><td>把目录内容推到仓库根目录，开启 GitHub Pages（main 分支根目录），几分钟后即可访问。</td></tr>
+    <tr><td>只在本机用</td><td>在目录里起一个静态服务（如 <span class="mono">npx serve .</span>）再访问 localhost。直接双击 <code>file://</code> 打开会因浏览器安全策略导致 PDF Worker 与数据库受限，不推荐。</td></tr>
+  </table>
+
+  <div class="callout">
+    <b>更新版本时</b>　替换 <code>assets/</code> 与页面文件即可，用户浏览器里的数据存放在 IndexedDB，不会因为换文件而丢失；
+    但请保持数据库名与表结构不变（当前版本 <code>build_my_lib v1</code>）。若未来升级表结构，需要在 <code>db.js</code> 的 <code>onupgradeneeded</code> 中写迁移逻辑。
+  </div>
+</section>
+
+<!-- 9 FAQ 与架构 -->
+<section class="page" data-page="09">
+  <h2><span class="num">07</span>常见问题与技术架构</h2>
+  <div class="h-rule"></div>
+  <h3>常见问题</h3>
+  <table>
+    <tr><th style="width:38%">现象</th><th>处理方式</th></tr>
+    <tr><td>上传后卡片出现，但打开是空白</td><td>多为浏览器拦截了本地 Worker。请通过 http(s) 访问，而不是双击 file:// 打开。</td></tr>
+    <tr><td>书名是一串推广后缀</td><td>「⋯ → 编辑信息」手动改名；内置规则会去掉【】[] 一类后缀，但无法覆盖所有站点的命名习惯。</td></tr>
+    <tr><td>大文件导入很慢</td><td>首次导入需渲染首页封面，扫描版 PDF 尤其慢；导入期间请不要关闭页面。</td></tr>
+    <tr><td>换电脑后书不见了</td><td>正常现象：数据在本机。按第 07 页导出 / 导入备份，再补传 PDF。</td></tr>
+    <tr><td>清理浏览器缓存后全没了</td><td>IndexedDB 会随站点数据被清除，且无法恢复；请定期导出备份。</td></tr>
+  </table>
+
+  <h3>架构与关键实现</h3>
+  <div class="two-col">
+    <div>
+      <p class="small"><b>分层</b><br>
+      <code>db.js</code> 只做 IndexedDB 读写；<code>store.js</code> 提供「分馆 / 书目 / 书签 / 进度 / 备份」语义接口；
+      页面脚本只调用 <code>LibStore</code>，不直接碰表结构。<br><br>
+      <b>PDF 渲染</b><br>
+      <code>pdfdoc.js</code> 封装 PDF.js：读取页数、内嵌元信息、渲染首页封面；阅读器按「适宽比例 × 缩放倍率」计算视图，并以 devicePixelRatio 倍分辨率绘制，保证高分屏清晰。<br><br>
+      <b>可离线</b><br>
+      所有依赖（含 cmaps、标准字体）都在项目内，无 CDN、无外部请求。</p>
+    </div>
+    <div>
+      <div class="mock">
+        <div class="mock-bar"><span class="mock-dot"></span> 数据流</div>
+        <div class="tree" style="padding:12px;font-size:8pt;line-height:2">
+          PDF 文件<br>
+          ↓ pdfdoc.inspect<br>
+          页数 / 标题 / 封面<br>
+          ↓ store.importFile<br>
+          books + files 表<br>
+          ↓ 阅读器翻页<br>
+          progress 表（防抖写入）<br>
+          ↓ 加书签<br>
+          bookmarks 表<br>
+          ↓ 导出<br>
+          backup.json（不含原文）
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>版本</h3>
+  <p class="small muted">小馆 v1.0 · 依赖 PDF.js 3.11.174（Apache-2.0）· 无第三方 UI 框架 · 单页体积约 40 KB（不含 PDF.js）。</p>
+</section>
+
+</body>
+</html>
