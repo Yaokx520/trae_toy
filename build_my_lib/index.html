@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小馆 · 我的在线图书馆</title>
+<meta name="description" content="上传自己的 PDF、Word、TXT、Excel，搭建属于自己的在线图书馆：分馆、书签、阅读进度，数据全部存在本地浏览器。">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-inner">
+    <a class="brand" href="#/" onclick="location.hash='#/';return false;">
+      <span class="brand-mark">馆</span>
+      <span>
+        <span class="brand-name">小馆</span>
+        <span class="brand-sub">Build My Library</span>
+      </span>
+    </a>
+
+    <div class="lib-picker">
+      <select id="libSelect" aria-label="切换分馆"></select>
+      <button class="icon-btn" id="newLibBtn" title="新建分馆" aria-label="新建分馆">＋</button>
+    </div>
+
+    <div class="appbar-actions">
+      <button class="icon-btn" id="themeBtn" title="切换深色 / 浅色" aria-label="切换主题">☾</button>
+      <button class="btn ghost" id="bookmarkBtn" title="全部书签">
+        <span class="btn-text">书签</span>
+        <span class="count-badge" id="bookmarkCount"></span>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="设置" aria-label="设置">⚙</button>
+      <button class="btn primary" id="uploadBtn">
+        <span>＋</span><span class="btn-text">上传文件</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="shelfView">
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="libName">我的图书馆<span class="dot">。</span></h1>
+          <p class="hero-desc" id="libDesc">把想读的书都放进来，慢慢读。</p>
+        </div>
+        <button class="btn" id="resumeBtn" hidden>继续阅读 · <b id="resumeTitle"></b></button>
+      </div>
+      <div class="stat-row">
+        <span class="stat">藏书 <b id="statBooks">0</b> 册</span>
+        <span class="stat muted">在读 <b id="statReading">0</b></span>
+        <span class="stat muted">已读完 <b id="statFinished">0</b></span>
+        <span class="stat muted">书签 <b id="statBookmarks">0</b> 个</span>
+        <span class="stat muted">累计阅读 <b id="statPages">0</b> 页</span>
+      </div>
+    </section>
+
+    <section class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上传文件">
+      <span class="dz-icon">⇪</span>
+      <div>
+        <div class="dz-main">把 PDF / Word / TXT / Excel 拖到这里，或点击选择文件</div>
+        <div class="dz-sub">支持 .pdf .docx .txt .md .xlsx .xls .csv；书籍只保存在本机浏览器（IndexedDB），不会上传到任何服务器</div>
+      </div>
+      <div class="dz-actions">
+        <button class="btn ghost" id="demoBtn">载入示例：使用说明书</button>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索书名、作者或标签…" aria-label="搜索书籍" autocomplete="off">
+      </div>
+      <select id="kindSelect" aria-label="按格式筛选">
+        <option value="">全部格式</option>
+        <option value="pdf">PDF</option>
+        <option value="docx">Word</option>
+        <option value="txt">文本</option>
+        <option value="sheet">表格</option>
+      </select>
+      <select id="tagSelect" aria-label="按标签筛选">
+        <option value="">全部标签</option>
+      </select>
+      <select id="sortSelect" aria-label="排序方式">
+        <option value="recent">最近阅读</option>
+        <option value="added">最近添加</option>
+        <option value="progress">阅读进度</option>
+        <option value="title">书名</option>
+      </select>
+      <div class="segmented" id="viewToggle">
+        <button type="button" data-view="grid" class="active">网格</button>
+        <button type="button" data-view="list">列表</button>
+      </div>
+    </section>
+
+    <section class="shelf grid" id="shelf" aria-label="书架"></section>
+  </main>
+</div>
+
+<!-- ── 阅读器（同页视图，不再跨页面跳转） ── -->
+<section class="reader-view" id="readerView" hidden aria-label="阅读器">
+  <header class="reader-bar">
+    <button class="icon-btn" id="backBtn" title="返回书架（Esc）" aria-label="返回书架">←</button>
+    <div class="reader-title">
+      <strong id="rTitle">加载中…</strong>
+      <span id="rAuthor"></span>
+    </div>
+    <div class="reader-tools">
+      <button class="icon-btn" id="zoomOut" title="缩小" aria-label="缩小">−</button>
+      <span id="zoomLabel" style="font-size:12px;color:var(--ink-3);min-width:42px;text-align:center">100%</span>
+      <button class="icon-btn" id="zoomIn" title="放大" aria-label="放大">＋</button>
+      <button class="btn ghost" id="fitBtn">适宽</button>
+      <button class="btn ghost" id="bmBtn">书签 <span class="count-badge" id="bmCount"></span></button>
+      <button class="icon-btn" id="sideBtn" title="书签面板" aria-label="书签面板">☰</button>
+    </div>
+  </header>
+
+  <div class="reader-main">
+    <div class="reader-stage" id="stage">
+      <div id="stageMsg" class="spinner"></div>
+      <div class="canvas-wrap" id="canvasWrap" hidden><canvas id="canvas"></canvas></div>
+      <div class="flow-wrap" id="flowWrap" hidden></div>
+    </div>
+
+    <aside class="reader-side" id="side" aria-label="书签面板">
+      <div class="reader-side-head">
+        <h4>书签</h4>
+        <button class="icon-btn" id="sideClose" aria-label="关闭面板">✕</button>
+      </div>
+      <div class="reader-side-body">
+        <div class="bm-form">
+          <input id="bmNote" type="text" placeholder="写个备注（可选）" maxlength="80">
+          <button class="btn primary" id="bmAdd">添加</button>
+        </div>
+        <div id="bmList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="reader-foot">
+    <button class="nav-btn" id="prevBtn" title="上一页（←）" aria-label="上一页">‹</button>
+    <div class="reader-progress">
+      <input class="page-input" id="pageInput" value="1" inputmode="numeric" aria-label="跳转到页码">
+      <span class="page-total" id="pageTotal">/ 1</span>
+      <div class="bar"><i id="progFill" style="width:0%"></i></div>
+      <span id="progPct">0%</span>
+    </div>
+    <button class="nav-btn" id="nextBtn" title="下一页（→）" aria-label="下一页">›</button>
+  </footer>
+</section>
+
+<!-- 全部书签 -->
+<aside class="drawer" id="bookmarkDrawer" aria-label="全部书签">
+  <div class="drawer-head">
+    <h3>全部书签</h3>
+    <button class="icon-btn" data-close-drawer="bookmarkDrawer" aria-label="关闭">✕</button>
+  </div>
+  <div class="drawer-body" id="bookmarkList"></div>
+</aside>
+
+<!-- 设置 -->
+<aside class="drawer" id="settingsDrawer" aria-label="设置">
+  <div class="drawer-head">
+    <h3>设置</h3>
+    <button class="icon-btn" data-close-drawer="settingsDrawer" aria-label="关闭">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="field">
+      <label for="setLibName">分馆名称</label>
+      <input type="text" id="setLibName" maxlength="30">
+    </div>
+    <div class="field">
+      <label for="setLibDesc">一句话简介</label>
+      <input type="text" id="setLibDesc" maxlength="80">
+    </div>
+    <div class="field">
+      <button class="btn primary" id="saveLibBtn">保存分馆信息</button>
+      <button class="btn danger" id="deleteLibBtn" style="float:right">删除此分馆</button>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--rule);margin:22px 0">
+    <div class="field">
+      <label>数据备份</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="exportBtn">导出备份（.json）</button>
+        <button class="btn" id="importBtn">导入备份</button>
+      </div>
+      <div class="hint">备份包含书目、书签与阅读进度，<b>不含原文件</b>。换设备后先导入备份，再重新上传同名文件即可自动关联。</div>
+    </div>
+    <div class="field">
+      <label>存储占用</label>
+      <div class="drawer-note" id="storageInfo">读取中…</div>
+      <div class="hint">数据保存在当前浏览器的 IndexedDB 中；清理浏览器数据会一并删除，请定期导出备份。</div>
+    </div>
+    <div class="field">
+      <button class="btn danger" id="resetBtn">清空全部数据</button>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--rule);margin:22px 0">
+    <div class="drawer-note">
+      <b>关于本页</b><br>
+      本页是纯前端静态页面，可直接部署到 GitHub Pages 等任意静态托管；PDF 由本地化的 PDF.js 渲染，Word 用 mammoth、表格用 SheetJS，均不依赖外部 CDN。
+    </div>
+  </div>
+</aside>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<div class="loading-mask" id="loadingMask"><div class="loading-card"><span class="spinner" style="margin:0"></span><span id="loadingText">处理中…</span></div></div>
+
+<input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md,.xlsx,.xls,.csv,application/pdf" multiple hidden>
+<input type="file" id="attachInput" accept=".pdf,.docx,.txt,.md,.xlsx,.xls,.csv,application/pdf" hidden>
+<input type="file" id="backupInput" accept="application/json,.json" hidden>
+
+<script src="assets/vendor/pdfjs/pdf.min.js"></script>
+<script src="assets/vendor/docx/mammoth.browser.min.js"></script>
+<script src="assets/vendor/sheet/xlsx.full.min.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/pdfdoc.js"></script>
+<script src="assets/js/formats.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/shelf.js"></script>
+<script src="assets/js/reader.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
