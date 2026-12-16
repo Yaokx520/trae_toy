@@ -46,6 +46,9 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+/* hidden 必须压过 .screen 等组件的 display，否则未激活页面会覆盖并拦截点击 */
+[hidden] { display: none !important; }
+
 html, body { height: 100%; }
 
 body {
@@ -238,6 +241,7 @@ a { color: var(--cinnabar); }
   box-shadow: inset 0 0 0 1px rgba(140, 118, 84, .25), inset 0 0 40px rgba(120, 98, 66, .10);
 }
 .art-frame svg, .art-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-frame img.portrait-img { object-fit: contain; background: #F5EDDC; }
 .art-caption {
   margin-top: 10px; font-family: var(--font-kai); font-size: 13px;
   color: var(--ink-3); letter-spacing: .1em; line-height: 1.7; min-height: 2.6em;
@@ -409,8 +413,9 @@ a { color: var(--cinnabar); }
 .drawer-mask {
   position: fixed; inset: 0; background: rgba(30, 24, 16, .34);
   z-index: 40; opacity: 0; transition: opacity .25s;
+  pointer-events: none;
 }
-.drawer-mask.open { opacity: 1; }
+.drawer-mask.open { opacity: 1; pointer-events: auto; }
 .drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 41;
   width: min(520px, 94vw);

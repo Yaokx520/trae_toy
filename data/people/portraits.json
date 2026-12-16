@@ -1,0 +1,52 @@
+{
+  "characters": {
+    "libai": {
+      "name": "李白",
+      "companion": "雪团",
+      "companionText": "雪白布偶猫，常驻右肩",
+      "default": "casual",
+      "variants": [
+        { "id": "youth", "label": "少年", "scene": "青莲读书", "src": "assets/characters/libai-youth.jpg" },
+        { "id": "young", "label": "青年", "scene": "仗剑出蜀", "src": "assets/characters/libai-young.jpg" },
+        { "id": "prime", "label": "壮年", "scene": "梁宋漫游", "src": "assets/characters/libai-prime.jpg" },
+        { "id": "elder", "label": "老年", "scene": "青山对月", "src": "assets/characters/libai-elder.jpg" },
+        { "id": "official", "label": "官服", "scene": "供奉翰林", "src": "assets/characters/libai-official.jpg" },
+        { "id": "casual", "label": "常服", "scene": "酒肆闲谈", "src": "assets/characters/libai-casual.jpg" }
+      ]
+    },
+    "dufu": {
+      "name": "杜甫",
+      "companion": "墨卷",
+      "companionText": "五黑犬，乖巧随行",
+      "default": "casual",
+      "variants": [
+        { "id": "youth", "label": "少年", "scene": "巩县读书", "src": "assets/characters/dufu-youth.jpg" },
+        { "id": "young", "label": "青年", "scene": "齐鲁望岳", "src": "assets/characters/dufu-young.jpg" },
+        { "id": "prime", "label": "壮年", "scene": "秦州入蜀", "src": "assets/characters/dufu-prime.jpg" },
+        { "id": "elder", "label": "老年", "scene": "湘江舟中", "src": "assets/characters/dufu-elder.jpg" },
+        { "id": "official", "label": "官服", "scene": "左拾遗", "src": "assets/characters/dufu-official.jpg" },
+        { "id": "casual", "label": "常服", "scene": "草堂春雨", "src": "assets/characters/dufu-casual.jpg" }
+      ]
+    }
+  },
+  "chapters": {
+    "v1c1": { "libai": "youth" },
+    "v1c2": { "libai": "youth" },
+    "v1c3": { "libai": "young" },
+    "v1c4": { "libai": "casual" },
+    "v2c1": { "libai": "casual", "dufu": "young" },
+    "v2c2": { "libai": "official", "dufu": "young" },
+    "v2c3": { "libai": "prime", "dufu": "young" },
+    "v2c4": { "dufu": "young", "libai": "young" },
+    "v2c5": { "libai": "prime" },
+    "v2c6": { "libai": "prime" },
+    "v2c7": { "libai": "young" },
+    "v2c8": { "dufu": "elder", "libai": "elder" },
+    "v3c1": { "dufu": "prime" },
+    "v3c2": { "dufu": "casual" },
+    "v3c3": { "dufu": "elder" },
+    "v3c4": { "libai": "elder" },
+    "v3c5": { "dufu": "elder" },
+    "v4c1": { "libai": "elder", "dufu": "elder" }
+  }
+}

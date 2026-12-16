@@ -96,14 +96,23 @@
   }
 
   function renderArt(ch, pg) {
+    var portrait = Data.portraitForChapter(ch.id, State.get().who);
     var key = artKey(ch, pg);
-    el.artFrame.innerHTML =
-      '<img src="' + ART[key] + '" alt="水墨插画" onerror="this.style.display=\'none\'">';
     var pl = Data.place(ch.place);
+    if (portrait) {
+      el.artFrame.innerHTML =
+        '<img class="portrait-img" src="' + portrait.variant.src + '" alt="' +
+        U.esc(portrait.character.name + ' · ' + portrait.variant.scene + '，' + portrait.character.companionText) + '">';
+    } else {
+      el.artFrame.innerHTML =
+        '<img src="' + ART[key] + '" alt="水墨插画" onerror="this.style.display=\'none\'">';
+    }
     var cap = (pg && pg.caption) || (pl ? pl.poem : '') || '';
     var placeName = pl ? (pl.tang + ' · ' + pl.modern) : '';
     el.artCaption.innerHTML = (cap ? '<span class="art-poem">' + U.esc(cap) + '</span>' : '') +
-      (placeName ? '<br><span class="art-place">' + U.esc(placeName) + '</span>' : '');
+      (placeName ? '<br><span class="art-place">' + U.esc(placeName) + '</span>' : '') +
+      (portrait ? '<br><span class="art-person">' + U.esc(portrait.character.name + ' · ' +
+        portrait.variant.label + '／' + portrait.variant.scene + '　' + portrait.character.companionText) + '</span>' : '');
   }
 
   /* ── 批注 ── */

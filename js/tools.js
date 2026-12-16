@@ -117,6 +117,38 @@
     });
   };
 
+  /* 李杜立绘：同一人物六组场景，可在图鉴内切换 */
+  function portraitBlock(personId) {
+    var set = Data.portraits[personId];
+    if (!set) return '';
+    var first = set.variants.filter(function (v) { return v.id === set.default; })[0] || set.variants[0];
+    return '<section class="portrait-viewer" data-person="' + personId + '">' +
+      '<div class="portrait-stage"><img src="' + first.src + '" alt="' + U.esc(set.name + ' · ' + first.scene) + '"></div>' +
+      '<div class="portrait-caption"><b>' + U.esc(first.label + ' · ' + first.scene) + '</b>' +
+      '<span>' + U.esc(set.companionText) + '</span></div>' +
+      '<div class="tabs portrait-tabs">' + set.variants.map(function (v) {
+        return '<button type="button" data-variant="' + v.id + '"' +
+          (v.id === first.id ? ' class="active"' : '') + '>' + U.esc(v.label) + '</button>';
+      }).join('') + '</div></section>';
+  }
+
+  function bindPortrait(root, personId) {
+    var set = Data.portraits[personId];
+    if (!set) return;
+    U.$$('[data-variant]', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = set.variants.filter(function (x) { return x.id === btn.dataset.variant; })[0];
+        if (!v) return;
+        var img = root.querySelector('.portrait-stage img');
+        if (img) { img.src = v.src; img.alt = set.name + ' · ' + v.scene; }
+        var cap = root.querySelector('.portrait-caption b');
+        if (cap) cap.textContent = v.label + ' · ' + v.scene;
+        U.$$('[data-variant]', root).forEach(function (b) { b.classList.toggle('active', b === btn); });
+        Audio.play('click');
+      });
+    });
+  }
+
   /* ── 人物图鉴 ── */
   T.people = function () {
     var st = State.get();
@@ -153,14 +185,16 @@
               });
             }
             acts.push({ text: '收起', kind: 'primary' });
-            U.modal({
+            var personModal = U.modal({
               title: p.name,
               body: '<p class="meta">' + U.esc([p.alias, p.life].filter(Boolean).join(' · ')) + '</p>' +
+                portraitBlock(p.id) +
                 '<p>' + U.esc(p.brief || '') + '</p>' +
                 (p.quote ? '<div class="verse" style="font-family:var(--font-kai);margin:10px 0">「' + U.esc(p.quote) + '」</div>' : '') +
                 rel,
               actions: acts
             });
+            bindPortrait(personModal.body, p.id);
           });
         });
       }

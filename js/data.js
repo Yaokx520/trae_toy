@@ -14,6 +14,7 @@
     names: 'data/places/names.json',
     geo: 'data/places/geo.json',
     people: 'data/people/people.json',
+    portraits: 'data/people/portraits.json',
     fenghua: 'data/fengwu/fenghua.json',
     anecdotes: 'data/fengwu/anecdotes.json',
     sidequests: 'data/sidequests/sidequests.json',
@@ -35,6 +36,7 @@
     names: [],
     geo: {},
     people: [],
+    portraits: {},
     fenghua: [],
     anecdotes: [],
     sidequests: [],
@@ -91,6 +93,9 @@
       D.people = raw.people.people || [];
       D.people.forEach(function (p) { idx.person[p.id] = p; });
 
+      D.portraits = (raw.portraits && raw.portraits.characters) || {};
+      D.portraitChapters = (raw.portraits && raw.portraits.chapters) || {};
+
       D.fenghua = raw.fenghua.cards || [];
       D.fenghua.forEach(function (c) { idx.fenghua[c.id] = c; });
 
@@ -116,6 +121,16 @@
   D.place = function (id) { return idx.place[id] || null; };
   D.poem = function (id) { return idx.poem[id] || null; };
   D.person = function (id) { return idx.person[id] || null; };
+  D.portraitForChapter = function (chapterId, who) {
+    var rule = D.portraitChapters[chapterId];
+    if (!rule) return null;
+    var personId = rule[who] ? who : Object.keys(rule)[0];
+    var character = D.portraits[personId];
+    if (!character) return null;
+    var variantId = rule[personId] || character.default;
+    var variant = character.variants.filter(function (v) { return v.id === variantId; })[0];
+    return variant ? { personId: personId, character: character, variant: variant } : null;
+  };
   D.realm = function (id) { return idx.realm[id] || null; };
   D.sidequest = function (id) { return idx.sidequest[id] || null; };
   D.dungeon = function (id) { return idx.dungeon[id] || null; };
