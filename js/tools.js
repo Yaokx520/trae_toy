@@ -1,0 +1,452 @@
+/* tools.js — 行囊 / 诗囊 / 图鉴 / 结局 / 书签 / 设置 / 支线与副本 */
+(function (global) {
+  'use strict';
+
+  var T = {};
+
+  function statRow() {
+    var s = State.get().stats;
+    return '' +
+      '<div class="progress-row" style="justify-content:space-between">' +
+      '<span>盘缠 <b>' + s.qian + '</b></span><span>体力 <b>' + s.ti + '</b></span>' +
+      '<span>诗名 <b>' + s.shiming + '</b></span><span>民心 <b>' + s.minxin + '</b></span>' +
+      '<span>豪气 <b>' + s.haoqi + '</b></span><span>见闻 <b>' + s.jianwen + '</b></span>' +
+      '</div>';
+  }
+
+  /* ── 行囊 ── */
+  T.bag = function () {
+    var st = State.get();
+    var rate = Math.round(State.collectRate() * 100);
+    var body = '' +
+      '<div class="entry"><h4>盘缠与行装</h4>' + statRow() + '</div>' +
+      '<div class="entry"><h4>收集进度 <small>' + rate + '%</small></h4>' +
+      '<div class="progress-bar"><i style="width:' + rate + '%"></i></div>' +
+      '<p class="meta">诗章 ' + st.poems.length + '/' + Data.poems.length +
+      '　诗境 ' + st.realms.length + '/' + Data.realms.length +
+      '　风华 ' + st.fenghua.length + '/' + Data.fenghua.length +
+      '　地名 ' + st.places.length + '/' + Data.places.length + '</p></div>' +
+      '<div class="entry"><h4>诗魂</h4>' +
+      (st.souls.length ? '<p>' + st.souls.map(function (s) { return '<span class="tag">' + U.esc(s) + '</span>'; }).join(' ') + '</p>'
+        : '<p class="meta">还没有诗魂入囊。</p>') + '</div>' +
+      '<div class="entry"><h4>物件</h4>' +
+      (st.items.length ? '<p>' + st.items.map(function (s) { return '<span class="tag">' + U.esc(s) + '</span>'; }).join(' ') + '</p>'
+        : '<p class="meta">囊中空空，只有半块胡饼。</p>') + '</div>' +
+      '<div class="entry"><h4>风华卡</h4>' +
+      '<div class="card-grid">' + Data.fenghua.map(function (c) {
+        var got = st.fenghua.indexOf(c.id) >= 0;
+        return '<div class="mini-card' + (got ? '' : ' locked') + '" data-fh="' + c.id + '"><b>' +
+          U.esc(got ? c.name : '未得') + '</b><span>' + U.esc(got ? ((Data.place(c.place) || {}).tang || '') : '盛唐风华') + '</span></div>';
+      }).join('') + '</div></div>' +
+      '<div class="entry"><h4>支线 <small>六条</small></h4>' +
+      Data.sidequests.map(function (s) {
+        var q = st.sidequests[s.id];
+        var stars = q ? (q.done ? 3 : Math.min(3, q.step)) : 0;
+        return '<div class="row"><div class="r-main"><b>' + U.esc(s.name) + '</b>' +
+          '<span>' + (q ? (q.done ? '已完成 · ' : '进行中 ') + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未触发 · 在' + ((Data.place(s.trigger) || {}).tang || '') + '') + '</span></div>' +
+          '<button class="btn small ghost" data-sq="' + s.id + '">' + (q && q.done ? '副本' : '去看看') + '</button></div>';
+      }).join('') + '</div>';
+
+    U.drawer({
+      title: '行囊',
+      content: body,
+      onMount: function (root) {
+        U.$$('[data-fh]', root).forEach(function (c) {
+          c.addEventListener('click', function () {
+            var card = Data.fenghuaCard(c.dataset.fh);
+            if (!card) return;
+            var got = State.get().fenghua.indexOf(card.id) >= 0;
+            U.modal({
+              title: got ? card.name : '盛唐风华',
+              body: got
+                ? '<p>' + U.esc(card.text) + '</p><p class="hint">' + U.esc(card.poem || '') + '</p>'
+                : '<p class="hint">尚未得此风华卡。走得更远些，或到' + U.esc((Data.place(card.place) || {}).tang || '当地') + '看看。</p>',
+              actions: [{ text: '知道了', kind: 'primary' }]
+            });
+          });
+        });
+        U.$$('[data-sq]', root).forEach(function (b) {
+          b.addEventListener('click', function () { T.openSidequest(b.dataset.sq); });
+        });
+      }
+    });
+  };
+
+  /* ── 诗囊 ── */
+  T.poems = function () {
+    var st = State.get();
+    var got = Data.poems.filter(function (p) { return st.poems.indexOf(p.id) >= 0; });
+    var body = '<p class="hint">已得 ' + got.length + ' / ' + Data.poems.length + ' 首。点开看原文与考据。</p>' +
+      '<div class="card-grid" style="margin-top:10px">' +
+      Data.poems.map(function (p) {
+        var has = st.poems.indexOf(p.id) >= 0;
+        return '<div class="mini-card' + (has ? '' : ' locked') + '" data-poem="' + p.id + '">' +
+          '<b>' + U.esc(has ? p.title : '未得') + '</b><span>' + U.esc(has ? p.author : ((Data.place(p.place) || {}).tang || '')) + '</span></div>';
+      }).join('') + '</div>';
+    U.drawer({
+      title: '诗囊',
+      content: body,
+      onMount: function (root) {
+        U.$$('[data-poem]', root).forEach(function (c) {
+          c.addEventListener('click', function () {
+            var p = Data.poem(c.dataset.poem);
+            if (!p) return;
+            var has = st.poems.indexOf(p.id) >= 0;
+            if (!has) {
+              U.modal({
+                title: '未得的诗',
+                body: '<p class="hint">这一首还在' + U.esc((Data.place(p.place) || {}).tang || '路上') + '的风里。走到那里，或入一次诗境。</p>',
+                actions: [{ text: '知道了', kind: 'primary' }]
+              });
+              return;
+            }
+            U.modal({
+              title: p.title,
+              body: '<p class="meta">' + U.esc(p.author + ' · ' + (p.dynasty || '唐') + ' · ' +
+                ((Data.place(p.place) || {}).tang || '') + '　考据：' + (p.certainty || '确证')) + '</p>' +
+                '<div class="verse" style="font-family:var(--font-kai);line-height:2.1;letter-spacing:.08em;margin:12px 0">' +
+                U.esc(p.text).replace(/\n/g, '<br>') + '</div>' +
+                '<p>' + U.esc(p.plain || '') + '</p>' +
+                '<p class="hint">' + U.esc(p.background || '') + '</p>' +
+                '<p class="hint">' + U.esc(p.comment || '') + '</p>',
+              actions: [{ text: '收起', kind: 'primary' }]
+            });
+          });
+        });
+      }
+    });
+  };
+
+  /* ── 人物图鉴 ── */
+  T.people = function () {
+    var st = State.get();
+    var body = '<p class="hint">已识 ' + st.people.length + ' / ' + Data.people.length + ' 人。走过他们的地方，名字就会亮。</p>' +
+      '<div class="card-grid" style="margin-top:10px">' +
+      Data.people.map(function (p) {
+        var has = st.people.indexOf(p.id) >= 0;
+        return '<div class="mini-card' + (has ? '' : ' locked') + '" data-person="' + p.id + '">' +
+          '<b>' + U.esc(has ? p.name : '未识') + '</b><span>' + U.esc(has ? (p.tag || p.life || '') : '途中或遇') + '</span></div>';
+      }).join('') + '</div>';
+    U.drawer({
+      title: '人物图鉴',
+      content: body,
+      onMount: function (root) {
+        U.$$('[data-person]', root).forEach(function (c) {
+          c.addEventListener('click', function () {
+            var p = Data.person(c.dataset.person);
+            if (!p) return;
+            var has = st.people.indexOf(p.id) >= 0;
+            if (!has) {
+              U.modal({ title: '未识之人', body: '<p class="hint">还没遇见。往他待过的地方走一走。</p>', actions: [{ text: '知道了', kind: 'primary' }] });
+              return;
+            }
+            var rel = (p.relations || []).map(function (r) {
+              var other = Data.person(r.to);
+              return '<p class="meta">与' + U.esc(other ? other.name : r.to) + '：' + U.esc(r.text) + '</p>';
+            }).join('');
+            U.modal({
+              title: p.name,
+              body: '<p class="meta">' + U.esc([p.alias, p.life].filter(Boolean).join(' · ')) + '</p>' +
+                '<p>' + U.esc(p.brief || '') + '</p>' +
+                (p.quote ? '<div class="verse" style="font-family:var(--font-kai);margin:10px 0">「' + U.esc(p.quote) + '」</div>' : '') +
+                rel,
+              actions: [{ text: '收起', kind: 'primary' }]
+            });
+          });
+        });
+      }
+    });
+  };
+
+  /* ── 结局图鉴 ── */
+  T.endings = function () {
+    var list = State.endingStatus();
+    var body = '<p class="hint">六种收束。条件不剧透关键选择，只给方向。</p>' +
+      list.map(function (x) {
+        var e = x.ending;
+        return '<div class="ending-item' + (x.unlocked ? '' : ' locked') + '">' +
+          '<b>' + (x.unlocked ? U.esc(e.name) : '？？？') + '</b>' +
+          '<span class="ei-type">' + U.esc(e.type || '') + '</span>' +
+          '<p>' + U.esc(x.unlocked ? ('已解锁。' + (e.hint || '')) : ('未解锁 · ' + (e.hint || '条件未明'))) + '</p>' +
+          (x.unlocked ? '<button class="linkish" data-ending="' + e.id + '">重读结局</button>' : '') +
+          '</div>';
+      }).join('');
+    U.drawer({
+      title: '结局图鉴',
+      content: body,
+      onMount: function (root) {
+        U.$$('[data-ending]', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var e = Data.ending(b.dataset.ending);
+            if (e) T.showEnding(e, true);
+          });
+        });
+      }
+    });
+  };
+
+  /* ── 书签 / 回溯 ── */
+  T.save = function () {
+    var slots = [0, 1, 2].map(function (i) {
+      var info = State.slotInfo(i);
+      return '<div class="slot"><div class="sl-main">' +
+        '<b>书签 ' + (i + 1) + '</b><span>' +
+        (info ? U.esc(info.volume + ' · ' + info.chapter + ' · ' + info.place) + '<br>' + new Date(info.time).toLocaleString('zh-CN') : '空') +
+        '</span></div><div class="sl-actions">' +
+        '<button class="btn small" data-save="' + i + '">存入</button>' +
+        (info ? '<button class="btn small ghost" data-load="' + i + '">读取</button>' +
+          '<button class="btn small danger" data-del="' + i + '">清</button>' : '') +
+        '</div></div>';
+    }).join('');
+
+    var st = State.get();
+    var visits = st.history.slice(-14).reverse();
+    var back = visits.map(function (h) {
+      var ch = Data.chapter(h.chapter);
+      var rec = Data.page(h.page);
+      if (!ch || !rec) return '';
+      return '<div class="row"><div class="r-main"><b>' + U.esc(ch.title) + '</b>' +
+        '<span>第' + (rec.index + 1) + '页 · ' + new Date(h.at).toLocaleTimeString('zh-CN') + '</span></div>' +
+        '<button class="btn small ghost" data-jump="' + h.page + '">回到这页</button></div>';
+    }).join('') || '<p class="hint">还没有足迹。</p>';
+
+    var branches = st.branchLog.slice(-12).reverse().map(function (b) {
+      return '<div class="row"><div class="r-main"><b>' + U.esc(b.text) + '</b>' +
+        '<span>' + new Date(b.at).toLocaleTimeString('zh-CN') + '</span></div></div>';
+    }).join('') || '<p class="hint">还没有分岔。</p>';
+
+    var body = '<h4 style="font-size:14px;color:var(--cinnabar);letter-spacing:.16em">三个书签位</h4>' +
+      '<p class="hint">写入后覆盖原槽位。存档包含书目、诗章、支线与进度。</p>' + slots +
+      '<h4 style="font-size:14px;color:var(--cinnabar);letter-spacing:.16em;margin-top:18px">章节回溯</h4>' +
+      '<p class="hint">回到走过的页面（不撤回已得的诗章与数值）。</p>' + back +
+      '<h4 style="font-size:14px;color:var(--cinnabar);letter-spacing:.16em;margin-top:18px">分支回看</h4>' +
+      '<p class="hint">你选过的路。</p>' + branches;
+
+    U.drawer({
+      title: '书签与回溯',
+      content: body,
+      onMount: function (root) {
+        U.$$('[data-save]', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            State.save(Number(b.dataset.save));
+            U.toast('已存入书签 ' + (Number(b.dataset.save) + 1));
+            T.save();
+          });
+        });
+        U.$$('[data-load]', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var i = Number(b.dataset.load);
+            if (State.load(i)) {
+              U.toast('已读取书签 ' + (i + 1));
+              U.closeDrawer();
+              global.App.toGame(State.get().chapterId, State.get().pageId);
+            }
+          });
+        });
+        U.$$('[data-del]', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            State.clearSlot(Number(b.dataset.del));
+            U.toast('已清空');
+            T.save();
+          });
+        });
+        U.$$('[data-jump]', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var pageId = b.dataset.jump;
+            U.closeDrawer();
+            var rec = Data.page(pageId);
+            if (!rec) return;
+            State.travel(pageId);
+            global.App.toGame(rec.chapter.id, pageId);
+          });
+        });
+      }
+    });
+  };
+
+  /* ── 设置 ── */
+  T.settings = function () {
+    var s = State.settings();
+    var body = '' +
+      '<div class="row"><div class="r-main"><b>夜读</b><span>宣纸换灯下</span></div>' +
+      '<button class="btn small" id="setTheme">' + (s.theme === 'night' ? '开' : '关') + '</button></div>' +
+      '<div class="row"><div class="r-main"><b>音效</b><span>古琴、风铃、纸页，皆由 WebAudio 合成</span></div>' +
+      '<button class="btn small" id="setAudio">' + (s.audio ? '开' : '关') + '</button></div>' +
+      '<div class="row"><div class="r-main"><b>环境音</b><span>极轻的一声琴</span></div>' +
+      '<button class="btn small" id="setAmbient">' + (s.ambient ? '开' : '关') + '</button></div>' +
+      '<div class="row"><div class="r-main"><b>重新开始</b><span>清空当前进度，书签不动</span></div>' +
+      '<button class="btn small danger" id="setReset">重来</button></div>' +
+      '<hr style="border:0;border-top:1px solid var(--rule-2);margin:16px 0">' +
+      '<p class="hint">诗篇为公版原文，人物对话与情节为原创戏说，历史信息尽量落在批注与土地公口中；' +
+      '有争议处标「一说」，传说标「相传」。美术为原创水墨，未使用任何影视或游戏形象。' +
+      '支线中的西游、水浒、红楼为公版原著，小灵通与罗小黑题材已作原创转译。</p>';
+
+    U.drawer({
+      title: '设置',
+      content: body,
+      onMount: function (root) {
+        U.$('#setTheme', root).addEventListener('click', function () {
+          var cur = S_theme();
+          var next = cur === 'night' ? 'day' : 'night';
+          State.setSettings({ theme: next });
+          document.documentElement.setAttribute('data-theme', next);
+          this.textContent = next === 'night' ? '开' : '关';
+        });
+        U.$('#setAudio', root).addEventListener('click', function () {
+          var on = !Audio.enabled;
+          Audio.setEnabled(on);
+          State.setSettings({ audio: on });
+          this.textContent = on ? '开' : '关';
+        });
+        U.$('#setAmbient', root).addEventListener('click', function () {
+          var on = !Audio.ambientOn;
+          Audio.ambient(on);
+          State.setSettings({ ambient: on });
+          this.textContent = on ? '开' : '关';
+        });
+        U.$('#setReset', root).addEventListener('click', function () {
+          U.confirm({ title: '重新开始', desc: '当前进度会清空（书签保留）。确定？', okText: '重来', danger: true }).then(function (ok) {
+            if (!ok) return;
+            State.set(State.newState());
+            State.save(State.lastSlot());
+            U.closeDrawer();
+            global.App.toToc();
+          });
+        });
+      }
+    });
+
+    function S_theme() {
+      return document.documentElement.getAttribute('data-theme') || 'day';
+    }
+  };
+
+  /* ── 支线 ── */
+  T.openSidequest = function (id) {
+    var sq = Data.sidequest(id);
+    if (!sq) return;
+    U.closeDrawer();
+    var q = State.sq(id);
+    if (q.done) { T.openDungeon(sq.dungeon); return; }
+    var ch = sq.chapters[q.step] || sq.chapters[sq.chapters.length - 1];
+    var body = U.el('div', '');
+    body.innerHTML =
+      '<p class="hint">' + U.esc(sq.triggerText || '') + '　（' + U.esc(sq.name) + ' · 第' + (q.step + 1) + ' / ' + sq.chapters.length + ' 章）</p>' +
+      '<h4 style="margin:10px 0 6px;letter-spacing:.08em">' + U.esc(ch.title) + '</h4>' +
+      '<p style="font-size:14px;line-height:2">' + U.esc(ch.text) + '</p>' +
+      '<div id="sqChoices" style="display:grid;gap:8px;margin-top:12px"></div>' +
+      '<p class="hint" style="margin-top:10px">支线是幻境，不记入正史。</p>';
+    var api = U.modal({ title: '支线 · ' + sq.name, body: body, actions: [{ text: '先离开', kind: 'ghost' }] });
+    var box = body.querySelector('#sqChoices');
+    (ch.choices || []).forEach(function (c, i) {
+      var b = U.el('button', 'choice', '<span class="c-idx">' + (i + 1) + '</span><span class="c-text">' + U.esc(c.text) + '</span>');
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        State.apply(c.effect);
+        if (c.reply) U.toast(c.reply);
+        Audio.play('pluck');
+        q.step++;
+        q.picks.push(c.text);
+        if (q.step >= sq.chapters.length) {
+          q.done = true;
+          State.get().flags[sq.flag] = true;
+          (sq.rewards || []).forEach(function (r) { State.collect('item', r); });
+          State.save(State.lastSlot());
+          api.close();
+          U.modal({
+            title: '支线完成 · ' + sq.name,
+            body: '<p>三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。</p>' +
+              '<p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p>' +
+              '<p class="hint">副本「' + U.esc((Data.dungeon(sq.dungeon) || {}).name || '') + '」已开。</p>',
+            actions: [
+              { text: '回书页', kind: 'ghost' },
+              { text: '入副本', kind: 'primary', onClick: function () { T.openDungeon(sq.dungeon); } }
+            ]
+          });
+        } else {
+          api.close();
+          T.openSidequest(id);
+        }
+      });
+      box.appendChild(b);
+    });
+  };
+
+  /* ── 副本 ── */
+  T.openDungeon = function (id) {
+    var d = Data.dungeon(id);
+    if (!d) return;
+    var ds = State.dungeonState(id);
+    var page = Math.min(ds.page || 0, (d.pages || []).length - 1);
+    var isLast = page >= (d.pages || []).length - 1;
+    var body = U.el('div', '');
+    body.innerHTML =
+      '<p class="hint">' + U.esc(d.name) + ' · 第' + (page + 1) + ' / ' + d.pages.length + ' 页</p>' +
+      '<p style="font-size:14.5px;line-height:2.1;margin-top:10px">' + U.esc(d.pages[page]) + '</p>' +
+      (isLast && !ds.done ? '<p class="hint" style="margin-top:12px">副本到此为止。奖励只领一次。</p>' : '');
+    var actions = [];
+    if (!isLast) {
+      actions.push({
+        text: '往下走', kind: 'primary', onClick: function () {
+          ds.page = page + 1;
+          State.save(State.lastSlot());
+          T.openDungeon(id);
+        }
+      });
+    } else if (!ds.done) {
+      actions.push({
+        text: '收下', kind: 'primary', onClick: function () {
+          ds.done = true;
+          var r = d.reward || {};
+          if (r.items) r.items.forEach(function (it) { State.collect('item', it); });
+          if (r.stats) State.apply(r.stats);
+          State.get().flags['dungeon_' + id] = true;
+          State.save(State.lastSlot());
+          Audio.play('reward');
+          U.modal({
+            title: '副本通关 · ' + d.name,
+            body: '<p>' + U.esc(r.poem || '') + '</p>' +
+              '<p class="hint">获得：' + U.esc((r.items || []).join('、') || '一段记不住的梦') + '</p>',
+            actions: [{ text: '醒来', kind: 'primary' }]
+          });
+        }
+      });
+    }
+    actions.push({ text: '退出', kind: 'ghost' });
+    U.modal({ title: '副本 · ' + d.name, body: body, actions: actions });
+  };
+
+  /* ── 结局展示 ── */
+  T.showEnding = function (e, replay) {
+    var ov = U.$('#endingOverlay');
+    var st = State.get();
+    var newly = replay ? false : State.unlockEnding(e.id);
+    if (!replay) State.save(State.lastSlot());
+    var rate = Math.round(State.collectRate() * 100);
+    ov.innerHTML = '<div class="ending-inner"><div class="ending-card">' +
+      '<div class="ending-seal">终</div>' +
+      '<h2 class="ending-name">' + U.esc(e.name) + '</h2>' +
+      '<div class="ending-type">' + U.esc(e.type || '') + '　·　' + U.esc(e.id) + '</div>' +
+      '<div class="ending-text">' + U.esc(e.text || '').replace(/\n/g, '</p><p>') + '</div>' +
+      '<div class="ending-poem">' + U.esc(e.lastPoem || '') + '</div>' +
+      '<div class="ending-stats">' +
+      '<span>诗名 ' + st.stats.shiming + '</span><span>民心 ' + st.stats.minxin + '</span>' +
+      '<span>豪气 ' + st.stats.haoqi + '</span><span>收集 ' + rate + '%</span>' +
+      '<span>诗章 ' + st.poems.length + '</span><span>支线 ' + Object.keys(st.sidequests).filter(function (k) { return st.sidequests[k].done; }).length + '/6</span>' +
+      '</div>' +
+      (newly ? '<p class="hint" style="margin-top:14px">结局已收入图鉴。</p>' : '') +
+      '<div class="ending-foot">' +
+      '<button class="btn" id="endGallery">结局图鉴</button>' +
+      '<button class="btn ghost" id="endToc">回目录</button>' +
+      '<button class="btn primary" id="endStay">再走一遍</button>' +
+      '</div></div></div>';
+    ov.hidden = false;
+    Audio.play('chime');
+    U.$('#endGallery').addEventListener('click', function () { ov.hidden = true; T.endings(); });
+    U.$('#endToc').addEventListener('click', function () { ov.hidden = true; global.App.toToc(); });
+    U.$('#endStay').addEventListener('click', function () { ov.hidden = true; });
+  };
+
+  global.Tools = T;
+  global.Ending = { show: function (e) { T.showEnding(e, false); } };
+})(window);

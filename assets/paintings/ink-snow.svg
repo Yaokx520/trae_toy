@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6EFDF"/><stop offset="100%" stop-color="#E4D6B8"/>
+    </linearGradient>
+    <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3F5F6B" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#241F1A" stop-opacity=".15"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#paper)"/>
+  <circle cx="430" cy="150" r="58" fill="#B08A4B" opacity=".18"/>
+  <path d="M0 470 L120 350 L200 430 L280 320 L380 460 L470 380 L600 470 L600 800 L0 800 Z" fill="url(#mtn)" filter="url(#soft)"/>
+  <path d="M0 560 L90 480 L180 545 L300 470 L420 560 L520 500 L600 560 L600 800 L0 800 Z" fill="#241F1A" opacity=".22" filter="url(#soft)"/>
+  <g fill="#FFFFFF" opacity=".85">
+    <circle cx="90" cy="120" r="4"/><circle cx="150" cy="80" r="3"/><circle cx="230" cy="150" r="5"/>
+    <circle cx="320" cy="90" r="3"/><circle cx="380" cy="200" r="4"/><circle cx="120" cy="240" r="3"/>
+    <circle cx="500" cy="260" r="4"/><circle cx="260" cy="300" r="3"/><circle cx="60" cy="330" r="4"/>
+    <circle cx="440" cy="330" r="3"/><circle cx="180" cy="380" r="4"/><circle cx="540" cy="120" r="3"/>
+  </g>
+  <g stroke="#F6EFDF" stroke-width="2" opacity=".5">
+    <path d="M0 640 q120 -18 240 0 t240 0 t120 0"/>
+    <path d="M0 690 q140 -16 280 0 t320 0"/>
+  </g>
+  <rect x="0" y="0" width="600" height="800" fill="none" stroke="#C9B893" stroke-width="2" opacity=".5"/>
+</svg>

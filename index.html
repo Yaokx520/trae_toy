@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="翻开一卷盛唐行迹图，在李白与杜甫之间行走，听土地公讲古今地名，入水墨诗境，收集诗章与风华。">
+<title>杜少陵与李太白的奇妙历险记</title>
+<link rel="icon" href="assets/ui/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/ink.css">
+</head>
+<body data-screen="cover">
+
+<!-- ── 封面 ── -->
+<section class="screen cover-screen" id="coverScreen">
+  <div class="cover-ink" aria-hidden="true"></div>
+  <div class="cover-inner">
+    <p class="cover-kicker">一卷 · 盛唐行迹图</p>
+    <h1 class="cover-title">
+      <span>杜少陵</span><em>与</em><span>李太白</span>
+      <strong>的奇妙历险记</strong>
+    </h1>
+    <p class="cover-sub">风是暖的，裹着桂子、酒曲和墨卷的气息。你翻开书，两个人还没醒。</p>
+    <div class="cover-actions">
+      <button class="btn primary big" id="startBtn">展 卷</button>
+      <button class="btn ghost big" id="continueBtn" hidden>续 读</button>
+      <button class="btn ghost big" id="creditBtn">版权与考据</button>
+    </div>
+    <p class="cover-foot">诗篇为公版原文 · 人物与美术原创 · 传说标注「相传」</p>
+  </div>
+</section>
+
+<!-- ── 目录 ── -->
+<section class="screen toc-screen" id="tocScreen" hidden>
+  <header class="toc-head">
+    <h2>目 录</h2>
+    <div class="toc-head-actions">
+      <button class="btn ghost small" id="tocBackBtn">返 回</button>
+      <button class="btn ghost small" id="tocMapBtn">舆 图</button>
+    </div>
+  </header>
+  <div class="toc-body" id="tocBody"></div>
+  <p class="toc-tip">卷一 · 少年游　卷二 · 盛唐游　卷三 · 乱世行　终章 · 诗卷长存</p>
+</section>
+
+<!-- ── 正文（书） ── -->
+<section class="screen game-screen" id="gameScreen" hidden>
+  <header class="statusbar" id="statusbar">
+    <div class="status-left">
+      <span class="chip era" id="stEra">开元</span>
+      <span class="chip date" id="stDate">元年</span>
+      <span class="chip place" id="stPlace">碎叶</span>
+    </div>
+    <div class="status-mid">
+      <span class="stat" title="盘缠"><i>钱</i><b id="stQian">0</b></span>
+      <span class="stat" title="体力"><i>力</i><b id="stTi">0</b></span>
+      <span class="stat" title="诗名"><i>名</i><b id="stShiming">0</b></span>
+      <span class="stat" title="民心"><i>心</i><b id="stMinxin">0</b></span>
+      <span class="stat" title="豪气"><i>气</i><b id="stHaoqi">0</b></span>
+    </div>
+    <div class="status-right">
+      <button class="icon-btn" id="whoBtn" title="切换视角（李白 / 杜甫）" aria-label="切换视角">杜</button>
+      <button class="icon-btn" id="tocBtn" title="目录" aria-label="目录">目</button>
+    </div>
+  </header>
+
+  <div class="book" id="book">
+    <div class="book-spine" aria-hidden="true"></div>
+
+    <div class="leaf leaf-left" id="leafLeft">
+      <div class="leaf-inner">
+        <div class="art-frame" id="artFrame" aria-hidden="true"></div>
+        <div class="art-caption" id="artCaption"></div>
+        <div class="page-no" id="pageNoLeft"></div>
+      </div>
+    </div>
+
+    <div class="leaf leaf-right" id="leafRight">
+      <div class="leaf-inner">
+        <div class="chapter-head">
+          <span class="ch-vol" id="chVol">卷一 · 少年游</span>
+          <h2 class="ch-title" id="chTitle">碎叶的雪</h2>
+          <span class="ch-meta" id="chMeta">长安元年 · 碎叶</span>
+        </div>
+        <div class="story" id="story"></div>
+        <div class="choices" id="choices"></div>
+        <div class="page-foot">
+          <button class="linkish" id="prevBtn">← 上一页</button>
+          <span class="pg-indicator" id="pgIndicator">1 / 6</span>
+          <button class="linkish" id="nextBtn">下一页 →</button>
+        </div>
+        <div class="page-no" id="pageNoRight"></div>
+      </div>
+    </div>
+
+    <div class="margin-tabs" id="marginTabs">
+      <button data-note="poem" class="active">诗章</button>
+      <button data-note="yine">雅趣</button>
+      <button data-note="geo">地理</button>
+      <button data-note="gushi">典故</button>
+    </div>
+    <aside class="margin-panel" id="marginPanel" aria-live="polite"></aside>
+  </div>
+
+  <nav class="toolbar" id="toolbar" aria-label="工具栏">
+    <button data-tool="map"><i>舆</i><span>舆图</span></button>
+    <button data-tool="bag"><i>囊</i><span>行囊</span></button>
+    <button data-tool="poems"><i>诗</i><span>诗囊</span></button>
+    <button data-tool="people"><i>人</i><span>图鉴</span></button>
+    <button data-tool="endings"><i>终</i><span>结局</span></button>
+    <button data-tool="save"><i>签</i><span>书签</span></button>
+    <button data-tool="settings"><i>设</i><span>设置</span></button>
+  </nav>
+</section>
+
+<!-- ── 舆图 ── -->
+<section class="screen map-screen" id="mapScreen" hidden>
+  <header class="map-head">
+    <h2>盛唐行迹图</h2>
+    <div class="map-head-actions">
+      <button class="btn ghost small" id="mapBackBtn">回书页</button>
+      <button class="btn ghost small" id="mapGameBtn">舆图考校</button>
+    </div>
+  </header>
+  <div class="map-wrap">
+    <div class="map-svg-box" id="mapSvgBox"></div>
+    <aside class="map-side" id="mapSide"></aside>
+  </div>
+  <p class="map-tip">点击地点可听土地公讲古今地名；雾中之地尚未走到。</p>
+</section>
+
+<!-- 全屏诗境 -->
+<div class="realm-overlay" id="realmOverlay" hidden></div>
+<!-- 结局页 -->
+<div class="ending-overlay" id="endingOverlay" hidden></div>
+<!-- 模态 -->
+<div class="modal-root" id="modalRoot"></div>
+<div class="toast-root" id="toastRoot"></div>
+<div class="book-loading" id="bootScreen"><span class="seal-spin"></span><p>正在展卷…</p></div>
+
+<script src="js/ui.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/realm.js"></script>
+<script src="js/book.js"></script>
+<script src="js/map.js"></script>
+<script src="js/games.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

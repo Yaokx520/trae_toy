@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F2E4"/><stop offset="100%" stop-color="#E8DCC2"/>
+    </linearGradient>
+    <filter id="bambooBlur"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg3)"/>
+  <g stroke="#3F5F6B" stroke-width="7" opacity=".55" stroke-linecap="round">
+    <path d="M150 780 L168 250" fill="none"/>
+    <path d="M300 790 L286 200" fill="none" opacity=".8"/>
+    <path d="M450 780 L436 300" fill="none" opacity=".6"/>
+  </g>
+  <g stroke="#3F5F6B" stroke-width="3" opacity=".45">
+    <path d="M150 620 h24"/><path d="M300 560 h26"/><path d="M446 610 h22"/><path d="M166 420 h22"/>
+  </g>
+  <g fill="#241F1A" opacity=".62" filter="url(#bambooBlur)">
+    <path d="M168 260 q60 -40 118 -18 q-52 34 -118 18 Z"/>
+    <path d="M168 340 q-70 -26 -110 6 q64 26 110 -6 Z"/>
+    <path d="M168 300 q72 -6 116 30 q-70 6 -116 -30 Z"/>
+    <path d="M286 230 q-64 -34 -116 -8 q58 30 116 8 Z"/>
+    <path d="M286 300 q70 -16 118 16 q-64 18 -118 -16 Z"/>
+    <path d="M436 320 q56 -36 112 -10 q-54 30 -112 10 Z"/>
+    <path d="M436 390 q-58 -14 -96 12 q54 12 96 -12 Z"/>
+  </g>
+  <g stroke="#9C3B30" stroke-width="2" opacity=".55" fill="none">
+    <path d="M60 720 q90 -20 180 0"/><path d="M330 740 q90 -18 180 0"/>
+  </g>
+  <g fill="#B08A4B" opacity=".25">
+    <circle cx="90" cy="120" r="40"/><circle cx="520" cy="180" r="28"/>
+  </g>
+  <rect x="0" y="0" width="600" height="800" fill="none" stroke="#C9B893" stroke-width="2" opacity=".5"/>
+</svg>

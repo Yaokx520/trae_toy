@@ -1,0 +1,150 @@
+/* data.js — 载入并索引全部 JSON 数据 */
+(function (global) {
+  'use strict';
+
+  var FILES = {
+    volume1: 'data/chapters/volume1.json',
+    volume2: 'data/chapters/volume2.json',
+    volume3: 'data/chapters/volume3.json',
+    finale: 'data/chapters/finale.json',
+    branches: 'data/branches/branches.json',
+    endings: 'data/endings/endings.json',
+    poems: 'data/poems/poems.json',
+    places: 'data/places/places.json',
+    names: 'data/places/names.json',
+    geo: 'data/places/geo.json',
+    people: 'data/people/people.json',
+    fenghua: 'data/fengwu/fenghua.json',
+    anecdotes: 'data/fengwu/anecdotes.json',
+    sidequests: 'data/sidequests/sidequests.json',
+    dungeons: 'data/dungeons/dungeons.json',
+    realms: 'data/poetic-realms/realms.json'
+  };
+
+  var D = {
+    chapters: [],
+    chapterOrder: [],
+    chapterById: {},
+    pageIndex: {},
+    branches: [],
+    branchById: {},
+    endings: [],
+    poems: [],
+    places: [],
+    names: [],
+    geo: {},
+    people: [],
+    fenghua: [],
+    anecdotes: [],
+    sidequests: [],
+    dungeons: [],
+    realms: []
+  };
+
+  var idx = {
+    poem: {}, place: {}, person: {}, arena: {}, sidequest: {}, dungeon: {}, realm: {}, ending: {}, fenghua: {}
+  };
+
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' 载入失败（' + r.status + '）');
+      return r.json();
+    });
+  }
+
+  D.load = function () {
+    var keys = Object.keys(FILES);
+    return Promise.all(keys.map(function (k) {
+      return getJSON(FILES[k]).then(function (json) { return { k: k, json: json }; });
+    })).then(function (list) {
+      var raw = {};
+      list.forEach(function (item) { raw[item.k] = item.json; });
+
+      ['volume1', 'volume2', 'volume3', 'finale'].forEach(function (v) {
+        (raw[v].chapters || []).forEach(function (ch) {
+          D.chapters.push(ch);
+          D.chapterOrder.push(ch.id);
+          D.chapterById[ch.id] = ch;
+          (ch.pages || []).forEach(function (pg, i) {
+            D.pageIndex[pg.id] = { chapter: ch, page: pg, index: i };
+          });
+        });
+      });
+
+      D.branches = raw.branches.branches || [];
+      D.branches.forEach(function (b) { D.branchById[b.id] = b; });
+
+      D.endings = raw.endings.endings || [];
+      D.endings.forEach(function (e) { idx.ending[e.id] = e; });
+
+      D.poems = raw.poems.poems || [];
+      D.poems.forEach(function (p) { idx.poem[p.id] = p; });
+
+      D.places = raw.places.places || [];
+      D.places.forEach(function (p) { idx.place[p.id] = p; });
+
+      D.names = raw.names.names || [];
+      D.geo = raw.geo || {};
+
+      D.people = raw.people.people || [];
+      D.people.forEach(function (p) { idx.person[p.id] = p; });
+
+      D.fenghua = raw.fenghua.cards || [];
+      D.fenghua.forEach(function (c) { idx.fenghua[c.id] = c; });
+
+      D.anecdotes = raw.anecdotes.anecdotes || [];
+
+      D.sidequests = raw.sidequests.sidequests || [];
+      D.sidequests.forEach(function (s) { idx.sidequest[s.id] = s; });
+
+      D.dungeons = raw.dungeons.dungeons || [];
+      D.dungeons.forEach(function (d) { idx.dungeon[d.id] = d; });
+
+      D.realms = raw.realms.realms || [];
+      D.realms.forEach(function (r) { idx.realm[r.id] = r; });
+
+      return D;
+    });
+  };
+
+  D.chapter = function (id) { return D.chapterById[id] || null; };
+  D.page = function (id) { return D.pageIndex[id] || null; };
+  D.place = function (id) { return idx.place[id] || null; };
+  D.poem = function (id) { return idx.poem[id] || null; };
+  D.person = function (id) { return idx.person[id] || null; };
+  D.realm = function (id) { return idx.realm[id] || null; };
+  D.sidequest = function (id) { return idx.sidequest[id] || null; };
+  D.dungeon = function (id) { return idx.dungeon[id] || null; };
+  D.ending = function (id) { return idx.ending[id] || null; };
+  D.fenghuaCard = function (id) { return idx.fenghua[id] || null; };
+  D.branch = function (id) { return D.branchById[id] || null; };
+  D.branchesOfPage = function (pageId) {
+    return D.branches.filter(function (b) { return b.page === pageId; });
+  };
+  D.realmsOfPlace = function (placeId) {
+    return D.realms.filter(function (r) { return r.place === placeId; });
+  };
+  D.sidequestsOfPlace = function (placeId) {
+    return D.sidequests.filter(function (s) { return s.trigger === placeId; });
+  };
+  D.chapterIndex = function (id) { return D.chapterOrder.indexOf(id); };
+  D.nextChapter = function (id) {
+    var i = D.chapterIndex(id);
+    return i >= 0 && i + 1 < D.chapterOrder.length ? D.chapter(D.chapterOrder[i + 1]) : null;
+  };
+  D.totalCounts = function () {
+    return {
+      poems: D.poems.length,
+      places: D.places.length,
+      people: D.people.length,
+      fenghua: D.fenghua.length,
+      realms: D.realms.length,
+      endings: D.endings.length,
+      sidequests: D.sidequests.length,
+      dungeons: D.dungeons.length,
+      names: D.names.length
+    };
+  };
+
+  global.Data = D;
+})(window);

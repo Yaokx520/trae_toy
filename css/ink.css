@@ -1,0 +1,261 @@
+/* ==========================================================================
+   水墨层：诗境、结局、小游戏、印章
+   ========================================================================== */
+
+/* ── 通用水墨底 ── */
+.ink-wash {
+  background:
+    radial-gradient(70% 55% at 22% 30%, rgba(63, 95, 107, .30), transparent 68%),
+    radial-gradient(55% 45% at 80% 22%, rgba(36, 31, 26, .22), transparent 70%),
+    radial-gradient(65% 50% at 60% 88%, rgba(36, 31, 26, .26), transparent 72%),
+    radial-gradient(40% 34% at 40% 62%, rgba(176, 138, 75, .18), transparent 70%);
+  filter: saturate(.9);
+}
+
+/* ── 诗境全屏 ── */
+.realm-overlay {
+  position: fixed; inset: 0; z-index: 70;
+  background: #F2ECDF;
+  display: flex; flex-direction: column;
+  overflow: auto;
+  opacity: 0; transition: opacity .5s ease;
+}
+.realm-overlay[hidden] { display: none; }
+.realm-overlay.in { opacity: 1; }
+.realm-overlay::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 20% 20%, rgba(63, 95, 107, .20), transparent 70%),
+    radial-gradient(50% 40% at 82% 30%, rgba(36, 31, 26, .14), transparent 70%),
+    radial-gradient(70% 50% at 55% 96%, rgba(36, 31, 26, .18), transparent 72%);
+  animation: realmMist 18s ease-in-out infinite alternate;
+}
+@keyframes realmMist {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: .85; }
+  to { transform: translate3d(0, -12px, 0) scale(1.04); opacity: 1; }
+}
+[data-theme="night"] .realm-overlay { background: #17140F; }
+
+.realm-scroll {
+  position: relative; z-index: 1;
+  width: min(920px, 94vw); margin: 40px auto;
+  border: 1px solid rgba(120, 96, 62, .3);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .08));
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(40, 28, 12, .22);
+  padding: clamp(22px, 4vw, 48px);
+  transform-origin: top center;
+  animation: scrollOpen .7s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes scrollOpen {
+  from { transform: scaleY(.6) translateY(-14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.realm-kicker { font-size: 11.5px; letter-spacing: .34em; color: var(--ink-3); text-align: center; }
+.realm-title {
+  font-size: clamp(22px, 4.6vw, 34px); text-align: center; letter-spacing: .16em;
+  margin: 10px 0 4px; font-weight: 700;
+}
+.realm-type { text-align: center; font-size: 12.5px; color: var(--cinnabar); letter-spacing: .2em; }
+.realm-scene { text-align: center; color: var(--ink-2); font-size: 14px; margin: 16px auto 4px; max-width: 34em; line-height: 2; }
+
+.realm-lines {
+  margin: 26px auto 8px; text-align: center;
+  font-family: var(--font-kai); font-size: clamp(19px, 3.4vw, 26px);
+  letter-spacing: .18em; line-height: 2.2; color: var(--ink);
+}
+.realm-line { opacity: 0; transform: translateY(10px); animation: lineRise .9s ease forwards; }
+.realm-line:nth-child(1) { animation-delay: .25s; }
+.realm-line:nth-child(2) { animation-delay: .75s; }
+.realm-line:nth-child(3) { animation-delay: 1.25s; }
+.realm-line:nth-child(4) { animation-delay: 1.75s; }
+@keyframes lineRise {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.realm-prompt { text-align: center; font-size: 13px; color: var(--ink-3); letter-spacing: .16em; margin-top: 24px; }
+.realm-cards { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 12px; }
+.realm-card {
+  width: clamp(84px, 15vw, 118px); aspect-ratio: 3 / 4;
+  border: 1px solid rgba(120, 96, 62, .4); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(240, 230, 210, .4));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font-kai); color: var(--ink);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  padding: 8px;
+}
+.realm-card:hover { transform: translateY(-4px) rotate(-1deg); border-color: var(--cinnabar); box-shadow: 0 14px 30px rgba(60, 40, 20, .18); }
+.realm-card .rc-char { font-size: 30px; letter-spacing: 0; }
+.realm-card .rc-name { font-size: 14px; letter-spacing: .1em; }
+.realm-card .rc-say { font-size: 11px; color: var(--ink-3); text-align: center; line-height: 1.5; }
+.realm-card.picked { border-color: var(--cinnabar); box-shadow: 0 0 0 2px var(--cinnabar-soft); }
+
+.realm-dialogue { margin: 26px auto 0; max-width: 44em; display: grid; gap: 14px; }
+.realm-say {
+  display: grid; grid-template-columns: 3.6em 1fr; gap: 10px;
+  font-size: 15px; line-height: 1.95; color: var(--ink-2);
+  opacity: 0; animation: lineRise .8s ease forwards;
+}
+.realm-say .who {
+  font-family: var(--font-kai); color: var(--cinnabar); letter-spacing: .1em;
+  border-right: 1px solid var(--rule); text-align: right; padding-right: 10px; font-size: 14px;
+}
+.realm-say .what { font-family: var(--font-kai); letter-spacing: .04em; }
+.realm-foot { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+.realm-reward {
+  text-align: center; margin-top: 22px; padding: 16px;
+  border: 1px dashed rgba(156, 59, 48, .5); border-radius: 4px;
+  background: rgba(240, 220, 214, .45);
+  font-size: 14px; color: var(--ink-2); line-height: 2;
+}
+.realm-reward b { color: var(--cinnabar); letter-spacing: .1em; }
+
+/* ── 结局页 ── */
+.ending-overlay {
+  position: fixed; inset: 0; z-index: 75;
+  background: #EFE6D2; overflow: auto;
+}
+.ending-overlay[hidden] { display: none; }
+[data-theme="night"] .ending-overlay { background: #16130F; }
+.ending-inner {
+  min-height: 100%; display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.ending-card {
+  width: min(680px, 94vw);
+  border: 1px solid rgba(120, 96, 62, .35);
+  background: color-mix(in srgb, var(--paper) 92%, #fff 8%);
+  box-shadow: 0 30px 80px rgba(40, 28, 12, .18);
+  padding: clamp(24px, 5vw, 46px);
+  text-align: center;
+  animation: scrollOpen .8s ease;
+}
+.ending-seal {
+  width: 62px; height: 62px; margin: 0 auto 16px;
+  border: 2px solid var(--cinnabar); color: var(--cinnabar);
+  display: grid; place-items: center; border-radius: 4px;
+  font-family: var(--font-kai); font-size: 30px;
+  transform: rotate(-3deg);
+}
+.ending-name { font-size: clamp(24px, 5vw, 34px); letter-spacing: .22em; }
+.ending-type { font-size: 12.5px; color: var(--cinnabar); letter-spacing: .24em; margin: 8px 0 20px; }
+.ending-text { text-align: left; font-size: 15px; line-height: 2.1; color: var(--ink-2); }
+.ending-poem {
+  margin: 24px auto 6px; font-family: var(--font-kai); font-size: 17px;
+  letter-spacing: .16em; line-height: 2.1; color: var(--ink);
+}
+.ending-stats { margin-top: 22px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+.ending-foot { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ── 邮票 / 印章 ── */
+.seal-stamp {
+  display: inline-grid; place-items: center;
+  width: 46px; height: 46px; border: 2px solid var(--cinnabar); color: var(--cinnabar);
+  border-radius: 3px; font-family: var(--font-kai); font-size: 13px; line-height: 1.2;
+  padding: 2px; text-align: center; transform: rotate(-4deg); opacity: .9;
+}
+
+/* ── 小游戏：舆图拼图 ── */
+.game-board { margin-top: 10px; }
+.puzzle-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  background: var(--rule-2); padding: 8px; border-radius: var(--r);
+}
+.puzzle-slot {
+  aspect-ratio: 1 / 1; border: 1px dashed var(--ink-3); border-radius: 4px;
+  display: grid; place-items: center; background: var(--paper);
+  font-size: 13px; color: var(--ink-3); cursor: pointer; text-align: center; padding: 4px;
+}
+.puzzle-slot.filled { border-style: solid; border-color: var(--indigo); color: var(--ink); background: var(--indigo-soft); }
+.puzzle-slot.wrong { border-color: var(--cinnabar); background: var(--cinnabar-soft); }
+.puzzle-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.puzzle-piece {
+  border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 80%, #fff 20%);
+  border-radius: 999px; padding: 6px 14px; font-size: 13px;
+}
+.puzzle-piece.used { opacity: .35; text-decoration: line-through; }
+
+/* ── 小游戏：地名连连看 ── */
+.match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.match-col { display: grid; gap: 8px; }
+.match-item {
+  border: 1px solid var(--rule); border-radius: var(--r);
+  background: color-mix(in srgb, var(--paper) 84%, #fff 16%);
+  padding: 9px 12px; text-align: left; font-size: 13.5px;
+  transition: border-color .2s, background .2s;
+}
+.match-item:hover { border-color: var(--indigo); }
+.match-item.sel { border-color: var(--cinnabar); background: var(--cinnabar-soft); }
+.match-item.done { opacity: .42; border-style: dashed; }
+.match-item.wrong { animation: shake .3s; border-color: var(--cinnabar); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0) } 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) }
+}
+
+/* ── 小游戏：驿路定位 ── */
+.route-board {
+  position: relative; border: 1px solid var(--rule); border-radius: var(--r);
+  background: color-mix(in srgb, var(--paper) 75%, #fff 25%);
+  aspect-ratio: 16 / 10; overflow: hidden; margin-top: 10px;
+}
+.route-board svg { width: 100%; height: 100%; }
+.route-node { cursor: pointer; }
+.route-node circle { transition: fill .2s, r .2s; }
+.route-node:hover circle { r: 9; }
+.route-node.right circle { fill: var(--indigo); }
+.route-node.wrong circle { fill: var(--cinnabar); }
+
+/* ── 图鉴条目 ── */
+.entry { border-bottom: 1px dashed var(--rule-2); padding: 12px 0; }
+.entry:last-child { border-bottom: 0; }
+.entry h4 { font-size: 15px; letter-spacing: .06em; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.entry h4 small { font-weight: 400; font-size: 11.5px; color: var(--ink-3); letter-spacing: .08em; }
+.entry p { font-size: 13.5px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.9; }
+.entry .verse { font-family: var(--font-kai); color: var(--ink); letter-spacing: .1em; margin: 8px 0; line-height: 2; }
+.entry .tagline { font-size: 11.5px; color: var(--cinnabar); letter-spacing: .1em; }
+.entry .meta { font-size: 11.5px; color: var(--ink-3); }
+
+/* ── 结局图鉴 ── */
+.ending-item {
+  border: 1px solid var(--rule); border-radius: var(--r);
+  padding: 12px 14px; margin-bottom: 10px; background: color-mix(in srgb, var(--paper) 85%, #fff 15%);
+}
+.ending-item.locked { opacity: .6; }
+.ending-item b { font-size: 15px; letter-spacing: .1em; }
+.ending-item .ei-type { font-size: 11.5px; color: var(--cinnabar); letter-spacing: .12em; margin-left: 8px; }
+.ending-item p { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }
+
+/* ── 进度条 ── */
+.progress-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-3); }
+.progress-bar { flex: 1; height: 5px; border-radius: 999px; background: var(--rule-2); overflow: hidden; }
+.progress-bar > i { display: block; height: 100%; background: var(--cinnabar); border-radius: inherit; transition: width .4s; }
+
+/* ── 书签 ── */
+.slot {
+  border: 1px solid var(--rule); border-radius: var(--r); padding: 12px 14px; margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: color-mix(in srgb, var(--paper) 88%, #fff 12%);
+}
+.slot .sl-main { min-width: 0; }
+.slot .sl-main b { font-size: 14px; }
+.slot .sl-main span { display: block; font-size: 12px; color: var(--ink-3); }
+.slot .sl-actions { display: flex; gap: 6px; flex: none; }
+
+/* ── 纸张纹理 & 书页边角 ── */
+.leaf::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 100% 0, rgba(255, 255, 255, .5), transparent 60%),
+    radial-gradient(90% 70% at 0 100%, rgba(120, 96, 62, .08), transparent 60%);
+}
+.leaf-right::after { border-radius: 0 var(--r) var(--r) 0; }
+
+/* ── 移动端微调 ── */
+@media (max-width: 860px) {
+  .realm-scroll { margin: 16px auto 90px; }
+  .realm-dialogue { margin-top: 18px; }
+  .ending-inner { padding: 20px 12px 90px; }
+  .match-cols { gap: 8px; }
+  .puzzle-grid { gap: 6px; padding: 6px; }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F0E0"/><stop offset="100%" stop-color="#E6D9BE"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9DAFAE" stop-opacity=".55"/><stop offset="100%" stop-color="#DCE7E6" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="b"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#p)"/>
+  <path d="M0 300 L110 200 L190 270 L270 180 L360 280 L450 210 L600 300 L600 470 L0 470 Z" fill="#3F5F6B" opacity=".38" filter="url(#b)"/>
+  <path d="M0 420 L130 340 L230 410 L330 330 L450 420 L540 370 L600 420 L600 800 L0 800 Z" fill="#241F1A" opacity=".2" filter="url(#b)"/>
+  <path d="M0 470 Q160 440 300 480 T600 460 L600 800 L0 800 Z" fill="url(#water)"/>
+  <g stroke="#F6EFDF" stroke-width="2" opacity=".65">
+    <path d="M40 540 q90 -12 180 0 t180 0 t160 0"/>
+    <path d="M20 600 q110 -14 220 0 t200 0 t140 0"/>
+    <path d="M60 670 q100 -10 200 0 t180 0 t140 0"/>
+  </g>
+  <g transform="translate(400 520)" fill="#241F1A" opacity=".72">
+    <path d="M-52 22 q52 14 104 0 q-14 12 -52 12 q-38 0 -52 -12 Z"/>
+    <path d="M-4 20 L0 -34 L6 20 Z"/>
+    <path d="M0 -34 L46 6 L4 -16 Z" fill="#9C3B30" opacity=".75"/>
+  </g>
+  <g fill="#3F5F6B" opacity=".35">
+    <path d="M120 500 q10 -26 20 0 q10 -18 18 2 q-20 8 -38 -2 Z"/>
+    <path d="M150 700 q8 -20 16 0 q8 -14 14 2 q-16 6 -30 -2 Z"/>
+  </g>
+  <rect x="0" y="0" width="600" height="800" fill="none" stroke="#C9B893" stroke-width="2" opacity=".5"/>
+</svg>

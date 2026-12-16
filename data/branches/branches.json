@@ -1,0 +1,264 @@
+{
+  "branches": [
+    {
+      "id": "b1", "chapter": "v1c1", "page": "v1c1p2", "text": "跟父亲学剑",
+      "effect": { "haoqi": 4, "ti": -2, "flags": ["xuejian"] },
+      "next": "v1c1p3", "reply": "剑很沉。他握了半个时辰，手心磨出水泡。"
+    },
+    {
+      "id": "b2", "chapter": "v1c1", "page": "v1c1p2", "text": "回屋读书",
+      "effect": { "shiming": 4, "jianwen": 1 },
+      "next": "v1c1p3", "reply": "书页被翻得起了毛。"
+    },
+    {
+      "id": "b3", "chapter": "v1c1", "page": "v1c1p2", "text": "跟商队听胡地故事",
+      "effect": { "jianwen": 3, "qian": 8 },
+      "next": "v1c1p3", "reply": "驼夫给了他一块奶干，很硬，含着能走十里。"
+    },
+    {
+      "id": "b4", "chapter": "v1c2", "page": "v1c2p3", "text": "跟同伴比剑",
+      "effect": { "haoqi": 3, "ti": -4 },
+      "next": "v1c2p4", "reply": "他赢了，也摔了一身泥。"
+    },
+    {
+      "id": "b5", "chapter": "v1c2", "page": "v1c2p3", "text": "闭门抄书",
+      "effect": { "shiming": 4, "ti": -1 },
+      "next": "v1c2p4", "reply": "抄到手指发黑，字却越来越像样。"
+    },
+    {
+      "id": "b6", "chapter": "v1c3", "page": "v1c3p2", "text": "就着江景写一首",
+      "effect": { "shiming": 4, "ti": -2 },
+      "next": "v1c3p3", "reply": "写完自己念了一遍，觉得最后一句还可以更狠。"
+    },
+    {
+      "id": "b7", "chapter": "v1c3", "page": "v1c3p2", "text": "看江上的商船",
+      "effect": { "jianwen": 2, "qian": 8 },
+      "next": "v1c3p3", "reply": "船家说，往东再走十日就是江陵。"
+    },
+    {
+      "id": "b8", "chapter": "v1c3", "page": "v1c3p2", "text": "问船夫楚地的风物",
+      "effect": { "jianwen": 3, "ti": -2 },
+      "next": "v1c3p3", "reply": "船夫讲了一路，讲到云梦泽的水怪，自己先笑了。"
+    },
+    {
+      "id": "b9", "chapter": "v1c4", "page": "v1c4p2", "text": "去应一次举",
+      "effect": { "shiming": 3, "qian": -10, "flags": ["yingju"] },
+      "next": "v1c4p3", "reply": "报名的人排到街口。他排了半天，忽然不想排了。"
+    },
+    {
+      "id": "b10", "chapter": "v1c4", "page": "v1c4p2", "text": "隐居白兆山读书",
+      "effect": { "haoqi": 2, "ti": 4, "jianwen": 2 },
+      "next": "v1c4p3", "reply": "山里静，静得能听见自己心里那只鸟在扑腾。"
+    },
+    {
+      "id": "b11", "chapter": "v1c4", "page": "v1c4p2", "text": "去安州干谒裴长史",
+      "effect": { "qian": -12, "shiming": 3, "minxin": 1 },
+      "next": "v1c4p3", "reply": "信递进去了。门房说，大人忙。"
+    },
+    {
+      "id": "b12", "chapter": "v2c1", "page": "v2c1p1", "text": "先与窗边那人喝一碗",
+      "effect": { "qian": -15, "haoqi": 3, "favor": { "libai": 2 }, "ti": -2 },
+      "next": "v2c1p2", "reply": "酒是甜的，人是野的。一碗下肚，你听见他讲了三个长安的笑话。"
+    },
+    {
+      "id": "b13", "chapter": "v2c1", "page": "v2c1p1", "text": "先与角落里那位论诗",
+      "effect": { "shiming": 4, "favor": { "dufu": 2 } },
+      "next": "v2c1p2", "reply": "他说话很慢，每一句都像先在心里过了一遍秤。"
+    },
+    {
+      "id": "b14", "chapter": "v2c1", "page": "v2c1p1", "text": "谁也不打扰，独自去龙门",
+      "effect": { "ti": -5, "jianwen": 3 },
+      "next": "v2c1p3", "reply": "伊水很静。你在佛前站了很久，回头看时，那两个人正一前一后走来。"
+    },
+    {
+      "id": "b15", "chapter": "v2c1", "page": "v2c1p2", "text": "由他吹嘘，你只管听",
+      "effect": { "favor": { "libai": 2 }, "qian": -8 },
+      "next": "v2c1p3", "reply": "他讲长安讲了半个时辰，讲完自己先困了。"
+    },
+    {
+      "id": "b16", "chapter": "v2c1", "page": "v2c1p2", "text": "起身，去看看龙门",
+      "effect": { "ti": -4, "jianwen": 2, "favor": { "dufu": 1 } },
+      "next": "v2c1p3", "reply": "三个人走在伊水边，谁也不肯走中间。"
+    },
+    {
+      "id": "b17", "chapter": "v2c1", "page": "v2c1p4", "text": "折一枝牡丹送他",
+      "effect": { "qian": -6, "favor": { "dufu": 2 }, "flags": ["zhehua"] },
+      "next": "v2c1p5", "reply": "他接过花，闻了闻，说：「花不该离枝。」话虽这么说，还是攥着没放。"
+    },
+    {
+      "id": "b18", "chapter": "v2c1", "page": "v2c1p4", "text": "只看，不折",
+      "effect": { "minxin": 2, "shiming": 1 },
+      "next": "v2c1p5", "reply": "你看了一下午。花在风里摇，摇得比谁都自在。"
+    },
+    {
+      "id": "b19", "chapter": "v2c2", "page": "v2c2p3", "text": "提笔就写《清平调》",
+      "effect": { "shiming": 7, "minxin": -3, "qian": 30, "flags": ["qingping"] },
+      "next": "v2c2p4", "reply": "笔落得很快。写完全场叫好，只有你自己没笑。"
+    },
+    {
+      "id": "b20", "chapter": "v2c2", "page": "v2c2p3", "text": "推说醉了，写不得",
+      "effect": { "haoqi": 5, "minxin": 3, "favor": { "libai": 2 }, "flags": ["refused_qingping"] },
+      "next": "v2c2p4", "reply": "内侍的脸绿了。贵妃倒是笑了一声，说：「那就让他睡。」"
+    },
+    {
+      "id": "b21", "chapter": "v2c2", "page": "v2c2p4", "text": "留在长安，再谋个实职",
+      "effect": { "qian": 40, "shiming": 3, "flags": ["stay_changan"] },
+      "next": "v2c2p5", "reply": "你留下了。宫墙很高，月亮每天卡在同一个地方。"
+    },
+    {
+      "id": "b22", "chapter": "v2c2", "page": "v2c2p4", "text": "上书请辞，回山里去",
+      "effect": { "haoqi": 4, "ti": 6, "minxin": 2, "flags": ["left_changan"] },
+      "next": "v2c2p5", "reply": "折子递上去，三天没有回音。第四天，赏赐下来了。"
+    },
+    {
+      "id": "b23", "chapter": "v2c3", "page": "v2c3p3", "text": "救人，先灌热汤",
+      "effect": { "qian": -20, "minxin": 6, "favor": { "dufu": 2 } },
+      "next": "v2c3p4", "reply": "书生醒了，抱着书哭。你替他付了酒钱，没留名字。"
+    },
+    {
+      "id": "b24", "chapter": "v2c3", "page": "v2c3p3", "text": "绕开走，赶路要紧",
+      "effect": { "qian": 5, "minxin": -5, "favor": { "dufu": -1 } },
+      "next": "v2c3p4", "reply": "走出去半里，你回头看了一眼。那人还躺着，书还在怀里。"
+    },
+    {
+      "id": "b25", "chapter": "v2c3", "page": "v2c3p4", "text": "三人同去齐鲁",
+      "effect": { "qian": -10, "ti": -6, "favor": { "libai": 2, "dufu": 1 } },
+      "next": "v2c3p5", "reply": "三匹马并排走。走着走着，总有一匹落到后面。"
+    },
+    {
+      "id": "b26", "chapter": "v2c3", "page": "v2c3p4", "text": "各自远游，江湖再见",
+      "effect": { "haoqi": 4, "qian": 10, "flags": ["jianghu"] },
+      "next": "v2c3p5", "reply": "你们在岔路口拱了拱手。谁也没说何时再见。"
+    },
+    {
+      "id": "b27", "chapter": "v2c4", "page": "v2c4p4", "text": "把诗念给挑夫听",
+      "effect": { "minxin": 4, "shiming": 2, "favor": { "dufu": 1 } },
+      "next": "v2c4p5", "reply": "挑夫听完，说：「听懂了。就是山高。」"
+    },
+    {
+      "id": "b28", "chapter": "v2c4", "page": "v2c4p4", "text": "诗是自己的，收好",
+      "effect": { "shiming": 4 },
+      "next": "v2c4p5", "reply": "你把纸折好，塞进贴身的袋子。"
+    },
+    {
+      "id": "b29", "chapter": "v2c5", "page": "v2c5p3", "text": "迈进去",
+      "effect": { "haoqi": 6, "shiming": 5, "flags": ["entered_tianmu"] },
+      "next": "v2c5p4", "reply": "门后没有天，只有风。风里有很远的酒香。"
+    },
+    {
+      "id": "b30", "chapter": "v2c5", "page": "v2c5p3", "text": "退一步，回头是岸",
+      "effect": { "ti": 8, "minxin": 3, "flags": ["stepped_back"] },
+      "next": "v2c5p4", "reply": "你退了一步。门慢慢合上，合得很轻。"
+    },
+    {
+      "id": "b31", "chapter": "v2c6", "page": "v2c6p4", "text": "接下聘书，随永王出山",
+      "effect": { "haoqi": 6, "qian": 50, "flags": ["yongwang"] },
+      "next": "#end", "reply": "你把剑挂上腰。宗氏没有送你到门口。"
+    },
+    {
+      "id": "b32", "chapter": "v2c6", "page": "v2c6p4", "text": "留在庐山，烧了聘书",
+      "effect": { "ti": 6, "minxin": 4, "shiming": 2, "flags": ["stay_lushan"] },
+      "next": "#end", "reply": "纸烧起来，火很小。看着它烧完，你才觉得心里安静。"
+    },
+    {
+      "id": "b33", "chapter": "v2c7", "page": "v2c7p3", "text": "登楼，另写一首",
+      "effect": { "shiming": 5, "ti": -3, "flags": ["try_beat_cuihao"] },
+      "next": "v2c7p4", "reply": "你写了，写完自己摇头。不如他。但也不坏。"
+    },
+    {
+      "id": "b34", "chapter": "v2c7", "page": "v2c7p3", "text": "不写了，下楼喝酒",
+      "effect": { "qian": -8, "haoqi": 3, "minxin": 2 },
+      "next": "v2c7p4", "reply": "酒不错。你把崔颢的诗背上，背到第三遍，忽然服气了。"
+    },
+    {
+      "id": "b35", "chapter": "v2c8", "page": "v2c8p2", "text": "请渔夫喝一碗酒",
+      "effect": { "qian": -10, "minxin": 5, "favor": { "dufu": 1 } },
+      "next": "v2c8p3", "reply": "渔夫喝了，抹抹嘴，说这酒比他的鱼贵。两个人都笑了。"
+    },
+    {
+      "id": "b36", "chapter": "v2c8", "page": "v2c8p2", "text": "沉默着看湖",
+      "effect": { "shiming": 4, "ti": 2 },
+      "next": "v2c8p3", "reply": "湖很大，大到可以装下一个人所有的话。"
+    },
+    {
+      "id": "b37", "chapter": "v3c1", "page": "v3c1p3", "text": "就在这里盖一间屋",
+      "effect": { "qian": -30, "ti": -3, "minxin": 3 },
+      "next": "v3c1p4", "reply": "屋子盖了一半，木料不够。你在梁上刻了一行小字，算作落成。"
+    },
+    {
+      "id": "b38", "chapter": "v3c1", "page": "v3c1p3", "text": "不盖了，继续南下入蜀",
+      "effect": { "ti": -6, "jianwen": 2, "qian": 5 },
+      "next": "v3c1p4", "reply": "你把量地的绳子收起来，绳子上的结一个也没解开。"
+    },
+    {
+      "id": "b39", "chapter": "v3c2", "page": "v3c2p3", "text": "追出去，把茅草要回来",
+      "effect": { "ti": -4, "minxin": 2, "haoqi": 2 },
+      "next": "v3c2p4", "reply": "孩子跑得快，你追得慢。最后他松了手，你也松了气。"
+    },
+    {
+      "id": "b40", "chapter": "v3c2", "page": "v3c2p3", "text": "算了，让风拿去",
+      "effect": { "shiming": 3, "ti": 2 },
+      "next": "v3c2p4", "reply": "风把茅草吹得满天都是。你站在下面看，忽然觉得好看。"
+    },
+    {
+      "id": "b41", "chapter": "v3c2", "page": "v3c2p4", "text": "写信求严武举荐",
+      "effect": { "qian": 40, "shiming": 4, "minxin": -2, "flags": ["qiujian"] },
+      "next": "v3c2p5", "reply": "严武回了信，很短，末尾有四个字：「知道了，来。」"
+    },
+    {
+      "id": "b42", "chapter": "v3c2", "page": "v3c2p4", "text": "不求了，安心写诗",
+      "effect": { "shiming": 6, "minxin": 5, "flags": ["shishi"] },
+      "next": "v3c2p5", "reply": "你把纸铺开，一写写到天亮。写完，手是抖的，心是静的。"
+    },
+    {
+      "id": "b43", "chapter": "v3c3", "page": "v3c3p3", "text": "写《秋兴八首》",
+      "effect": { "shiming": 8, "ti": -4, "flags": ["qiuxing"] },
+      "next": "v3c3p4", "reply": "八首写完，窗纸已经白了。你把笔搁下，听见江上有船在走。"
+    },
+    {
+      "id": "b44", "chapter": "v3c3", "page": "v3c3p3", "text": "不写了，睡吧",
+      "effect": { "ti": 8, "minxin": 2 },
+      "next": "v3c3p4", "reply": "你躺下，闭眼，眼前全是长安的灯。"
+    },
+    {
+      "id": "b45", "chapter": "v3c4", "page": "v3c4p3", "text": "去当涂，投奔族叔，就此归隐",
+      "effect": { "haoqi": 4, "ti": 3, "flags": ["libai_final", "yinshan"] },
+      "next": "v3c4p4", "reply": "你把剑卖了，换了两坛酒和一匹老马。"
+    },
+    {
+      "id": "b46", "chapter": "v3c4", "page": "v3c4p3", "text": "再游几年，江湖未老",
+      "effect": { "haoqi": 6, "qian": -20, "flags": ["jianghu"] },
+      "next": "v3c4p4", "reply": "你把酒囊灌满，往船头一坐。船夫问去哪儿，你说：随便。"
+    },
+    {
+      "id": "b47", "chapter": "v3c5", "page": "v3c5p3", "text": "把这首歌记下来",
+      "effect": { "shiming": 6, "minxin": 4, "flags": ["jiangnan_song"] },
+      "next": "v3c5p4", "reply": "你记下了调子，记不下嗓子里的沙。"
+    },
+    {
+      "id": "b48", "chapter": "v3c5", "page": "v3c5p3", "text": "只是听，不写",
+      "effect": { "minxin": 5, "ti": 3 },
+      "next": "v3c5p4", "reply": "风把歌声吹散。你坐着，一直坐到江上起雾。"
+    },
+    {
+      "id": "b49", "chapter": "v4c1", "page": "v4c1p3", "text": "写下一个「诗」字",
+      "effect": { "shiming": 5, "flags": ["wenmai", "main_done"] },
+      "next": "#end", "reply": "笔尖顿了一下。墨在纸上开成一朵花。"
+    },
+    {
+      "id": "b50", "chapter": "v4c1", "page": "v4c1p3", "text": "写下一个「酒」字",
+      "effect": { "haoqi": 5, "flags": ["libai_final", "main_done"] },
+      "next": "#end", "reply": "你写完，忽然很想喝一碗。"
+    },
+    {
+      "id": "b51", "chapter": "v4c1", "page": "v4c1p3", "text": "写下一个「人」字",
+      "effect": { "minxin": 5, "flags": ["shishi", "main_done"] },
+      "next": "#end", "reply": "这一笔最难。人字两撇，一撇是自己，一撇是别人。"
+    },
+    {
+      "id": "b52", "chapter": "v4c1", "page": "v4c1p3", "text": "不写，把笔搁下",
+      "effect": { "ti": 5, "flags": ["jianghu", "main_done"] },
+      "next": "#end", "reply": "笔搁在纸上，滚了半圈，停住了。"
+    }
+  ]
+}

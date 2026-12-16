@@ -1,0 +1,276 @@
+/* state.js — 进度、存档、数值与收集 */
+(function (global) {
+  'use strict';
+
+  var KEY = 'duli.v1';
+  var S = {};
+
+  var DEFAULT_STATS = { qian: 120, ti: 100, shiming: 10, minxin: 20, haoqi: 10, jianwen: 0 };
+
+  S.newState = function () {
+    return {
+      version: 1,
+      chapterId: 'v1c1',
+      pageId: 'v1c1p1',
+      who: 'libai',
+      stats: JSON.parse(JSON.stringify(DEFAULT_STATS)),
+      favor: { libai: 0, dufu: 0 },
+      flags: {},
+      poems: [],
+      people: [],
+      places: [],
+      fenghua: [],
+      realms: [],
+      souls: [],
+      items: [],
+      endings: [],
+      sidequests: {},
+      dungeons: {},
+      history: [],
+      branchLog: [],
+      visited: []
+    };
+  };
+
+  var current = null;
+
+  S.get = function () {
+    if (!current) current = S.newState();
+    return current;
+  };
+  S.set = function (st) { current = st; };
+
+  function readRaw(slot) {
+    try {
+      var raw = localStorage.getItem(KEY + '.slot' + slot);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  S.hasSlot = function (slot) {
+    var d = readRaw(slot);
+    return !!(d && d.state);
+  };
+
+  S.slotInfo = function (slot) {
+    var d = readRaw(slot);
+    if (!d || !d.state) return null;
+    var st = d.state;
+    var ch = Data.chapter(st.chapterId);
+    var pl = Data.place(ch && ch.place);
+    return {
+      slot: slot,
+      time: d.time || 0,
+      chapter: ch ? ch.title : st.chapterId,
+      volume: ch ? (ch.volume + ' · ' + ch.volumeTitle) : '',
+      place: pl ? pl.tang : '',
+      page: st.pageId
+    };
+  };
+
+  S.save = function (slot) {
+    try {
+      localStorage.setItem(KEY + '.slot' + slot, JSON.stringify({ time: Date.now(), state: S.get() }));
+      S.setSettings({ lastSlot: slot });
+      return true;
+    } catch (e) {
+      U.toast('存档失败：浏览器存储不可用', 'err');
+      return false;
+    }
+  };
+
+  S.load = function (slot) {
+    var d = readRaw(slot);
+    if (!d || !d.state) return false;
+    current = d.state;
+    if (!current.stats) current.stats = JSON.parse(JSON.stringify(DEFAULT_STATS));
+    S.setSettings({ lastSlot: slot });
+    return true;
+  };
+
+  S.clearSlot = function (slot) {
+    localStorage.removeItem(KEY + '.slot' + slot);
+  };
+
+  S.lastSlot = function () {
+    var s = S.settings();
+    return typeof s.lastSlot === 'number' ? s.lastSlot : 0;
+  };
+
+  /* ── 设置 ── */
+  S.settings = function () {
+    try {
+      var raw = localStorage.getItem(KEY + '.settings');
+      return raw ? JSON.parse(raw) : { audio: true, ambient: false, theme: 'day', lastSlot: 0 };
+    } catch (e) { return { audio: true, ambient: false, theme: 'day', lastSlot: 0 }; }
+  };
+  S.setSettings = function (patch) {
+    var s = S.settings();
+    Object.keys(patch).forEach(function (k) { s[k] = patch[k]; });
+    try { localStorage.setItem(KEY + '.settings', JSON.stringify(s)); } catch (e) {}
+    return s;
+  };
+
+  /* ── 数值 ── */
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  S.apply = function (effect) {
+    if (!effect) return [];
+    var st = S.get();
+    var notes = [];
+    ['qian', 'ti', 'shiming', 'minxin', 'haoqi', 'jianwen'].forEach(function (k) {
+      if (typeof effect[k] === 'number' && effect[k] !== 0) {
+        var before = st.stats[k] || 0;
+        var max = (k === 'shiming' || k === 'minxin' || k === 'haoqi') ? 100 : 999;
+        st.stats[k] = clamp(before + effect[k], 0, max);
+        notes.push(labelOf(k) + (effect[k] > 0 ? ' +' : ' ') + effect[k]);
+      }
+    });
+    if (effect.favor) {
+      Object.keys(effect.favor).forEach(function (who) {
+        st.favor[who] = (st.favor[who] || 0) + effect.favor[who];
+        notes.push((who === 'libai' ? '李白' : '杜甫') + '好感 ' + (effect.favor[who] > 0 ? '+' : '') + effect.favor[who]);
+      });
+    }
+    if (effect.flags) effect.flags.forEach(function (f) { st.flags[f] = true; });
+    if (effect.unsetFlags) effect.unsetFlags.forEach(function (f) { delete st.flags[f]; });
+    if (effect.collect) {
+      Object.keys(effect.collect).forEach(function (kind) {
+        (effect.collect[kind] || []).forEach(function (id) { S.collect(kind, id); });
+      });
+    }
+    if (effect.items) effect.items.forEach(function (it) { if (st.items.indexOf(it) < 0) st.items.push(it); });
+    return notes;
+  };
+
+  function labelOf(k) {
+    return { qian: '盘缠', ti: '体力', shiming: '诗名', minxin: '民心', haoqi: '豪气', jianwen: '见闻' }[k] || k;
+  }
+  S.labelOf = labelOf;
+
+  S.collect = function (kind, id) {
+    var st = S.get();
+    var map = { poem: 'poems', person: 'people', place: 'places', fenghua: 'fenghua', realm: 'realms', soul: 'souls', item: 'items' };
+    var key = map[kind];
+    if (!key) return false;
+    if (st[key].indexOf(id) >= 0) return false;
+    st[key].push(id);
+    return true;
+  };
+
+  S.has = function (kind, id) {
+    var map = { poem: 'poems', person: 'people', place: 'places', fenghua: 'fenghua', realm: 'realms', soul: 'souls', item: 'items', ending: 'endings' };
+    var key = map[kind];
+    return key ? S.get()[key].indexOf(id) >= 0 : false;
+  };
+
+  /* 收集率：诗章 / 诗境 / 风华卡 三类加权 */
+  S.collectRate = function () {
+    var st = S.get();
+    var total = (Data.poems.length || 1) + (Data.realms.length || 1) + (Data.fenghua.length || 1);
+    var got = st.poems.length + st.realms.length + st.fenghua.length;
+    return Math.min(1, got / total);
+  };
+
+  /* ── 行进 ── */
+  S.travel = function (pageId) {
+    var rec = Data.page(pageId);
+    if (!rec) return false;
+    var st = S.get();
+    st.chapterId = rec.chapter.id;
+    st.pageId = pageId;
+    if (st.visited.indexOf(pageId) < 0) st.visited.push(pageId);
+    st.history.push({ chapter: rec.chapter.id, page: pageId, at: Date.now() });
+    if (st.history.length > 400) st.history.shift();
+    if (rec.chapter.place) {
+      S.collect('place', rec.chapter.place);
+      var pl = Data.place(rec.chapter.place);
+      if (pl && pl.figures) {
+        pl.figures.forEach(function (name) {
+          var person = Data.people.filter(function (x) { return x.name === name; })[0];
+          if (person) S.collect('person', person.id);
+        });
+      }
+    }
+    return true;
+  };
+
+  S.logBranch = function (branchId, text) {
+    S.get().branchLog.push({ id: branchId, text: text, at: Date.now() });
+    if (S.get().branchLog.length > 200) S.get().branchLog.shift();
+  };
+
+  /* ── 支线 / 副本 ── */
+  S.sq = function (id) {
+    var st = S.get();
+    if (!st.sidequests[id]) st.sidequests[id] = { step: 0, done: false, picks: [] };
+    return st.sidequests[id];
+  };
+  S.dungeonState = function (id) {
+    var st = S.get();
+    if (!st.dungeons[id]) st.dungeons[id] = { done: false, page: 0 };
+    return st.dungeons[id];
+  };
+
+  /* ── 结局判定 ── */
+  function meets(cond, st) {
+    if (!cond) return false;
+    if (typeof cond.shiming === 'number' && st.stats.shiming < cond.shiming) return false;
+    if (typeof cond.minxin === 'number' && st.stats.minxin < cond.minxin) return false;
+    if (typeof cond.haoqi === 'number' && st.stats.haoqi < cond.haoqi) return false;
+    if (typeof cond.jianwen === 'number' && st.stats.jianwen < cond.jianwen) return false;
+    if (typeof cond.collect === 'number' && S.collectRate() < cond.collect) return false;
+    if (cond.flags && cond.flags.length) {
+      for (var i = 0; i < cond.flags.length; i++) if (!st.flags[cond.flags[i]]) return false;
+    }
+    if (cond.anyFlags && cond.anyFlags.length) {
+      var hit = cond.anyFlags.some(function (f) { return st.flags[f]; });
+      if (!hit) return false;
+    }
+    if (typeof cond.favor === 'number') {
+      if ((st.favor.libai + st.favor.dufu) / 2 < cond.favor) return false;
+    }
+    if (typeof cond.dungeons === 'number') {
+      var dn = Object.keys(st.dungeons).filter(function (k) { return st.dungeons[k].done; }).length;
+      if (dn < cond.dungeons) return false;
+    }
+    if (typeof cond.realms === 'number' && st.realms.length < cond.realms) return false;
+    return true;
+  }
+  S.meets = meets;
+
+  S.endingStatus = function () {
+    var st = S.get();
+    return Data.endings.map(function (e) {
+      var ok = meets(e.cond, st);
+      var done = st.endings.indexOf(e.id) >= 0;
+      return { ending: e, condMet: ok, unlocked: done };
+    });
+  };
+
+  S.unlockEnding = function (id) {
+    var st = S.get();
+    if (st.endings.indexOf(id) < 0) { st.endings.push(id); return true; }
+    return false;
+  };
+
+  /* 终章结算：按优先级取第一个满足条件的结局 */
+  S.resolveEnding = function () {
+    var order = ['E05', 'E01', 'E02', 'E03', 'E04', 'E06'];
+    var st = S.get();
+    for (var i = 0; i < order.length; i++) {
+      var e = Data.ending(order[i]);
+      if (e && meets(e.cond, st)) return e;
+    }
+    return Data.ending('E06') || Data.endings[0];
+  };
+
+  S.snapshot = function () {
+    return JSON.parse(JSON.stringify(S.get()));
+  };
+  S.restore = function (snap) {
+    current = JSON.parse(JSON.stringify(snap));
+  };
+
+  global.State = S;
+})(window);

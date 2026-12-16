@@ -1,0 +1,399 @@
+/* book.js — 书页渲染、翻页、批注、行进 */
+(function (global) {
+  'use strict';
+
+  var B = {};
+  var el = {};
+  var noteTab = 'poem';
+
+  function cache() {
+    el.book = U.$('#book');
+    el.leafRight = U.$('#leafRight');
+    el.story = U.$('#story');
+    el.choices = U.$('#choices');
+    el.chVol = U.$('#chVol');
+    el.chTitle = U.$('#chTitle');
+    el.chMeta = U.$('#chMeta');
+    el.indicator = U.$('#pgIndicator');
+    el.artFrame = U.$('#artFrame');
+    el.artCaption = U.$('#artCaption');
+    el.pageNoL = U.$('#pageNoLeft');
+    el.pageNoR = U.$('#pageNoRight');
+    el.marginTabs = U.$('#marginTabs');
+    el.marginPanel = U.$('#marginPanel');
+    el.stEra = U.$('#stEra');
+    el.stDate = U.$('#stDate');
+    el.stPlace = U.$('#stPlace');
+    el.stQian = U.$('#stQian');
+    el.stTi = U.$('#stTi');
+    el.stShiming = U.$('#stShiming');
+    el.stMinxin = U.$('#stMinxin');
+    el.stHaoqi = U.$('#stHaoqi');
+    el.whoBtn = U.$('#whoBtn');
+  }
+
+  function chapter() { return Data.chapter(State.get().chapterId); }
+  function page() {
+    var rec = Data.page(State.get().pageId);
+    return rec ? rec.page : null;
+  }
+  B.chapter = chapter;
+  B.page = page;
+
+  /* ── 状态栏 ── */
+  B.updateStatus = function () {
+    var st = State.get();
+    var ch = chapter();
+    if (!ch) return;
+    var pl = Data.place(ch.place);
+    el.stEra.textContent = ch.era || '开元';
+    el.stDate.textContent = ch.date || '';
+    el.stPlace.textContent = pl ? (pl.tang + (pl.modern ? '·' + pl.modern : '')) : (ch.place || '');
+    el.stQian.textContent = st.stats.qian;
+    el.stTi.textContent = st.stats.ti;
+    el.stShiming.textContent = st.stats.shiming;
+    el.stMinxin.textContent = st.stats.minxin;
+    el.stHaoqi.textContent = st.stats.haoqi;
+    el.whoBtn.textContent = st.who === 'dufu' ? '杜' : '李';
+    el.whoBtn.title = '当前视角：' + (st.who === 'dufu' ? '杜甫' : '李白') + '（点击切换）';
+  };
+
+  /* ── 正文段落 ── */
+  function paragraph(p) {
+    if (typeof p === 'string') {
+      var cls = '';
+      if (/^「|^“/.test(p)) cls = ' class="dlg"';
+      return '<p' + cls + '>' + inline(p) + '</p>';
+    }
+    if (p.verse) {
+      return '<div class="verse">' + inline(p.verse) + (p.note ? '<small>' + U.esc(p.note) + '</small>' : '') + '</div>';
+    }
+    if (p.say) {
+      return '<p class="dlg"><span class="say">' + U.esc(p.who || '旁白') + '：</span>' + inline(p.say) + '</p>';
+    }
+    return '<p>' + inline(p.text || '') + '</p>';
+  }
+
+  function inline(s) {
+    return U.esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<span class="em">$1</span>');
+  }
+
+  /* ── 插画 ── */
+  var ART = {
+    snow: 'assets/paintings/ink-snow.svg',
+    river: 'assets/paintings/ink-river.svg',
+    moon: 'assets/paintings/ink-moon.svg',
+    city: 'assets/paintings/ink-city.svg',
+    mountain: 'assets/paintings/ink-mountain.svg',
+    bamboo: 'assets/paintings/ink-bamboo.svg'
+  };
+
+  function artKey(ch, pg) {
+    var k = (pg && pg.art) || (ch && ch.art) || 'mountain';
+    return ART[k] ? k : 'mountain';
+  }
+
+  function renderArt(ch, pg) {
+    var key = artKey(ch, pg);
+    el.artFrame.innerHTML =
+      '<img src="' + ART[key] + '" alt="水墨插画" onerror="this.style.display=\'none\'">';
+    var pl = Data.place(ch.place);
+    var cap = (pg && pg.caption) || (pl ? pl.poem : '') || '';
+    var placeName = pl ? (pl.tang + ' · ' + pl.modern) : '';
+    el.artCaption.innerHTML = (cap ? '<span class="art-poem">' + U.esc(cap) + '</span>' : '') +
+      (placeName ? '<br><span class="art-place">' + U.esc(placeName) + '</span>' : '');
+  }
+
+  /* ── 批注 ── */
+  function noteOf(pg) {
+    if (!pg) return null;
+    var n = pg.note || {};
+    var ch = chapter();
+    var pl = ch ? Data.place(ch.place) : null;
+    var out = {
+      poem: n.poem || (pl ? pl.poem : ''),
+      yine: n.yine || '',
+      geo: n.geo || (pl ? [pl.dao, pl.zhou, (pl.mountains || []).join('、')].filter(Boolean).join(' · ') : ''),
+      gushi: n.gushi || ''
+    };
+    return out;
+  }
+
+  function renderMargin(pg) {
+    var n = noteOf(pg) || {};
+    var label = { poem: '诗章', yine: '雅趣', geo: '地理', gushi: '典故' }[noteTab];
+    var text = n[noteTab];
+    el.marginPanel.innerHTML =
+      '<h4>' + label + '</h4>' +
+      (text ? '<div>' + U.esc(text) + '</div>' : '<div class="mp-label">此处无批注，且听风过。</div>');
+    U.$$('#marginTabs button').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.note === noteTab);
+    });
+  }
+
+  /* ── 选项 ── */
+  function branchEl(b, i) {
+    var st = State.get();
+    var ok = true, why = '';
+    if (b.cond) {
+      if (typeof b.cond.qian === 'number' && st.stats.qian < b.cond.qian) { ok = false; why = '盘缠不足'; }
+      if (typeof b.cond.ti === 'number' && st.stats.ti < b.cond.ti) { ok = false; why = '体力不支'; }
+      if (typeof b.cond.shiming === 'number' && st.stats.shiming < b.cond.shiming) { ok = false; why = '诗名未至'; }
+      if (b.cond.flags) {
+        b.cond.flags.forEach(function (f) { if (!st.flags[f]) { ok = false; why = '时机未到'; } });
+      }
+      if (b.cond.notFlags) {
+        b.cond.notFlags.forEach(function (f) { if (st.flags[f]) { ok = false; why = '此事已了'; } });
+      }
+    }
+    var btn = U.el('button', 'choice',
+      '<span class="c-idx">' + (i + 1) + '</span>' +
+      '<span class="c-text">' + U.esc(b.text) + '</span>' +
+      (ok ? '' : '<span class="c-cond">' + U.esc(why || '不可选') + '</span>'));
+    btn.type = 'button';
+    btn.disabled = !ok;
+    btn.addEventListener('click', function () {
+      Audio.play('pluck');
+      applyBranch(b);
+    });
+    return btn;
+  }
+
+  function applyBranch(b) {
+    var notes = State.apply(b.effect);
+    State.logBranch(b.id, b.text);
+    if (notes.length) U.toast(notes.join(' · '));
+    if (b.reply) U.toast(b.reply);
+    if (b.flagText && b.effect && b.effect.flags) {
+      b.effect.flags.forEach(function (f) { if (String(f).indexOf('ending') === 0) U.toast(b.flagText); });
+    }
+    if (b.next === '#end') {
+      B.chapterEnd();
+    } else if (b.next && b.next !== '#stay') {
+      goTo(b.next, 1);
+    } else {
+      B.render();
+    }
+  }
+
+  /* ── 渲染 ── */
+  B.render = function (dir) {
+    var ch = chapter();
+    var pg = page();
+    if (!ch || !pg) { U.toast('书页散佚，回到目录看看', 'err'); return; }
+
+    var idx = (ch.pages || []).indexOf(pg);
+    el.chVol.textContent = ch.volume + ' · ' + ch.volumeTitle;
+    el.chTitle.textContent = ch.title;
+    var pl = Data.place(ch.place);
+    el.chMeta.textContent = [ch.era, ch.date, pl ? pl.tang : ''].filter(Boolean).join(' · ');
+
+    var html = (pg.text || []).map(paragraph).join('');
+    if (pg.verse && pg.verse.length) {
+      html += pg.verse.map(function (v) { return '<div class="verse">' + inline(v) + '</div>'; }).join('');
+    }
+    el.story.innerHTML = html;
+    el.story.scrollTop = 0;
+
+    el.choices.innerHTML = '';
+    var branches = Data.branchesOfPage(pg.id);
+    branches.forEach(function (b, i) { el.choices.appendChild(branchEl(b, i)); });
+
+    if (pg.realm) {
+      var r = Data.realm(pg.realm);
+      if (r) {
+        var done = State.has('realm', pg.realm);
+        var rb = U.el('button', 'choice', '<span class="c-idx">境</span><span class="c-text">' +
+          (done ? '再入诗境 · ' : '入诗境 · ') + U.esc(r.name) + '</span>' +
+          '<span class="c-cond">' + U.esc(r.type) + '</span>');
+        rb.type = 'button';
+        rb.addEventListener('click', function () { global.Realm.enter(r.id); });
+        el.choices.appendChild(rb);
+      }
+    }
+
+    if (pg.next === '#end' && !branches.length) {
+      var isFinal = !Data.nextChapter(ch.id);
+      var endBtn = U.el('button', 'choice', '<span class="c-idx">终</span><span class="c-text">' +
+        (isFinal ? '合上这一卷' : '本章终') + '</span>');
+      endBtn.type = 'button';
+      endBtn.addEventListener('click', function () { B.chapterEnd(); });
+      el.choices.appendChild(endBtn);
+    }
+
+    (pg.sidequests || []).forEach(function (sqId) {
+      var sq = Data.sidequest(sqId);
+      if (!sq) return;
+      var done = State.get().flags[sq.flag];
+      var sb = U.el('button', 'choice', '<span class="c-idx">支</span><span class="c-text">' +
+        (done ? '再入幻境 · ' : '支线 · ') + U.esc(sq.name) + '</span>' +
+        '<span class="c-cond">幻境</span>');
+      sb.type = 'button';
+      sb.addEventListener('click', function () { global.Tools.openSidequest(sqId); });
+      el.choices.appendChild(sb);
+    });
+
+    el.indicator.textContent = (idx + 1) + ' / ' + (ch.pages || []).length;
+    el.pageNoL.textContent = '卷之 ' + (ch.volume || '');
+    el.pageNoR.textContent = (ch.no || '') + (idx >= 0 ? ' · 第' + (idx + 1) + '页' : '');
+
+    renderArt(ch, pg);
+    renderMargin(pg);
+    B.updateStatus();
+
+    if (dir) turnAnim(dir, function () {});
+  };
+
+  function turnAnim(dir, after) {
+    var leaf = el.leafRight;
+    var sheet = U.el('div', 'flip-sheet' + (dir < 0 ? ' rev' : ''));
+    var clone = leaf.querySelector('.leaf-inner').cloneNode(true);
+    sheet.appendChild(clone);
+    leaf.appendChild(sheet);
+    Audio.play('page');
+    setTimeout(function () {
+      sheet.remove();
+      if (after) after();
+    }, 640);
+  }
+
+  /* 带翻页动画的跳转：先克隆旧页，再渲染新页 */
+  function goTo(pageId, dir) {
+    var rec = Data.page(pageId);
+    if (!rec) { U.toast('去路未开', 'err'); return; }
+    var leaf = el.leafRight;
+    var sheet = U.el('div', 'flip-sheet' + (dir < 0 ? ' rev' : ''));
+    sheet.appendChild(leaf.querySelector('.leaf-inner').cloneNode(true));
+    leaf.appendChild(sheet);
+    Audio.play('page');
+    State.travel(pageId);
+    B.render(0);
+    setTimeout(function () { sheet.remove(); }, 660);
+  }
+  B.goTo = goTo;
+
+  B.next = function () {
+    var ch = chapter(), pg = page();
+    if (!ch || !pg) return;
+    if (pg.next === '#end') { B.chapterEnd(); return; }
+    if (pg.next) { goTo(pg.next, 1); return; }
+    var i = ch.pages.indexOf(pg);
+    if (i + 1 < ch.pages.length) goTo(ch.pages[i + 1].id, 1);
+    else B.chapterEnd();
+  };
+
+  B.prev = function () {
+    var ch = chapter(), pg = page();
+    if (!ch || !pg) return;
+    var i = ch.pages.indexOf(pg);
+    if (i > 0) goTo(ch.pages[i - 1].id, -1);
+    else U.toast('已是本章第一页');
+  };
+
+  /* ── 章节结束 ── */
+  B.chapterEnd = function () {
+    var ch = chapter();
+    if (!ch) return;
+    var nextCh = Data.nextChapter(ch.id);
+    if (!nextCh) {
+      State.get().flags.main_done = true;
+      State.collect('place', ch.place);
+      var ending = State.resolveEnding();
+      if (ending) { global.Ending.show(ending); return; }
+    }
+    var body = U.el('div', '');
+    body.innerHTML =
+      '<p class="hint">' + U.esc(ch.volume + ' · ' + ch.volumeTitle + ' · ' + ch.title) + '　终</p>' +
+      '<p>这一页的墨还没干。你可以继续往前走，也可以回头再看一眼。</p>';
+    var api = U.modal({
+      title: '本章终',
+      body: body,
+      actions: [
+        { text: '回目录', kind: 'ghost', onClick: function () { global.App.toToc(); } },
+        {
+          text: nextCh ? '继续：' + nextCh.title : '去舆图',
+          kind: 'primary',
+          onClick: function () {
+            if (nextCh) {
+              State.get().flags['done_' + ch.id] = true;
+              State.save(State.lastSlot());
+              goTo(nextCh.pages[0].id, 1);
+            } else {
+              global.App.toMap();
+            }
+          }
+        }
+      ]
+    });
+    return api;
+  };
+
+  /* ── 打开章节 ── */
+  B.open = function (chapterId, pageId) {
+    var ch = Data.chapter(chapterId);
+    if (!ch) return false;
+    var target = pageId;
+    var rec = target ? Data.page(target) : null;
+    if (!rec || rec.chapter.id !== ch.id) target = (ch.pages && ch.pages[0] && ch.pages[0].id) || null;
+    if (!target) return false;
+    State.travel(target);
+    B.render(0);
+    return true;
+  };
+
+  /* ── 批注交互 ── */
+  function bind() {
+    U.$$('#marginTabs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (noteTab === b.dataset.note && el.marginPanel.classList.contains('open')) {
+          el.marginPanel.classList.remove('open');
+          b.classList.remove('active');
+          return;
+        }
+        noteTab = b.dataset.note;
+        el.marginPanel.classList.add('open');
+        renderMargin(page());
+      });
+    });
+    U.$('#prevBtn').addEventListener('click', function () { B.prev(); });
+    U.$('#nextBtn').addEventListener('click', function () { B.next(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (document.body.dataset.screen !== 'game') return;
+      if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+      if (U.$('.modal-mask') || U.$('#realmOverlay:not([hidden])')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); B.prev(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); B.next(); }
+      else if (e.key === 'Enter') {
+        var c = el.choices.querySelector('.choice:not([disabled])');
+        if (c) { e.preventDefault(); c.click(); }
+      } else if (/^[1-9]$/.test(e.key)) {
+        var list = el.choices.querySelectorAll('.choice');
+        var pick = list[parseInt(e.key, 10) - 1];
+        if (pick && !pick.disabled) { e.preventDefault(); pick.click(); }
+      }
+    });
+
+    var sx = 0, sy = 0;
+    el.book.addEventListener('touchstart', function (e) {
+      if (!e.touches || !e.touches[0]) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    el.book.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (dx < 0) B.next(); else B.prev();
+      }
+    }, { passive: true });
+  }
+
+  B.init = function () {
+    cache();
+    bind();
+  };
+
+  global.Book = B;
+})(window);
