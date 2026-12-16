@@ -148,7 +148,62 @@
 .ending-stats { margin-top: 22px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
 .ending-foot { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-/* ── 邮票 / 印章 ── */
+/* ── 台词浮层（李杜互谈 / NPC 闲话） ── */
+.talk-mask {
+  position: fixed; inset: 0; z-index: 65;
+  background: rgba(30, 24, 16, .42);
+  display: grid; place-items: center; padding: 20px;
+  opacity: 0; transition: opacity .22s;
+}
+.talk-mask[hidden] { display: none; }
+.talk-mask.in { opacity: 1; }
+.talk-card {
+  width: min(620px, 94vw); max-height: 80vh;
+  display: flex; flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--rule); border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  animation: popIn .24s ease-out;
+}
+.talk-head {
+  flex: none; height: 48px; padding: 0 14px 0 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--rule-2);
+}
+.talk-title { font-size: 13.5px; letter-spacing: .16em; color: var(--cinnabar); }
+.talk-lines {
+  flex: 1; overflow: auto; padding: 18px 20px 8px;
+  display: grid; gap: 10px; align-content: start;
+  font-size: 15px; line-height: 1.95;
+}
+.talk-line {
+  display: flex; gap: 10px; align-items: baseline;
+  animation: lineRise .5s ease both;
+}
+.talk-line.narr {
+  color: var(--ink-3); font-family: var(--font-kai); font-size: 14px; padding-left: 2px;
+}
+.talk-who {
+  flex: none; font-family: var(--font-kai); color: var(--ink-2);
+  font-size: 13.5px; letter-spacing: .1em;
+  border-right: 1px solid var(--rule); padding-right: 8px; min-width: 2.6em; text-align: right;
+}
+.talk-say { font-family: var(--font-kai); letter-spacing: .03em; color: var(--ink); }
+.talk-foot {
+  flex: none; padding: 10px 18px 14px;
+  display: flex; justify-content: flex-end; gap: 10px;
+  border-top: 1px solid var(--rule-2);
+}
+.pf-left { display: flex; align-items: center; gap: 2px; }
+#talkBtn { color: var(--cinnabar); }
+#talkBtn:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .talk-lines { padding: 14px 14px 6px; font-size: 14.5px; }
+  .talk-card { max-height: 74vh; }
+}
+
+/* ── 印章 ── */
 .seal-stamp {
   display: inline-grid; place-items: center;
   width: 46px; height: 46px; border: 2px solid var(--cinnabar); color: var(--cinnabar);

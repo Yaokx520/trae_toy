@@ -21,6 +21,7 @@
     el.pageNoR = U.$('#pageNoRight');
     el.marginTabs = U.$('#marginTabs');
     el.marginPanel = U.$('#marginPanel');
+    el.talkBtn = U.$('#talkBtn');
     el.stEra = U.$('#stEra');
     el.stDate = U.$('#stDate');
     el.stPlace = U.$('#stPlace');
@@ -241,12 +242,20 @@
     renderArt(ch, pg);
     renderMargin(pg);
     B.updateStatus();
+    refreshTalkBtn(ch);
 
     if (dir) turnAnim(dir, function () {});
   };
 
-  function turnAnim(dir, after) {
-    var leaf = el.leafRight;
+  /* 闲话按钮：当前地点还有可听台词时出现 */
+  function refreshTalkBtn(ch) {
+    if (!el.talkBtn || !global.Dialogue) return;
+    var has = global.Dialogue.has({ place: ch && ch.place });
+    el.talkBtn.hidden = !has;
+    el.talkBtn.title = has ? '听他们说话' : '';
+  }
+
+  function turnAnim(dir, after) {    var leaf = el.leafRight;
     var sheet = U.el('div', 'flip-sheet' + (dir < 0 ? ' rev' : ''));
     var clone = leaf.querySelector('.leaf-inner').cloneNode(true);
     sheet.appendChild(clone);
@@ -358,6 +367,14 @@
     });
     U.$('#prevBtn').addEventListener('click', function () { B.prev(); });
     U.$('#nextBtn').addEventListener('click', function () { B.next(); });
+    if (el.talkBtn) {
+      el.talkBtn.addEventListener('click', function () {
+        var ch = chapter();
+        if (!global.Dialogue) return;
+        if (!global.Dialogue.playRandom({ place: ch && ch.place })) U.toast('此处无人说话');
+        refreshTalkBtn(ch);
+      });
+    }
 
     document.addEventListener('keydown', function (e) {
       if (document.body.dataset.screen !== 'game') return;

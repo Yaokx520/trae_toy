@@ -102,9 +102,14 @@
         '<p class="hint">已行 ' + State.get().places.length + ' / ' + Data.places.length + ' 处。点击图上的地名，老朽给你讲古今。</p>' +
         '<div class="ms-actions">' +
         '  <button class="btn ghost small" id="sideGame">舆图考校</button>' +
+        '  <button class="btn ghost small" id="sideTalk">唠两句</button>' +
         '</div>';
       var g = U.$('#sideGame');
       if (g) g.addEventListener('click', function () { global.Games.pick(); });
+      var tk = U.$('#sideTalk');
+      if (tk) tk.addEventListener('click', function () {
+        if (!global.Dialogue || !global.Dialogue.playRandom({} )) U.toast('风里没人应声');
+      });
       return;
     }
     var visited = isVisited(p.id);
@@ -131,6 +136,7 @@
       }).join('') : '') +
       '<button class="btn ghost small" data-go="' + p.id + '">走到这里</button>' +
       '<button class="btn ghost small" data-games="1">考校舆图</button>' +
+      '<button class="btn ghost small" data-talk="' + p.id + '">唠两句</button>' +
       '</div>' +
       '<div class="ms-stories">' +
       ((p.stories || []).slice(0, 3).map(function (s) {
@@ -149,6 +155,11 @@
     });
     U.$$('#mapSide [data-games]').forEach(function (b) {
       b.addEventListener('click', function () { global.Games.pick(); });
+    });
+    U.$$('#mapSide [data-talk]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!global.Dialogue || !global.Dialogue.playRandom({ place: b.dataset.talk })) U.toast('此处无人说话');
+      });
     });
     U.$$('#mapSide [data-go]').forEach(function (b) {
       b.addEventListener('click', function () { jumpToPlace(b.dataset.go); });

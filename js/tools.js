@@ -144,13 +144,22 @@
               var other = Data.person(r.to);
               return '<p class="meta">与' + U.esc(other ? other.name : r.to) + '：' + U.esc(r.text) + '</p>';
             }).join('');
+            var acts = [];
+            if (global.Dialogue && global.Dialogue.has({ person: p.id })) {
+              acts.push({
+                text: '聊两句', kind: 'ghost', onClick: function () {
+                  setTimeout(function () { global.Dialogue.playRandom({ person: p.id }); }, 160);
+                }
+              });
+            }
+            acts.push({ text: '收起', kind: 'primary' });
             U.modal({
               title: p.name,
               body: '<p class="meta">' + U.esc([p.alias, p.life].filter(Boolean).join(' · ')) + '</p>' +
                 '<p>' + U.esc(p.brief || '') + '</p>' +
                 (p.quote ? '<div class="verse" style="font-family:var(--font-kai);margin:10px 0">「' + U.esc(p.quote) + '」</div>' : '') +
                 rel,
-              actions: [{ text: '收起', kind: 'primary' }]
+              actions: acts
             });
           });
         });

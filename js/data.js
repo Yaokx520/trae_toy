@@ -18,7 +18,8 @@
     anecdotes: 'data/fengwu/anecdotes.json',
     sidequests: 'data/sidequests/sidequests.json',
     dungeons: 'data/dungeons/dungeons.json',
-    realms: 'data/poetic-realms/realms.json'
+    realms: 'data/poetic-realms/realms.json',
+    dialogues: 'data/dialogues/dialogues.json'
   };
 
   var D = {
@@ -38,7 +39,8 @@
     anecdotes: [],
     sidequests: [],
     dungeons: [],
-    realms: []
+    realms: [],
+    dialogues: []
   };
 
   var idx = {
@@ -102,6 +104,8 @@
 
       D.realms = raw.realms.realms || [];
       D.realms.forEach(function (r) { idx.realm[r.id] = r; });
+
+      D.dialogues = (raw.dialogues && raw.dialogues.dialogues) || [];
 
       return D;
     });
