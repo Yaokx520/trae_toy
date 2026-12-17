@@ -5,33 +5,33 @@
   var M = {};
   var selected = null;
 
-  /* 底图：assets/map/tang-map.png，原始尺寸 1157 × 667 */
-  var PLATE = { w: 1157, h: 667, src: 'assets/map/tang-map.png' };
+  /* 底图：assets/map/tang-map.jpg，原始尺寸 1600 × 983（摄自 map.cj-online.uk 701 年舆图） */
+  var PLATE = { w: 1600, h: 983, src: 'assets/map/tang-map.jpg' };
 
   /* 各地在底图上的像素位置 */
   var PINS = {
-    suye: [55, 98],
-    dunhuang: [404, 190],
-    qinzhou: [560, 266],
-    changan: [658, 280],
-    luoyang: [712, 282],
-    liangsong: [764, 322],
-    liangshan: [778, 276],
-    taishan: [806, 247],
-    yangzhou: [832, 324],
-    jinling: [808, 350],
-    xuancheng: [812, 384],
-    dangtu: [816, 370],
-    lushan: [768, 394],
-    jiangxia: [752, 378],
-    yueyang: [734, 400],
-    xiangjiang: [726, 422],
-    kuizhou: [650, 384],
-    chengdu: [568, 366],
-    jiangyou: [574, 344],
-    jingmen: [700, 350],
-    anlu: [732, 345],
-    yuezhong: [842, 386]
+    suye: [45, 125],
+    dunhuang: [580, 221],
+    qinzhou: [884, 413],
+    changan: [973, 422],
+    luoyang: [1069, 412],
+    liangsong: [1157, 419],
+    liangshan: [1170, 372],
+    taishan: [1197, 357],
+    yangzhou: [1261, 486],
+    jinling: [1244, 497],
+    xuancheng: [1243, 533],
+    dangtu: [1236, 512],
+    lushan: [1167, 577],
+    jiangxia: [1120, 544],
+    yueyang: [1088, 583],
+    xiangjiang: [1083, 618],
+    kuizhou: [988, 530],
+    chengdu: [839, 545],
+    jiangyou: [857, 506],
+    jingmen: [1062, 530],
+    anlu: [1103, 522],
+    yuezhong: [1293, 563]
   };
 
   var MAP_LABEL = { jiangyou: '江油' };
@@ -181,7 +181,7 @@
     if (!style) return '';
     var visited = isVisited(p.id);
     var hasRealm = Data.realmsOfPlace(p.id).length > 0;
-    var left = PINS[p.id][0] / PLATE.w > 0.72;
+    var left = PINS[p.id][0] / PLATE.w > 0.79;
     return '<button type="button" class="map-dot' + (visited ? '' : ' upcoming') + (hasRealm ? ' realm' : '') +
       (selected === p.id ? ' sel' : '') + (left ? ' left' : '') + '" data-place="' + p.id + '" style="' + style + '"' +
       ' title="' + U.esc(p.tang + ' · 今 ' + p.modern) + '" aria-label="' + U.esc(p.tang + '，今 ' + p.modern) + '">' +
