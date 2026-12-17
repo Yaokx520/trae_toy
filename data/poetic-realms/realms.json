@@ -8,6 +8,7 @@
       "art": "assets/realms/pubu.jpg", "entry": "驻足",
       "scene": "水声先到，人后到。石上苔滑，日头被水气咬成一片白。",
       "prompt": "飞瀑溅起虹光，月华、酒香与剑气在岩前停住。",
+      "music": { "base": "yihuayijian", "cards": { "jian": "jianxiao", "jiu": "renjian", "pu": "tiandi", "hong": "yihuayijian", "tan": "xingcha", "xia": "tiandi", "he": "shanhai" } },
       "lines": ["飞流直下三千尺", "疑是银河落九天"],
       "cards": [
         { "id": "yue", "name": "月", "text": "石上生凉，水面有光。", "color": "#c9a84f", "sound": "moon" },
@@ -36,6 +37,7 @@
       "art": "assets/realms/taishan.jpg", "entry": "驻足",
       "scene": "天亮之前最冷。石阶结霜，脚踩上去咯吱响，东边一线青。",
       "prompt": "云海在石阶前退开，残月、新雪与雁影各自留痕。",
+      "music": { "base": "shanhai", "cards": { "yue": "tiandi", "xue": "tiandi", "yan": "cangshang", "song": "ruji", "ri": "wanxiang", "yun": "tiandi", "jie": "ruji", "feng": "shanhai" } },
       "lines": ["会当凌绝顶", "一览众山小"],
       "cards": [
         { "id": "yue", "name": "月", "text": "月还没落，挂在山脊上，像谁忘收的灯。", "color": "#c9a84f", "sound": "moon" },
@@ -64,6 +66,7 @@
       "art": "assets/realms/huanghelou.jpg", "entry": "端详",
       "scene": "楼板擦得发亮，酒气混着江风。墙上诗板新旧叠着，钉眼很密。",
       "prompt": "江风翻开诗板，远帆、垂柳、残酒与雁阵落在眼前。",
+      "music": { "base": "cangshang", "cards": { "zhou": "cangshang", "liu": "cangshang", "jiu": "renjian", "yan": "cangshang", "fan": "cangshang", "lou": "ruji", "chao": "tiandi", "di": "huajianci" } },
       "lines": ["孤帆远影碧空尽", "唯见长江天际流"],
       "cards": [
         { "id": "zhou", "name": "舟", "text": "船小，帆比船白。", "color": "#668ea3", "sound": "boat" },
@@ -92,6 +95,7 @@
       "art": "assets/realms/yueyang.jpg", "entry": "凭吊",
       "scene": "楼板底下就是水。风从窗缝钻进来，吹得灯歪，湖上全是响。",
       "prompt": "洞庭夜色涌上楼头，孤舟、碎月、岸柳与雁声浮现。",
+      "music": { "base": "ruji", "cards": { "zhou": "cangshang", "yue": "tiandi", "liu": "cangshang", "yan": "cangshang", "hu": "tiandi", "deng": "xingcha", "chao": "tiandi", "di": "cangshang" } },
       "lines": ["吴楚东南坼", "乾坤日夜浮"],
       "cards": [
         { "id": "zhou", "name": "舟", "text": "一叶舟横在湖心，不动，也没人。", "color": "#668ea3", "sound": "boat" },
@@ -120,6 +124,7 @@
       "art": "assets/realms/baidi.jpg", "entry": "驻足",
       "scene": "城高，江在脚下拐了个急弯。早霞压在峡口，像谁把布泼了色。",
       "prompt": "朝霞染透峡口，轻舟、飞雁、垂柳与水汽随船而来。",
+      "music": { "base": "shanhai", "cards": { "zhou": "shanhai", "yan": "shanhai", "liu": "taohua", "qing": "shanhai", "xia": "shanhai", "yuan": "cangshang", "xia2": "shanhai", "lan": "tiandi" } },
       "lines": ["两岸猿声啼不住", "轻舟已过万重山"],
       "cards": [
         { "id": "zhou", "name": "舟", "text": "船在峡里，快得像被人推。", "color": "#668ea3", "sound": "boat" },
@@ -148,6 +153,7 @@
       "art": "assets/realms/jianqi.jpg", "entry": "端详",
       "scene": "水边人多，柳色新。鼓还没响，铜器先响了一声，像有人在试音。",
       "prompt": "鼓点唤醒旧舞，剑光、花瓣、案酒与柳絮随势而起。",
+      "music": { "base": "jianxiao", "cards": { "jian": "jianxiao", "hua": "huajianci", "jiu": "renjian", "liu": "huajianci", "gu": "jianxiao", "xiu": "huajianci", "lei": "jianxiao", "ying": "yihuayijian" } },
       "lines": ["三月三日天气新", "长安水边多丽人"],
       "cards": [
         { "id": "jian", "name": "剑", "text": "剑光是冷的，日头是热的，两样撞在一起。", "color": "#7897a8", "sound": "sword" },
@@ -176,6 +182,7 @@
       "art": "assets/realms/mudan.jpg", "entry": "端详",
       "scene": "花比人高，香压着风走。花农挑水过去，桶里晃出一路湿印。",
       "prompt": "花影摇上栏杆，牡丹、春酒、月色与低燕染上不同颜色。",
+      "music": { "base": "huajianci", "cards": { "hua": "huajianci", "jiu": "renjian", "yue": "tiandi", "yan": "taohua", "lu": "huajianci", "xiang": "wanxiang", "lan2": "huajianci", "die": "hudie" } },
       "lines": ["云想衣裳花想容", "春风拂槛露华浓"],
       "cards": [
         { "id": "hua", "name": "花", "text": "一朵开得过了头，边上焦了。", "color": "#c77f8c", "sound": "flower" },
@@ -204,6 +211,7 @@
       "art": "assets/realms/tianmu.jpg", "entry": "驻足",
       "scene": "山从雾里长出来，长得没有边。溪响在脚下，看不见溪。",
       "prompt": "梦中山峰破雾而出，月光、飞鸟、藤蔓与空壶一同升高。",
+      "music": { "base": "hudie", "cards": { "yue": "tiandi", "yan": "shanhai", "teng": "yihuayijian", "jiu": "renjian", "meng": "hudie", "yun": "tiandi", "pu": "yihuayijian", "jing": "hudie" } },
       "lines": ["天姥连天向天横", "势拔五岳掩赤城"],
       "cards": [
         { "id": "yue", "name": "月", "text": "月照在石上，石就白了。", "color": "#c9a84f", "sound": "moon" },
@@ -232,6 +240,7 @@
       "art": "assets/realms/maowu.jpg", "entry": "端详",
       "scene": "屋上茅草新补过，颜色不一。桌上一方砚，砚池干着一层墨皮。",
       "prompt": "草堂灯火照亮旧物，干砚、窗柳、浊酒与漏月各有一段故事。",
+      "music": { "base": "xingcha", "cards": { "yan": "xingcha", "liu": "huajianci", "jiu": "renjian", "yue": "tiandi", "mao": "ruji", "deng": "xingcha", "yu": "ruji", "shu": "xingcha" } },
       "lines": ["安得广厦千万间", "大庇天下寒士俱欢颜"],
       "cards": [
         { "id": "yan", "name": "砚", "text": "砚池干裂，像一小片旱地。", "color": "#77685b", "sound": "ink" },
@@ -260,6 +269,7 @@
       "art": "assets/realms/wuyixiang.jpg", "entry": "凭吊",
       "scene": "巷子窄，墙根生苔。半边日头半边阴，燕子从阴影里飞出来。",
       "prompt": "夕照移过旧门楣，归燕、野花、巷柳与月色穿过百年。",
+      "music": { "base": "ruji", "cards": { "yan": "cangshang", "hua": "huajianci", "liu": "cangshang", "yue": "tiandi", "xiang2": "wanxiang", "wa": "ruji", "xi": "cangshang", "qiao": "ruji" } },
       "lines": ["旧时王谢堂前燕", "飞入寻常百姓家"],
       "cards": [
         { "id": "yan", "name": "燕", "text": "燕子衔泥，泥是新的。", "color": "#718da0", "sound": "swallow" },

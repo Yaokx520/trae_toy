@@ -51,6 +51,7 @@
     U.$$('.realm-card', overlay).forEach(function (b) {
       b.addEventListener('click', function () {
         picked = b.dataset.card;
+        Audio.selectCardMusic(picked);
         U.$$('.realm-card', overlay).forEach(function (x) { x.disabled = true; });
         b.classList.add('picked');
         var opts = feedbackOptions(selectedCard()); opts.onContinue = stepTalk; Feedback.show(opts);
@@ -101,7 +102,7 @@
     var r = Data.realm(id); if (!r) { U.toast('此处无诗境'); return; }
     cur = r; picked = null; activeCards = drawCards(r); Data.encounterPeople('realm', id);
     if (!overlay) overlay = U.$('#realmOverlay');
-    overlay.hidden = false; overlay.scrollTop = 0; Audio.play('enter'); Audio.startMusic();
+    overlay.hidden = false; overlay.scrollTop = 0; Audio.play('enter'); Audio.startMusic(r.music);
     requestAnimationFrame(function () { overlay.classList.add('in'); }); stepPick();
   };
   R.init = function () { overlay = U.$('#realmOverlay'); };

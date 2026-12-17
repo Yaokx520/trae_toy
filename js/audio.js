@@ -57,47 +57,59 @@
     src.start(when);
   }
 
-  var MUSIC_TRACKS = [
-    { title: '参商', src: 'assets/music/参商.mp3' },
-    { title: '花间辞', src: 'assets/music/花间辞.mp3' },
-    { title: '蝴蝶停在指挥棒上', src: 'assets/music/蝴蝶停在指挥棒上.mp3' },
-    { title: '剑啸江湖', src: 'assets/music/剑啸江湖.mp3' },
-    { title: '天地缓缓', src: 'assets/music/天地缓缓.mp3' },
-    { title: '万象长安', src: 'assets/music/万象长安.mp3' },
-    { title: '桃花树下桃花仙', src: 'assets/music/桃花树下桃花仙.mp3' },
-    { title: '载梦行舟', src: 'assets/music/载梦行舟.mp3' },
-    { title: '星茶会', src: 'assets/music/星茶会.mp3' },
-    { title: '如寄', src: 'assets/music/如寄.mp3' },
-    { title: '一花一剑', src: 'assets/music/一花一剑.mp3' },
-    { title: '人间惊鸿宴', src: 'assets/music/人间惊鸿宴.mp3' }
-  ];
-  var musicPlayer = null, musicIndex = 0, musicActive = false, musicMuted = false, musicErrorNotified = false;
+  /* 诗境曲库：按情绪分类，具体用哪首由数据的 music 字段决定 */
+  var MUSIC_TRACKS = {
+    cangshang: { title: '参商', src: 'assets/music/参商.mp3' },
+    huajianci: { title: '花间辞', src: 'assets/music/花间辞.mp3' },
+    hudie: { title: '蝴蝶停在指挥棒上', src: 'assets/music/蝴蝶停在指挥棒上.mp3' },
+    jianxiao: { title: '剑啸江湖', src: 'assets/music/剑啸江湖.mp3' },
+    tiandi: { title: '天地缓缓', src: 'assets/music/天地缓缓.mp3' },
+    wanxiang: { title: '万象长安', src: 'assets/music/万象长安.mp3' },
+    taohua: { title: '桃花树下桃花仙', src: 'assets/music/桃花树下桃花仙.mp3' },
+    shanhai: { title: '山海相逢', src: 'assets/music/山海相逢.mp3' },
+    xingcha: { title: '星茶会', src: 'assets/music/星茶会.mp3' },
+    ruji: { title: '如寄', src: 'assets/music/如寄.mp3' },
+    yihuayijian: { title: '一花一剑', src: 'assets/music/一花一剑.mp3' },
+    renjian: { title: '人间惊鸿宴', src: 'assets/music/人间惊鸿宴.mp3' }
+  };
+  var MUSIC_VOLUME = 0.42;
+  var musicPlayer = null, musicKey = '', musicCue = null, musicActive = false,
+    musicMuted = false, musicErrorNotified = false, musicSeq = 0, musicFade = null;
 
-  function musicTrack() { return MUSIC_TRACKS[musicIndex]; }
+  function trackOf(key) { return MUSIC_TRACKS[key] || MUSIC_TRACKS.ruji; }
   function syncMusicButton() {
     var b = document.getElementById('realmMusicToggle');
     if (!b) return;
+    var title = trackOf(musicKey).title;
     b.classList.toggle('muted', musicMuted);
     b.setAttribute('aria-pressed', musicMuted ? 'true' : 'false');
-    b.setAttribute('aria-label', (musicMuted ? '取消音乐静音' : '音乐静音') + '，当前曲目：' + musicTrack().title);
-    b.title = (musicMuted ? '取消静音' : '静音') + ' · ' + musicTrack().title;
+    b.setAttribute('aria-label', (musicMuted ? '取消音乐静音' : '音乐静音') + '，当前曲目：' + title);
+    b.title = (musicMuted ? '取消静音' : '静音') + ' · ' + title;
   }
   function notifyMusicError() {
     if (!musicActive || musicErrorNotified) return;
     musicErrorNotified = true;
-    U.toast('《' + musicTrack().title + '》暂时无法播放，请确认 MP3 已放入 assets/music', 'err');
+    U.toast('《' + trackOf(musicKey).title + '》暂时无法播放', 'err');
   }
   function ensureMusic() {
     if (musicPlayer) return musicPlayer;
     musicPlayer = document.createElement('audio');
-    musicPlayer.preload = 'auto';
-    musicPlayer.volume = 0.45;
-    musicPlayer.addEventListener('ended', function () {
-      musicIndex = (musicIndex + 1) % MUSIC_TRACKS.length;
-      loadMusicTrack();
-    });
+    musicPlayer.preload = 'none';
+    musicPlayer.loop = true;
+    musicPlayer.volume = MUSIC_VOLUME;
     musicPlayer.addEventListener('error', notifyMusicError);
     return musicPlayer;
+  }
+  function fadeTo(volume, ms, done) {
+    clearInterval(musicFade);
+    if (!musicPlayer) return;
+    var player = musicPlayer, from = player.volume;
+    var steps = Math.max(1, Math.round(ms / 40)), i = 0;
+    musicFade = setInterval(function () {
+      i += 1;
+      player.volume = Math.max(0, Math.min(1, from + (volume - from) * (i / steps)));
+      if (i >= steps) { clearInterval(musicFade); if (done) done(); }
+    }, 40);
   }
   function playMusic() {
     if (!musicActive || musicMuted || !musicPlayer) return;
@@ -106,26 +118,49 @@
       if (err && err.name === 'NotAllowedError') U.toast('点击右上角 🎵 开启诗境音乐');
     });
   }
-  function loadMusicTrack() {
+  /* 切曲：旧曲先淡出，新曲载入后淡入；连点只保留最后一次 */
+  function switchMusic(key) {
+    var cue = MUSIC_TRACKS[key] ? key : 'ruji';
     var player = ensureMusic();
+    var needLoad = player.getAttribute('src') !== trackOf(cue).src;
+    var seq = ++musicSeq;
+    musicKey = cue;
     musicErrorNotified = false;
-    player.src = musicTrack().src;
-    player.load();
     syncMusicButton();
-    playMusic();
+    function start() {
+      if (seq !== musicSeq) return;
+      if (needLoad) {
+        player.src = trackOf(cue).src;
+        player.volume = 0.0001;
+        player.load();
+      }
+      playMusic();
+      fadeTo(MUSIC_VOLUME, 900);
+    }
+    if (needLoad && !player.paused) fadeTo(0.0001, 420, start);
+    else start();
   }
 
   var API = {
     get enabled() { return enabled; },
     setEnabled: function (v) { enabled = !!v; if (!enabled) API.ambient(false); },
-    startMusic: function () {
+    /* cue: { base: 曲目键, cards: { 意象id: 曲目键 } } */
+    startMusic: function (cue) {
+      musicCue = cue || {};
       musicMuted = State.settings().musicMuted === true;
       musicActive = true;
-      if (!musicPlayer || !musicPlayer.getAttribute('src')) loadMusicTrack();
-      else { syncMusicButton(); playMusic(); }
+      switchMusic(musicCue.base);
+    },
+    selectCardMusic: function (cardId) {
+      var map = (musicCue && musicCue.cards) || {};
+      if (!map[cardId]) return false;
+      musicActive = true;
+      switchMusic(map[cardId]);
+      return true;
     },
     stopMusic: function () {
       musicActive = false;
+      clearInterval(musicFade);
       if (musicPlayer) musicPlayer.pause();
       syncMusicButton();
     },
@@ -133,18 +168,19 @@
       musicMuted = !musicMuted;
       State.setSettings({ musicMuted: musicMuted });
       if (musicMuted) {
+        clearInterval(musicFade);
         if (musicPlayer) musicPlayer.pause();
       } else {
         musicActive = true;
-        if (!musicPlayer || !musicPlayer.getAttribute('src')) loadMusicTrack();
-        else playMusic();
+        if (!musicPlayer || !musicPlayer.getAttribute('src')) switchMusic(musicCue && musicCue.base);
+        else { playMusic(); fadeTo(MUSIC_VOLUME, 600); }
       }
       syncMusicButton();
       return musicMuted;
     },
     syncMusicButton: syncMusicButton,
     get musicMuted() { return musicMuted; },
-    get currentMusicTitle() { return musicTrack().title; },
+    get currentMusicTitle() { return trackOf(musicKey).title; },
     resume: function () { var c = ensure(); if (c && c.state === 'suspended') c.resume(); },
     play: function (kind) {
       if (!enabled) return;
