@@ -45,13 +45,11 @@
   }
 
   /* ── 土地公面板 ── */
-  function godLine(p) {
-    var lines = [
-      '啪——嚏！这地方的风，还是这个味儿。',
-      '嚏！莫催莫催，罗盘还没稳住。',
-      '嚏——好，好，到了。你脚下这块土，唐时叫' + p.tang + '。'
-    ];
-    return lines[(p.tang.length + p.tang.charCodeAt(0)) % lines.length];
+  function placeIntro(p) {
+    if (p.intro) return p.intro;
+    var mountains = (p.mountains || []).slice(0, 2).join('、');
+    var routes = (p.routes || []).slice(0, 2).join('、');
+    return p.tang + '以' + (mountains || '本地山川') + '为形胜，' + (routes || '四方驿路') + '在此相接，' + (p.role || '城镇') + '的烟火与行旅聚散其间。';
   }
 
   function factsHtml(p) {
@@ -97,7 +95,7 @@
     U.modal({
       title: p.tang + ' · 详解',
       body: '<div class="place-detail">' +
-        '<p class="pd-lead">「' + U.esc(godLine(p)) + '」</p>' +
+        '<p class="pd-lead">「' + U.esc(placeIntro(p)) + '」</p>' +
         '<p class="pd-state ' + (visited ? 'on' : '') + '">' + (visited ? '已行此处' : '尚未走到') + '</p>' +
         factsHtml(p) +
         (stories.length ? '<div class="pd-stories"><h5>旧事</h5>' + stories.map(function (s) {
@@ -134,7 +132,7 @@
     side.innerHTML = '' +
       '<h3>' + U.esc(p.tang) + ' <span style="font-size:13px;color:var(--ink-3)">今 ' + U.esc(p.modern) + '</span></h3>' +
       '<p class="ms-sub">' + U.esc([p.dao, p.zhou, p.role].filter(Boolean).join(' · ')) + '</p>' +
-      '<p style="font-family:var(--font-kai)">「' + U.esc(godLine(p)) + '」</p>' +
+      '<p style="font-family:var(--font-kai)">「' + U.esc(placeIntro(p)) + '」</p>' +
       factsHtml(p) +
       '<div class="ms-actions">' +
       '<button class="btn small" data-detail="' + p.id + '">详细讲解</button>' +
