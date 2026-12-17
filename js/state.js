@@ -191,6 +191,7 @@
           if (person) S.collect('person', person.id);
         });
       }
+      Data.encounterPeople('place', rec.chapter.place);
     }
     return true;
   };

@@ -90,6 +90,26 @@
           note(PENTA[7], t + 0.12, 0.9, 0.05);
           note(PENTA[9], t + 0.24, 1.4, 0.04);
           break;
+        case 'moon':
+          note(PENTA[7], t, 2.8, 0.045, 'sine'); note(PENTA[9], t + 0.22, 3.0, 0.032, 'sine'); note(PENTA[2], t + 0.08, 2.4, 0.028, 'sine'); break;
+        case 'wine':
+          noise(t, 0.32, 0.09, 620, 0.7); note(PENTA[2], t, 0.65, 0.055); note(PENTA[4], t + 0.13, 0.85, 0.04, 'sine'); break;
+        case 'sword':
+          noise(t, 0.18, 0.16, 4200, 1.8); note(PENTA[9], t, 0.6, 0.04, 'sine'); note(PENTA[8], t + 0.08, 0.9, 0.025, 'sine'); break;
+        case 'snow':
+          noise(t, 1.1, 0.045, 3400, 0.5); note(PENTA[9], t, 2.2, 0.035, 'sine'); note(PENTA[7], t + 0.42, 2.4, 0.025, 'sine'); break;
+        case 'goose':
+          note(PENTA[5], t, 0.6, 0.055, 'sine'); note(PENTA[3], t + 0.22, 0.9, 0.045, 'sine'); break;
+        case 'swallow':
+          note(PENTA[9], t, 0.18, 0.04, 'sine'); note(PENTA[8], t + 0.12, 0.22, 0.04, 'sine'); note(PENTA[9], t + 0.28, 0.3, 0.03, 'sine'); break;
+        case 'boat':
+          noise(t, 1.2, 0.065, 460, 0.6); note(PENTA[0] / 2, t, 2.4, 0.05, 'sine'); note(PENTA[3], t + 0.3, 1.5, 0.025, 'sine'); break;
+        case 'willow':
+          noise(t, 0.9, 0.055, 1650, 0.45); note(PENTA[4], t, 1.2, 0.035, 'sine'); note(PENTA[5], t + 0.18, 1.4, 0.03, 'sine'); break;
+        case 'flower':
+          note(PENTA[5], t, 1.0, 0.045); note(PENTA[7], t + 0.13, 1.4, 0.04, 'sine'); note(PENTA[8], t + 0.28, 1.7, 0.03, 'sine'); break;
+        case 'ink':
+          noise(t, 0.18, 0.10, 900, 0.6); note(PENTA[0] / 2, t, 1.5, 0.055, 'sine'); note(PENTA[2], t + 0.16, 1.1, 0.03); break;
         case 'fail':
           note(PENTA[1], t, 1.0, 0.05, 'sine');
           break;
