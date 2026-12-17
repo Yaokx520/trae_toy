@@ -14,8 +14,10 @@
       '</div>';
   }
 
-  function itemIcon(icon) {
-    return '<svg class="item-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ui/item-icons.svg#' + U.esc(icon || 'keepsake') + '"></use></svg>';
+  function itemIcon(item) {
+    item = item || {};
+    if (item.image) return '<img class="item-photo" src="' + U.esc(item.image) + '" alt="' + U.esc(item.name || '行囊物品') + '" loading="lazy">';
+    return '<svg class="item-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ui/item-icons.svg#' + U.esc(item.icon || 'keepsake') + '"></use></svg>';
   }
 
   function openItem(name) {
@@ -30,7 +32,7 @@
     U.modal({
       title: '物品 · ' + item.name,
       body: '<div class="item-detail" style="--item-color:' + U.esc(item.color || '#9c3b30') + '">' +
-        '<div class="item-hero">' + itemIcon(item.icon) + '<span class="item-hero-seal">物</span></div>' +
+        '<div class="item-hero">' + itemIcon(item) + '<span class="item-hero-seal">物</span></div>' +
         '<p class="item-description">' + U.esc(item.description) + '</p>' +
         '<dl class="item-facts"><dt>来源</dt><dd>' + U.esc(item.source) + '</dd>' +
         '<dt>用途</dt><dd>' + U.esc(item.use) + '</dd></dl></div>',
@@ -58,7 +60,7 @@
         var item = Data.item(name) || {};
         return '<button type="button" class="inventory-item" data-item="' + U.esc(name) + '" style="--item-color:' + U.esc(item.color || '#9c3b30') + '"' +
           ' title="' + U.esc('来源：' + (item.source || '旅途中拾得') + '\n用途：' + (item.use || '纪念收藏')) + '">' +
-          '<span class="inventory-icon">' + itemIcon(item.icon) + '</span><span class="inventory-name">' + U.esc(name) + '</span></button>';
+          '<span class="inventory-icon">' + itemIcon(item) + '</span><span class="inventory-name">' + U.esc(name) + '</span></button>';
       }).join('') + '</div>' : '<p class="meta">囊中空空，只有半块胡饼。</p>') + '</div>' +
       '<div class="entry"><h4>风华卡</h4>' +
       '<div class="card-grid">' + Data.fenghua.map(function (c) {
@@ -240,6 +242,7 @@
       list.map(function (x) {
         var e = x.ending;
         return '<div class="ending-item' + (x.unlocked ? '' : ' locked') + '">' +
+          (x.unlocked && e.cg ? '<button type="button" class="ending-thumb" data-ending="' + e.id + '"><img src="' + U.esc(e.cg) + '" alt="' + U.esc(e.name + '结局 CG') + '" loading="lazy"><span>查看结局 CG</span></button>' : '') +
           '<b>' + (x.unlocked ? U.esc(e.name) : '？？？') + '</b>' +
           '<span class="ei-type">' + U.esc(e.type || '') + '</span>' +
           '<p>' + U.esc(x.unlocked ? ('已解锁。' + (e.hint || '')) : ('未解锁 · ' + (e.hint || '条件未明'))) + '</p>' +
@@ -471,16 +474,48 @@
   };
 
   /* ── 结局展示 ── */
+  var ENDING_PRIORITY = {
+    E01: ['hezhizhang', 'wangwei', 'gaoshi', 'gongsun', 'liguinian'],
+    E02: ['menghaoran', 'zongshi', 'hezhizhang', 'wangchangling'],
+    E03: ['yanwu', 'liguinian', 'gaoshi', 'laohuagong'],
+    E04: ['gaoshi', 'wangchangling', 'menghaoran', 'censhen'],
+    E05: ['xiaoling', 'laohuagong', 'wudaoz', 'jinghuan', 'lindaiyu'],
+    E06: ['songjiang', 'sunwukong', 'wuya', 'fengqi', 'xiaoling']
+  };
+  function endingCompanions(e, rate) {
+    var st = State.get();
+    var limit = rate >= 90 ? 5 : rate >= 75 ? 4 : rate >= 55 ? 3 : rate >= 35 ? 2 : rate >= 15 ? 1 : 0;
+    if (!limit) return [];
+    var available = st.people.filter(function (id) { return id !== 'libai' && id !== 'dufu' && Data.portraits[id]; });
+    if (st.items.indexOf('小雪球随行') >= 0 && available.indexOf('xiaoxueqiu') < 0) available.push('xiaoxueqiu');
+    if (st.items.indexOf('汤圆随行') >= 0 && available.indexOf('tangyuan') < 0) available.push('tangyuan');
+    if (st.sidequests.luoxiao && st.sidequests.luoxiao.done && available.indexOf('luoxiaohei') < 0) available.push('luoxiaohei');
+    var animals = ['xiaoxueqiu', 'luoxiaohei', 'tangyuan'].filter(function (id) { return available.indexOf(id) >= 0; });
+    var preferred = (ENDING_PRIORITY[e.id] || []).filter(function (id) { return available.indexOf(id) >= 0 && animals.indexOf(id) < 0; });
+    var others = available.filter(function (id) { return animals.indexOf(id) < 0 && preferred.indexOf(id) < 0; });
+    return animals.concat(preferred, others).filter(function (id, i, all) { return all.indexOf(id) === i; }).slice(0, limit);
+  }
+  function endingCameos(companions) {
+    return companions.map(function (id) {
+      var set = Data.portraits[id];
+      var variant = set.variants.filter(function (v) { return v.id === set.default; })[0] || set.variants[0];
+      return '<span class="ending-cameo"><img src="' + U.esc(variant.src) + '" alt="' + U.esc(set.name) + '"><b>' + U.esc(set.name) + '</b></span>';
+    }).join('');
+  }
   T.showEnding = function (e, replay) {
     var ov = U.$('#endingOverlay');
     var st = State.get();
     var newly = replay ? false : State.unlockEnding(e.id);
     if (!replay) State.save(State.lastSlot());
     var rate = Math.round(State.collectRate() * 100);
+    var companions = endingCompanions(e, rate);
+    var cg = e.cg ? '<figure class="ending-cg"><div class="ending-cg-frame"><img class="ending-cg-image" src="' + U.esc(e.cg) + '" alt="' + U.esc(e.name + ' · 李杜结局主画面') + '">' +
+      (companions.length ? '<div class="ending-cg-cameos" aria-label="同游入镜角色">' + endingCameos(companions) + '</div>' : '') + '</div>' +
+      '<figcaption>' + (companions.length ? '同游入镜 · ' + U.esc(companions.map(function (id) { return Data.portraits[id].name; }).join('、')) + '　收集率越高，最多可有五位故人与灵宠同框。' : '结局主画面 · 继续收集故人与灵宠，即可邀他们同游入镜。') + '</figcaption></figure>' : '';
     ov.innerHTML = '<div class="ending-inner"><div class="ending-card">' +
       '<div class="ending-seal">终</div>' +
       '<h2 class="ending-name">' + U.esc(e.name) + '</h2>' +
-      '<div class="ending-type">' + U.esc(e.type || '') + '　·　' + U.esc(e.id) + '</div>' +
+      '<div class="ending-type">' + U.esc(e.type || '') + '　·　' + U.esc(e.id) + '</div>' + cg +
       '<div class="ending-text">' + U.esc(e.text || '').replace(/\n/g, '</p><p>') + '</div>' +
       '<div class="ending-poem">' + U.esc(e.lastPoem || '') + '</div>' +
       '<div class="ending-stats">' +
