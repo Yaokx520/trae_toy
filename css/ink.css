@@ -36,6 +36,22 @@
 }
 [data-theme="night"] .realm-overlay { background: #17140F; }
 
+.realm-music-toggle {
+  position: fixed; z-index: 3;
+  top: max(16px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right));
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink-2); box-shadow: var(--shadow-sm);
+  display: grid; place-items: center; font-size: 21px; line-height: 1;
+  backdrop-filter: blur(6px); transition: color .2s, border-color .2s, opacity .2s;
+}
+.realm-music-toggle:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+.realm-music-toggle.muted { color: var(--ink-3); opacity: .68; }
+.realm-music-toggle.muted::after {
+  content: ""; position: absolute; width: 27px; height: 2px;
+  border-radius: 2px; background: currentColor; transform: rotate(-45deg);
+}
+
 .realm-scroll {
   position: relative; z-index: 1;
   width: min(920px, 94vw); margin: 40px auto;

@@ -57,9 +57,94 @@
     src.start(when);
   }
 
+  var MUSIC_TRACKS = [
+    { title: '参商', src: 'assets/music/参商.mp3' },
+    { title: '花间辞', src: 'assets/music/花间辞.mp3' },
+    { title: '蝴蝶停在指挥棒上', src: 'assets/music/蝴蝶停在指挥棒上.mp3' },
+    { title: '剑啸江湖', src: 'assets/music/剑啸江湖.mp3' },
+    { title: '天地缓缓', src: 'assets/music/天地缓缓.mp3' },
+    { title: '万象长安', src: 'assets/music/万象长安.mp3' },
+    { title: '桃花树下桃花仙', src: 'assets/music/桃花树下桃花仙.mp3' },
+    { title: '载梦行舟', src: 'assets/music/载梦行舟.mp3' },
+    { title: '星茶会', src: 'assets/music/星茶会.mp3' },
+    { title: '如寄', src: 'assets/music/如寄.mp3' },
+    { title: '一花一剑', src: 'assets/music/一花一剑.mp3' },
+    { title: '人间惊鸿宴', src: 'assets/music/人间惊鸿宴.mp3' }
+  ];
+  var musicPlayer = null, musicIndex = 0, musicActive = false, musicMuted = false, musicErrorNotified = false;
+
+  function musicTrack() { return MUSIC_TRACKS[musicIndex]; }
+  function syncMusicButton() {
+    var b = document.getElementById('realmMusicToggle');
+    if (!b) return;
+    b.classList.toggle('muted', musicMuted);
+    b.setAttribute('aria-pressed', musicMuted ? 'true' : 'false');
+    b.setAttribute('aria-label', (musicMuted ? '取消音乐静音' : '音乐静音') + '，当前曲目：' + musicTrack().title);
+    b.title = (musicMuted ? '取消静音' : '静音') + ' · ' + musicTrack().title;
+  }
+  function notifyMusicError() {
+    if (!musicActive || musicErrorNotified) return;
+    musicErrorNotified = true;
+    U.toast('《' + musicTrack().title + '》暂时无法播放，请确认 MP3 已放入 assets/music', 'err');
+  }
+  function ensureMusic() {
+    if (musicPlayer) return musicPlayer;
+    musicPlayer = document.createElement('audio');
+    musicPlayer.preload = 'auto';
+    musicPlayer.volume = 0.45;
+    musicPlayer.addEventListener('ended', function () {
+      musicIndex = (musicIndex + 1) % MUSIC_TRACKS.length;
+      loadMusicTrack();
+    });
+    musicPlayer.addEventListener('error', notifyMusicError);
+    return musicPlayer;
+  }
+  function playMusic() {
+    if (!musicActive || musicMuted || !musicPlayer) return;
+    var result = musicPlayer.play();
+    if (result && result.catch) result.catch(function (err) {
+      if (err && err.name === 'NotAllowedError') U.toast('点击右上角 🎵 开启诗境音乐');
+    });
+  }
+  function loadMusicTrack() {
+    var player = ensureMusic();
+    musicErrorNotified = false;
+    player.src = musicTrack().src;
+    player.load();
+    syncMusicButton();
+    playMusic();
+  }
+
   var API = {
     get enabled() { return enabled; },
     setEnabled: function (v) { enabled = !!v; if (!enabled) API.ambient(false); },
+    startMusic: function () {
+      musicMuted = State.settings().musicMuted === true;
+      musicActive = true;
+      if (!musicPlayer || !musicPlayer.getAttribute('src')) loadMusicTrack();
+      else { syncMusicButton(); playMusic(); }
+    },
+    stopMusic: function () {
+      musicActive = false;
+      if (musicPlayer) musicPlayer.pause();
+      syncMusicButton();
+    },
+    toggleMusic: function () {
+      musicMuted = !musicMuted;
+      State.setSettings({ musicMuted: musicMuted });
+      if (musicMuted) {
+        if (musicPlayer) musicPlayer.pause();
+      } else {
+        musicActive = true;
+        if (!musicPlayer || !musicPlayer.getAttribute('src')) loadMusicTrack();
+        else playMusic();
+      }
+      syncMusicButton();
+      return musicMuted;
+    },
+    syncMusicButton: syncMusicButton,
+    get musicMuted() { return musicMuted; },
+    get currentMusicTitle() { return musicTrack().title; },
     resume: function () { var c = ensure(); if (c && c.state === 'suspended') c.resume(); },
     play: function (kind) {
       if (!enabled) return;

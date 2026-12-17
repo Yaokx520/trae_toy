@@ -3,10 +3,17 @@
   'use strict';
   var R = {}, overlay, cur = null, picked = null, activeCards = [], lastDecks = {};
   function close() {
+    Audio.stopMusic();
     overlay.classList.remove('in');
     setTimeout(function () { overlay.hidden = true; overlay.innerHTML = ''; }, 420);
   }
-  function shell(inner) { overlay.innerHTML = '<div class="realm-scroll">' + inner + '</div>'; overlay.scrollTop = 0; }
+  function shell(inner) {
+    overlay.innerHTML = '<button type="button" class="realm-music-toggle" id="realmMusicToggle" aria-label="音乐静音" aria-pressed="false">🎵</button>' +
+      '<div class="realm-scroll">' + inner + '</div>';
+    U.$('#realmMusicToggle', overlay).addEventListener('click', function () { Audio.toggleMusic(); });
+    Audio.syncMusicButton();
+    overlay.scrollTop = 0;
+  }
   function header(r) {
     var place = Data.place(r.place) || {};
     return (r.art ? '<div class="realm-art"><img src="' + U.esc(r.art) + '" alt="' + U.esc(r.name + '国风意境') + '"><span class="realm-art-caption">' + U.esc((place.tang || '') + ' · 一境一画') + '</span></div>' : '') +
@@ -94,7 +101,7 @@
     var r = Data.realm(id); if (!r) { U.toast('此处无诗境'); return; }
     cur = r; picked = null; activeCards = drawCards(r); Data.encounterPeople('realm', id);
     if (!overlay) overlay = U.$('#realmOverlay');
-    overlay.hidden = false; overlay.scrollTop = 0; Audio.play('enter');
+    overlay.hidden = false; overlay.scrollTop = 0; Audio.play('enter'); Audio.startMusic();
     requestAnimationFrame(function () { overlay.classList.add('in'); }); stepPick();
   };
   R.init = function () { overlay = U.$('#realmOverlay'); };
