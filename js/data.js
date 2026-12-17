@@ -40,13 +40,14 @@
     fenghua: [],
     anecdotes: [],
     sidequests: [],
+    items: [],
     dungeons: [],
     realms: [],
     dialogues: []
   };
 
   var idx = {
-    poem: {}, place: {}, person: {}, arena: {}, sidequest: {}, dungeon: {}, realm: {}, ending: {}, fenghua: {}
+    poem: {}, place: {}, person: {}, arena: {}, sidequest: {}, item: {}, dungeon: {}, realm: {}, ending: {}, fenghua: {}
   };
 
   function getJSON(url) {
@@ -103,6 +104,11 @@
 
       D.sidequests = raw.sidequests.sidequests || [];
       D.sidequests.forEach(function (s) { idx.sidequest[s.id] = s; });
+      D.items = raw.sidequests.items || [];
+      D.items.forEach(function (item) {
+        idx.item[item.name] = item;
+        (item.aliases || []).forEach(function (alias) { idx.item[alias] = item; });
+      });
 
       D.dungeons = raw.dungeons.dungeons || [];
       D.dungeons.forEach(function (d) { idx.dungeon[d.id] = d; });
@@ -131,6 +137,24 @@
     var variant = character.variants.filter(function (v) { return v.id === variantId; })[0];
     return variant ? { personId: personId, character: character, variant: variant } : null;
   };
+  D.encounterPeople = function (kind, id) {
+    Object.keys(D.portraits).forEach(function (personId) {
+      var encounter = D.portraits[personId].encounter;
+      if (encounter && encounter[kind] === id) global.State.collect('person', personId);
+    });
+  };
+  D.portraitStatus = function (personId, variant) {
+    if (!global.State.has('person', personId)) return { unlocked: false, reason: '尚未相识' };
+    if (variant.place && !global.State.has('place', variant.place)) {
+      var place = D.place(variant.place);
+      return { unlocked: false, reason: '到访' + (place ? place.tang : '对应地点') + '后解锁' };
+    }
+    if (variant.realm && !global.State.has('realm', variant.realm)) {
+      return { unlocked: false, reason: '完成对应诗境后解锁' };
+    }
+    return { unlocked: true, reason: '' };
+  };
+  D.item = function (name) { return idx.item[name] || null; };
   D.realm = function (id) { return idx.realm[id] || null; };
   D.sidequest = function (id) { return idx.sidequest[id] || null; };
   D.dungeon = function (id) { return idx.dungeon[id] || null; };

@@ -1,52 +1,62 @@
 {
   "characters": {
     "libai": {
-      "name": "李白",
-      "companion": "雪团",
-      "companionText": "雪白布偶猫，常驻右肩",
-      "default": "casual",
+      "name": "李白", "companion": "雪团", "companionText": "雪团只在常服造型中相伴", "default": "casual",
       "variants": [
         { "id": "youth", "label": "少年", "scene": "青莲读书", "src": "assets/characters/libai-youth.jpg" },
         { "id": "young", "label": "青年", "scene": "仗剑出蜀", "src": "assets/characters/libai-young.jpg" },
         { "id": "prime", "label": "壮年", "scene": "梁宋漫游", "src": "assets/characters/libai-prime.jpg" },
         { "id": "elder", "label": "老年", "scene": "青山对月", "src": "assets/characters/libai-elder.jpg" },
         { "id": "official", "label": "官服", "scene": "供奉翰林", "src": "assets/characters/libai-official.jpg" },
-        { "id": "casual", "label": "常服", "scene": "酒肆闲谈", "src": "assets/characters/libai-casual.jpg" }
+        { "id": "casual", "label": "常服", "scene": "酒肆闲谈 · 雪团在肩", "src": "assets/characters/libai-casual.jpg" },
+        { "id": "moon", "label": "诗意CG", "scene": "举杯邀明月，对影成三人", "src": "assets/characters/libai-moon.jpg", "place": "changan" }
       ]
     },
     "dufu": {
-      "name": "杜甫",
-      "companion": "墨卷",
-      "companionText": "五黑犬，乖巧随行",
-      "default": "casual",
+      "name": "杜甫", "companion": "墨卷", "companionText": "墨卷只在常服造型中随行", "default": "casual",
       "variants": [
         { "id": "youth", "label": "少年", "scene": "巩县读书", "src": "assets/characters/dufu-youth.jpg" },
         { "id": "young", "label": "青年", "scene": "齐鲁望岳", "src": "assets/characters/dufu-young.jpg" },
         { "id": "prime", "label": "壮年", "scene": "秦州入蜀", "src": "assets/characters/dufu-prime.jpg" },
         { "id": "elder", "label": "老年", "scene": "湘江舟中", "src": "assets/characters/dufu-elder.jpg" },
         { "id": "official", "label": "官服", "scene": "左拾遗", "src": "assets/characters/dufu-official.jpg" },
-        { "id": "casual", "label": "常服", "scene": "草堂春雨", "src": "assets/characters/dufu-casual.jpg" }
+        { "id": "casual", "label": "常服", "scene": "草堂春雨 · 书卷与墨卷", "src": "assets/characters/dufu-casual.jpg" },
+        { "id": "wangyue", "label": "诗意CG", "scene": "会当凌绝顶，一览众山小", "src": "assets/characters/dufu-wangyue.jpg", "place": "taishan" }
       ]
-    }
+    },
+    "hezhizhang": { "name": "贺知章", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "稳重长者 · 解金龟换酒", "src": "assets/characters/hezhizhang.jpg" }] },
+    "menghaoran": { "name": "孟浩然", "default": "portrait", "encounter": { "place": "anlu" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "鹿门山人 · 松风琴声", "src": "assets/characters/menghaoran.jpg" }] },
+    "wangwei": { "name": "王维", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "辋川诗意 · 竹林抚琴", "src": "assets/characters/wangwei.jpg" }] },
+    "gaoshi": { "name": "高适", "default": "portrait", "encounter": { "place": "liangsong" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "梁宋同游 · 豪迈执弓", "src": "assets/characters/gaoshi.jpg" }] },
+    "censhen": { "name": "岑参", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "边塞诗才 · 天山飞雪", "src": "assets/characters/censhen.jpg" }] },
+    "wangchangling": { "name": "王昌龄", "default": "portrait", "encounter": { "place": "jinling" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "七绝圣手 · 寒夜举杯", "src": "assets/characters/wangchangling.jpg" }] },
+    "gongsun": { "name": "公孙大娘", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "剑器一舞 · 来如雷霆", "src": "assets/characters/gongsun.jpg" }] },
+    "liguinian": { "name": "李龟年", "default": "portrait", "encounter": { "place": "xiangjiang" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "江南落花 · 旧曲重逢", "src": "assets/characters/liguinian.jpg" }] },
+    "tangxuanzong": { "name": "唐玄宗", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "开元天子 · 羯鼓梨园", "src": "assets/characters/tangxuanzong.jpg" }] },
+    "yangguifei": { "name": "杨玉环", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "太真贵妃 · 霓裳花影", "src": "assets/characters/yangguifei.jpg" }] },
+    "zongshi": { "name": "宗氏", "default": "portrait", "encounter": { "place": "liangsong" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "梁园旧壁 · 灯下收伞", "src": "assets/characters/zongshi.jpg" }] },
+    "yanwu": { "name": "严武", "default": "portrait", "encounter": { "place": "chengdu" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "剑南节度使 · 草堂旧谊", "src": "assets/characters/yanwu.jpg" }] },
+    "wudaoz": { "name": "吴道子", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "画圣落笔 · 衣带当风", "src": "assets/characters/wudaoz.jpg" }] },
+    "zhangxu": { "name": "张旭", "default": "portrait", "encounter": { "place": "luoyang" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "草圣挥毫 · 落纸云烟", "src": "assets/characters/zhangxu.jpg" }] },
+    "xiaoxueqiu": { "name": "小雪球", "default": "portrait", "encounter": { "sidequest": "xueqiu" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "蓝眼白猫 · 雪夜轻跃", "src": "assets/characters/xiaoxueqiu.jpg" }] },
+    "laohuagong": { "name": "老画工", "default": "portrait", "encounter": { "sidequest": "xueqiu" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "雪巷补笔 · 一丝不苟", "src": "assets/characters/laohuagong.jpg" }] },
+    "luoxiaohei": { "name": "罗小黑", "default": "portrait", "encounter": { "sidequest": "luoxiao" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "简约黑猫 · 圆眼长尾", "src": "assets/characters/luoxiaohei.jpg" }] },
+    "xiaoling": { "name": "小灵", "default": "portrait", "encounter": { "sidequest": "xiaoling" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "未来漫游者 · 灯下补天", "src": "assets/characters/xiaoling.jpg" }] },
+    "sunwukong": { "name": "孙悟空", "default": "portrait", "encounter": { "sidequest": "xiyou" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "毛脸行者 · 沙洲晒经", "src": "assets/characters/sunwukong.jpg" }] },
+    "songjiang": { "name": "宋江", "default": "portrait", "encounter": { "sidequest": "shuihu" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "州桥说书 · 半盏浊酒", "src": "assets/characters/songjiang.jpg" }] },
+    "jinghuan": { "name": "警幻仙姑", "default": "portrait", "encounter": { "sidequest": "honglou" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "太虚掌册 · 云雾素衣", "src": "assets/characters/jinghuan.jpg" }] },
+    "lindaiyu": { "name": "林黛玉", "default": "portrait", "encounter": { "sidequest": "honglou" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "花冢埋香 · 眉目含愁", "src": "assets/characters/lindaiyu.jpg" }] },
+    "wuya": { "name": "无涯", "default": "portrait", "encounter": { "sidequest": "luoxiao" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "会馆守印 · 沉静克制", "src": "assets/characters/wuya.jpg" }] },
+    "fengqi": { "name": "风栖", "default": "portrait", "encounter": { "sidequest": "luoxiao" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "结界画师 · 提笔造门", "src": "assets/characters/fengqi.jpg" }] },
+    "tangyuan": { "name": "汤圆", "default": "portrait", "encounter": { "sidequest": "luoxiao" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "糯米灵宠 · 圆滚贪吃", "src": "assets/characters/tangyuan.jpg" }] }
   },
   "chapters": {
-    "v1c1": { "libai": "youth" },
-    "v1c2": { "libai": "youth" },
-    "v1c3": { "libai": "young" },
-    "v1c4": { "libai": "casual" },
-    "v2c1": { "libai": "casual", "dufu": "young" },
-    "v2c2": { "libai": "official", "dufu": "young" },
-    "v2c3": { "libai": "prime", "dufu": "young" },
-    "v2c4": { "dufu": "young", "libai": "young" },
-    "v2c5": { "libai": "prime" },
-    "v2c6": { "libai": "prime" },
-    "v2c7": { "libai": "young" },
-    "v2c8": { "dufu": "elder", "libai": "elder" },
-    "v3c1": { "dufu": "prime" },
-    "v3c2": { "dufu": "casual" },
-    "v3c3": { "dufu": "elder" },
-    "v3c4": { "libai": "elder" },
-    "v3c5": { "dufu": "elder" },
+    "v1c1": { "libai": "youth" }, "v1c2": { "libai": "youth" }, "v1c3": { "libai": "young" }, "v1c4": { "libai": "casual" },
+    "v2c1": { "libai": "casual", "dufu": "young" }, "v2c2": { "libai": "official", "dufu": "young" },
+    "v2c3": { "libai": "prime", "dufu": "young" }, "v2c4": { "dufu": "young", "libai": "young" },
+    "v2c5": { "libai": "prime" }, "v2c6": { "libai": "prime" }, "v2c7": { "libai": "young" },
+    "v2c8": { "dufu": "elder", "libai": "elder" }, "v3c1": { "dufu": "prime" }, "v3c2": { "dufu": "casual" },
+    "v3c3": { "dufu": "elder" }, "v3c4": { "libai": "elder" }, "v3c5": { "dufu": "elder" },
     "v4c1": { "libai": "elder", "dufu": "elder" }
   }
 }

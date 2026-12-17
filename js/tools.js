@@ -14,6 +14,30 @@
       '</div>';
   }
 
+  function itemIcon(icon) {
+    return '<svg class="item-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ui/item-icons.svg#' + U.esc(icon || 'keepsake') + '"></use></svg>';
+  }
+
+  function openItem(name) {
+    var item = Data.item(name) || {
+      name: name, icon: 'keepsake', color: '#9c3b30', source: '旅途中拾得',
+      use: '纪念收藏，无数值加成。', description: '一件被行囊收好的旧物，静静留着一段旅途的痕迹。'
+    };
+    var actions = [];
+    if (item.sidequest) actions.push({ text: '重温出处', kind: 'ghost', onClick: function () { T.openSidequest(item.sidequest); } });
+    actions.push({ text: '收好', kind: 'primary' });
+    Audio.play('pluck');
+    U.modal({
+      title: '物品 · ' + item.name,
+      body: '<div class="item-detail" style="--item-color:' + U.esc(item.color || '#9c3b30') + '">' +
+        '<div class="item-hero">' + itemIcon(item.icon) + '<span class="item-hero-seal">物</span></div>' +
+        '<p class="item-description">' + U.esc(item.description) + '</p>' +
+        '<dl class="item-facts"><dt>来源</dt><dd>' + U.esc(item.source) + '</dd>' +
+        '<dt>用途</dt><dd>' + U.esc(item.use) + '</dd></dl></div>',
+      actions: actions
+    });
+  }
+
   /* ── 行囊 ── */
   T.bag = function () {
     var st = State.get();
@@ -29,9 +53,13 @@
       '<div class="entry"><h4>诗魂</h4>' +
       (st.souls.length ? '<p>' + st.souls.map(function (s) { return '<span class="tag">' + U.esc(s) + '</span>'; }).join(' ') + '</p>'
         : '<p class="meta">还没有诗魂入囊。</p>') + '</div>' +
-      '<div class="entry"><h4>物件</h4>' +
-      (st.items.length ? '<p>' + st.items.map(function (s) { return '<span class="tag">' + U.esc(s) + '</span>'; }).join(' ') + '</p>'
-        : '<p class="meta">囊中空空，只有半块胡饼。</p>') + '</div>' +
+      '<div class="entry"><h4>物件 <small>点击查看来源与用途</small></h4>' +
+      (st.items.length ? '<div class="inventory-grid">' + st.items.map(function (name) {
+        var item = Data.item(name) || {};
+        return '<button type="button" class="inventory-item" data-item="' + U.esc(name) + '" style="--item-color:' + U.esc(item.color || '#9c3b30') + '"' +
+          ' title="' + U.esc('来源：' + (item.source || '旅途中拾得') + '\n用途：' + (item.use || '纪念收藏')) + '">' +
+          '<span class="inventory-icon">' + itemIcon(item.icon) + '</span><span class="inventory-name">' + U.esc(name) + '</span></button>';
+      }).join('') + '</div>' : '<p class="meta">囊中空空，只有半块胡饼。</p>') + '</div>' +
       '<div class="entry"><h4>风华卡</h4>' +
       '<div class="card-grid">' + Data.fenghua.map(function (c) {
         var got = st.fenghua.indexOf(c.id) >= 0;
@@ -51,6 +79,9 @@
       title: '行囊',
       content: body,
       onMount: function (root) {
+        U.$$('[data-item]', root).forEach(function (b) {
+          b.addEventListener('click', function () { openItem(b.dataset.item); });
+        });
         U.$$('[data-fh]', root).forEach(function (c) {
           c.addEventListener('click', function () {
             var card = Data.fenghuaCard(c.dataset.fh);
@@ -117,18 +148,19 @@
     });
   };
 
-  /* 李杜立绘：同一人物六组场景，可在图鉴内切换 */
+  /* 人物 CG：地点与幻境相遇共同决定解锁状态 */
   function portraitBlock(personId) {
     var set = Data.portraits[personId];
     if (!set) return '';
-    var first = set.variants.filter(function (v) { return v.id === set.default; })[0] || set.variants[0];
+    var first = set.variants.filter(function (v) { return v.id === set.default && Data.portraitStatus(personId, v).unlocked; })[0] ||
+      set.variants.filter(function (v) { return Data.portraitStatus(personId, v).unlocked; })[0] || set.variants[0];
     return '<section class="portrait-viewer" data-person="' + personId + '">' +
       '<div class="portrait-stage"><img src="' + first.src + '" alt="' + U.esc(set.name + ' · ' + first.scene) + '"></div>' +
-      '<div class="portrait-caption"><b>' + U.esc(first.label + ' · ' + first.scene) + '</b>' +
-      '<span>' + U.esc(set.companionText) + '</span></div>' +
+      '<div class="portrait-caption"><b>' + U.esc(first.label + ' · ' + first.scene) + '</b><span>' + U.esc(set.companionText || '') + '</span></div>' +
       '<div class="tabs portrait-tabs">' + set.variants.map(function (v) {
-        return '<button type="button" data-variant="' + v.id + '"' +
-          (v.id === first.id ? ' class="active"' : '') + '>' + U.esc(v.label) + '</button>';
+        var status = Data.portraitStatus(personId, v);
+        return '<button type="button" data-variant="' + v.id + '" class="' + (v.id === first.id ? 'active' : '') + (status.unlocked ? '' : ' locked') + '"' +
+          ' title="' + U.esc(status.unlocked ? v.scene : status.reason) + '">' + U.esc(v.label + (status.unlocked ? '' : ' · 未解锁')) + '</button>';
       }).join('') + '</div></section>';
   }
 
@@ -139,12 +171,12 @@
       btn.addEventListener('click', function () {
         var v = set.variants.filter(function (x) { return x.id === btn.dataset.variant; })[0];
         if (!v) return;
+        var status = Data.portraitStatus(personId, v);
+        if (!status.unlocked) { U.toast(status.reason); Audio.play('fail'); return; }
         var img = root.querySelector('.portrait-stage img');
         if (img) { img.src = v.src; img.alt = set.name + ' · ' + v.scene; }
-        var cap = root.querySelector('.portrait-caption b');
-        if (cap) cap.textContent = v.label + ' · ' + v.scene;
-        U.$$('[data-variant]', root).forEach(function (b) { b.classList.toggle('active', b === btn); });
-        Audio.play('click');
+        var cap = root.querySelector('.portrait-caption b'); if (cap) cap.textContent = v.label + ' · ' + v.scene;
+        U.$$('[data-variant]', root).forEach(function (b) { b.classList.toggle('active', b === btn); }); Audio.play('click');
       });
     });
   }
@@ -321,8 +353,8 @@
       '<button class="btn small danger" id="setReset">重来</button></div>' +
       '<hr style="border:0;border-top:1px solid var(--rule-2);margin:16px 0">' +
       '<p class="hint">诗篇为公版原文，人物对话与情节为原创戏说，历史信息尽量落在批注与土地公口中；' +
-      '有争议处标「一说」，传说标「相传」。美术为原创水墨，未使用任何影视或游戏形象。' +
-      '支线中的西游、水浒、红楼为公版原著，小灵通与罗小黑题材已作原创转译。</p>';
+      '有争议处标「一说」，传说标「相传」。美术为定制水墨与卡通画面，不直接嵌入影视或游戏素材。' +
+      '支线中的西游、水浒、红楼为公版原著，小灵通题材作原创转译，罗小黑按用户提供的参考风格重绘。</p>';
 
     U.drawer({
       title: '设置',
@@ -365,98 +397,77 @@
   };
 
   /* ── 支线 ── */
+  function sidequestReward(sq) {
+    return { kicker: '支线完成 · 幻境纪念', title: '收得 · ' + sq.name,
+      subtitle: (Data.dungeon(sq.dungeon) || {}).name || '幻境副本已开启', verse: '三章走完，幻境收边，手中的物件替人记着。',
+      text: '获得：' + (sq.rewards || []).join('、'), image: sq.art, accent: sq.color || '#9c3b30', sound: 'reward', glyph: '藏',
+      filename: sq.name + '-幻境纪念', continueText: '收进诗囊' };
+  }
+  function showSidequestCompletion(sq) {
+    var opts = sidequestReward(sq);
+    opts.onContinue = function () {
+      U.modal({ title: '支线完成 · ' + sq.name,
+        body: '<p>三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。</p><p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p><p class="hint">副本「' + U.esc((Data.dungeon(sq.dungeon) || {}).name || '') + '」已开。</p>',
+        actions: [
+          { text: '导出纪念卡', kind: 'ghost', onClick: function () { Feedback.download(opts).catch(function () {}); return false; } },
+          { text: '回书页', kind: 'ghost' },
+          { text: '入副本', kind: 'primary', onClick: function () { T.openDungeon(sq.dungeon); } }
+        ] });
+    };
+    Feedback.show(opts);
+  }
   T.openSidequest = function (id) {
-    var sq = Data.sidequest(id);
-    if (!sq) return;
-    U.closeDrawer();
-    var q = State.sq(id);
-    if (q.done) { T.openDungeon(sq.dungeon); return; }
-    var ch = sq.chapters[q.step] || sq.chapters[sq.chapters.length - 1];
-    var body = U.el('div', '');
-    body.innerHTML =
-      '<p class="hint">' + U.esc(sq.triggerText || '') + '　（' + U.esc(sq.name) + ' · 第' + (q.step + 1) + ' / ' + sq.chapters.length + ' 章）</p>' +
-      '<h4 style="margin:10px 0 6px;letter-spacing:.08em">' + U.esc(ch.title) + '</h4>' +
-      '<p style="font-size:14px;line-height:2">' + U.esc(ch.text) + '</p>' +
-      '<div id="sqChoices" style="display:grid;gap:8px;margin-top:12px"></div>' +
-      '<p class="hint" style="margin-top:10px">支线是幻境，不记入正史。</p>';
-    var api = U.modal({ title: '支线 · ' + sq.name, body: body, actions: [{ text: '先离开', kind: 'ghost' }] });
-    var box = body.querySelector('#sqChoices');
+    var sq = Data.sidequest(id); if (!sq) return;
+    U.closeDrawer(); Data.encounterPeople('sidequest', id);
+    var q = State.sq(id); if (q.done) { T.openDungeon(sq.dungeon); return; }
+    var ch = sq.chapters[q.step] || sq.chapters[sq.chapters.length - 1], body = U.el('div', '');
+    body.innerHTML = '<p class="hint">' + U.esc(sq.triggerText || '') + '　（' + U.esc(sq.name) + ' · 第' + (q.step + 1) + ' / ' + sq.chapters.length + ' 章）</p>' +
+      '<h4 style="margin:10px 0 6px;letter-spacing:.08em">' + U.esc(ch.title) + '</h4><p style="font-size:14px;line-height:2">' + U.esc(ch.text) + '</p>' +
+      '<div id="sqChoices" style="display:grid;gap:8px;margin-top:12px"></div><p class="hint" style="margin-top:10px">支线是幻境，不记入正史。每次关键选择都可留下纪念卡。</p>';
+    var api = U.modal({ title: '支线 · ' + sq.name, body: body, actions: [{ text: '先离开', kind: 'ghost' }] }), box = body.querySelector('#sqChoices');
     (ch.choices || []).forEach(function (c, i) {
-      var b = U.el('button', 'choice', '<span class="c-idx">' + (i + 1) + '</span><span class="c-text">' + U.esc(c.text) + '</span>');
-      b.type = 'button';
+      var b = U.el('button', 'choice', '<span class="c-idx">' + (i + 1) + '</span><span class="c-text">' + U.esc(c.text) + '</span>'); b.type = 'button';
       b.addEventListener('click', function () {
-        State.apply(c.effect);
-        if (c.reply) U.toast(c.reply);
-        Audio.play('pluck');
-        q.step++;
-        q.picks.push(c.text);
+        U.$$('button', box).forEach(function (x) { x.disabled = true; });
+        State.apply(c.effect); q.step++; q.picks.push(c.text);
         if (q.step >= sq.chapters.length) {
-          q.done = true;
-          State.get().flags[sq.flag] = true;
+          q.done = true; State.get().flags[sq.flag] = true;
           (sq.rewards || []).forEach(function (r) { State.collect('item', r); });
-          State.save(State.lastSlot());
-          api.close();
-          U.modal({
-            title: '支线完成 · ' + sq.name,
-            body: '<p>三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。</p>' +
-              '<p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p>' +
-              '<p class="hint">副本「' + U.esc((Data.dungeon(sq.dungeon) || {}).name || '') + '」已开。</p>',
-            actions: [
-              { text: '回书页', kind: 'ghost' },
-              { text: '入副本', kind: 'primary', onClick: function () { T.openDungeon(sq.dungeon); } }
-            ]
-          });
-        } else {
-          api.close();
-          T.openSidequest(id);
         }
+        State.save(State.lastSlot());
+        Feedback.show({ kicker: '关键选择 · ' + sq.name, title: c.text, subtitle: ch.title + ' · 第' + q.step + ' / ' + sq.chapters.length + ' 章',
+          verse: ch.title, text: c.reply || '这一念落下，幻境随它改变。', image: sq.art, accent: c.color || sq.color || '#9c3b30',
+          sound: c.sound || sq.sound || 'pluck', glyph: ch.title.slice(0, 1), filename: sq.name + '-' + ch.title + '-' + c.text,
+          continueText: q.done ? '看看留下了什么' : '继续这段故事',
+          onContinue: function () { api.close(); if (q.done) showSidequestCompletion(sq); else T.openSidequest(id); } });
       });
       box.appendChild(b);
     });
   };
-
   /* ── 副本 ── */
   T.openDungeon = function (id) {
-    var d = Data.dungeon(id);
-    if (!d) return;
-    var ds = State.dungeonState(id);
-    var page = Math.min(ds.page || 0, (d.pages || []).length - 1);
-    var isLast = page >= (d.pages || []).length - 1;
-    var body = U.el('div', '');
-    body.innerHTML =
-      '<p class="hint">' + U.esc(d.name) + ' · 第' + (page + 1) + ' / ' + d.pages.length + ' 页</p>' +
-      '<p style="font-size:14.5px;line-height:2.1;margin-top:10px">' + U.esc(d.pages[page]) + '</p>' +
-      (isLast && !ds.done ? '<p class="hint" style="margin-top:12px">副本到此为止。奖励只领一次。</p>' : '');
+    var d = Data.dungeon(id); if (!d) return;
+    Data.encounterPeople('dungeon', id);
+    var sq = Data.sidequest(d.sidequest) || {}, ds = State.dungeonState(id);
+    var page = Math.min(ds.page || 0, (d.pages || []).length - 1), isLast = page >= (d.pages || []).length - 1, body = U.el('div', '');
+    body.innerHTML = '<p class="hint">' + U.esc(d.name) + ' · 第' + (page + 1) + ' / ' + d.pages.length + ' 页</p>' +
+      '<p style="font-size:14.5px;line-height:2.1;margin-top:10px">' + U.esc(d.pages[page]) + '</p>' + (isLast && !ds.done ? '<p class="hint" style="margin-top:12px">副本到此为止。奖励只领一次。</p>' : '');
     var actions = [];
-    if (!isLast) {
-      actions.push({
-        text: '往下走', kind: 'primary', onClick: function () {
-          ds.page = page + 1;
-          State.save(State.lastSlot());
-          T.openDungeon(id);
-        }
-      });
-    } else if (!ds.done) {
-      actions.push({
-        text: '收下', kind: 'primary', onClick: function () {
-          ds.done = true;
-          var r = d.reward || {};
-          if (r.items) r.items.forEach(function (it) { State.collect('item', it); });
-          if (r.stats) State.apply(r.stats);
-          State.get().flags['dungeon_' + id] = true;
-          State.save(State.lastSlot());
-          Audio.play('reward');
-          U.modal({
-            title: '副本通关 · ' + d.name,
-            body: '<p>' + U.esc(r.poem || '') + '</p>' +
-              '<p class="hint">获得：' + U.esc((r.items || []).join('、') || '一段记不住的梦') + '</p>',
-            actions: [{ text: '醒来', kind: 'primary' }]
-          });
-        }
-      });
-    }
-    actions.push({ text: '退出', kind: 'ghost' });
-    U.modal({ title: '副本 · ' + d.name, body: body, actions: actions });
+    if (!isLast) actions.push({ text: '往下走', kind: 'primary', onClick: function () { ds.page = page + 1; State.save(State.lastSlot()); T.openDungeon(id); } });
+    else if (!ds.done) actions.push({ text: '收下', kind: 'primary', onClick: function () {
+      ds.done = true; var r = d.reward || {};
+      if (r.items) r.items.forEach(function (it) { State.collect('item', it); }); if (r.stats) State.apply(r.stats);
+      State.get().flags['dungeon_' + id] = true; State.save(State.lastSlot());
+      var opts = { kicker: '副本通关 · 获得物品', title: '收得 · ' + ((r.items || [])[0] || d.name), subtitle: d.name,
+        verse: r.poem || '', text: '获得：' + ((r.items || []).join('、') || '一段记不住的梦'), image: sq.art,
+        accent: sq.color || '#9c3b30', sound: 'reward', glyph: '得', filename: d.name + '-通关纪念', continueText: '带着它醒来' };
+      opts.onContinue = function () {
+        U.modal({ title: '副本通关 · ' + d.name, body: '<p>' + U.esc(r.poem || '') + '</p><p class="hint">获得：' + U.esc((r.items || []).join('、') || '一段记不住的梦') + '</p>',
+          actions: [{ text: '导出纪念卡', kind: 'ghost', onClick: function () { Feedback.download(opts).catch(function () {}); return false; } }, { text: '醒来', kind: 'primary' }] });
+      };
+      Feedback.show(opts);
+    } });
+    actions.push({ text: '退出', kind: 'ghost' }); U.modal({ title: '副本 · ' + d.name, body: body, actions: actions });
   };
 
   /* ── 结局展示 ── */
