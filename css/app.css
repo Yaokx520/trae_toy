@@ -382,10 +382,10 @@ a { color: var(--cinnabar); }
 .map-wrap { flex: 1; display: grid; grid-template-columns: 1fr 340px; gap: 18px; margin-top: 14px; min-height: 0; }
 .map-svg-box {
   border: 1px solid var(--rule); border-radius: var(--r);
-  background: color-mix(in srgb, var(--paper) 70%, #fff 30%);
-  position: relative; overflow: hidden; min-height: 380px;
+  background: #EFE7D3;
+  position: relative; overflow: auto; padding: 0; min-width: 0;
+  -webkit-overflow-scrolling: touch;
 }
-.map-svg-box svg { width: 100%; height: 100%; display: block; }
 .map-side {
   border: 1px solid var(--rule); border-radius: var(--r);
   background: color-mix(in srgb, var(--paper) 90%, #fff 10%);
@@ -403,16 +403,53 @@ a { color: var(--cinnabar); }
 .map-side .ms-story p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
 .map-tip { text-align: center; color: var(--ink-3); font-size: 12px; margin-top: 12px; letter-spacing: .06em; }
 
-.map-node { cursor: pointer; }
-.map-node circle { transition: r .2s, fill .2s, stroke .2s; }
-.map-node:hover circle.dot { r: 7; }
-.map-node:hover .map-halo { opacity: .45; }
-.map-node text { font-family: var(--font-serif); pointer-events: none; }
-.map-halo { animation: mapHalo 2.8s ease-in-out infinite; }
-@keyframes mapHalo { 0%, 100% { opacity: .85; } 50% { opacity: .3; } }
-.map-station { letter-spacing: 0; }
-.map-legend text { user-select: none; }
-.fog-mask { pointer-events: none; }
+/* ── 舆图底图 + 红点 ── */
+.map-plate { position: relative; line-height: 0; min-width: 640px; }
+.map-plate img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.map-dot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 22px; height: 22px; padding: 0; border: 0; background: none;
+  cursor: pointer; z-index: 3; -webkit-tap-highlight-color: transparent;
+}
+.map-dot-core {
+  position: absolute; left: 50%; top: 50%; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--cinnabar, #B5342A);
+  border: 2px solid #FBF5E6; box-shadow: 0 0 0 1px rgba(150, 40, 30, .5), 0 1px 3px rgba(0, 0, 0, .35);
+  transform: translate(-50%, -50%); transition: transform .16s ease, background .16s ease;
+}
+.map-dot:hover .map-dot-core { transform: translate(-50%, -50%) scale(1.22); }
+.map-dot.upcoming .map-dot-core { background: #FBF5E6; border-color: rgba(181, 52, 42, .85); }
+.map-dot.realm .map-dot-core::after {
+  content: ''; position: absolute; right: -5px; top: -5px; width: 5px; height: 5px;
+  background: #2F6F63; border: 1px solid #FBF5E6;
+}
+.map-dot.sel .map-dot-core { box-shadow: 0 0 0 5px rgba(181, 52, 42, .2), 0 0 0 1px rgba(150, 40, 30, .6); }
+.map-dot.sel::after {
+  content: ''; position: absolute; inset: -6px; border: 1px dashed rgba(181, 52, 42, .7);
+  border-radius: 50%; animation: mapHalo 2.6s ease-in-out infinite;
+}
+.map-dot-label {
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-family: var(--font-serif); font-size: 12px; letter-spacing: .04em;
+  color: #2C231B; background: rgba(250, 244, 230, .92); padding: 1px 5px; border-radius: 2px;
+  opacity: 0; transition: opacity .15s; pointer-events: none; line-height: 1.6;
+}
+.map-dot.left .map-dot-label { left: auto; right: 15px; }
+.map-dot:hover .map-dot-label, .map-dot.sel .map-dot-label { opacity: 1; }
+@keyframes mapHalo { 0%, 100% { opacity: .8; } 50% { opacity: .25; } }
+
+/* 地点详解 */
+.place-detail .pd-lead { font-family: var(--font-kai); color: var(--ink-2); margin-bottom: 6px; }
+.place-detail .pd-state { display: inline-block; font-size: 11px; letter-spacing: .1em; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-3); margin-bottom: 8px; }
+.place-detail .pd-state.on { color: var(--cinnabar); border-color: rgba(181, 52, 42, .5); }
+.place-detail .pd-facts { display: grid; grid-template-columns: 4.2em 1fr; gap: 4px 10px; font-size: 13px; margin: 8px 0 4px; }
+.place-detail .pd-facts dt { color: var(--ink-3); }
+.place-detail .pd-facts dd { margin: 0; color: var(--ink-2); }
+.place-detail .pd-stories { margin-top: 14px; }
+.place-detail .pd-stories h5 { font-size: 12px; letter-spacing: .22em; color: var(--ink-3); margin-bottom: 6px; }
+.place-detail .pd-story { border-top: 1px dashed var(--rule); padding-top: 8px; margin-bottom: 10px; }
+.place-detail .pd-story b { color: var(--cinnabar); font-weight: 600; }
+.place-detail .pd-story p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.9; }
 
 /* ── 抽屉 / 模态 / Toast ── */
 .drawer-mask {
@@ -495,7 +532,8 @@ a { color: var(--cinnabar); }
 }
 .modal-head h4 { font-size: 15.5px; letter-spacing: .16em; }
 .modal-body { padding: 16px 18px; overflow: auto; font-size: 14px; line-height: 1.9; color: var(--ink-2); }
-.modal-foot { flex: none; padding: 12px 18px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rule); }
+.modal-foot { flex: none; padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rule); }
+.modal-foot .btn { white-space: nowrap; }
 @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
 @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(.98) } to { opacity: 1; transform: none } }
 
@@ -547,6 +585,7 @@ a { color: var(--cinnabar); }
   .ch-title { font-size: 18px; }
   .story { font-size: 15px; }
   .map-wrap { grid-template-columns: 1fr; }
+  .map-plate { min-width: 820px; }
   .map-side { max-height: 40vh; }
   .toolbar button { padding: 0 6px; }
   .toolbar button span { font-size: 10.5px; }
