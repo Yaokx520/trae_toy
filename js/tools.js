@@ -40,6 +40,43 @@
     });
   }
 
+  /* 诗魂 · 景点渲染 */
+  function openSoul(name) {
+    var soul = Data.soul(name);
+    if (!soul) return;
+    var place = Data.place(soul.place) || {};
+    var scenes = [{ scene: soul.scene, verse: soul.verse, art: soul.art, text: soul.text }].concat(soul.extra || []);
+    var tabs = scenes.length > 1 ? '<div class="tabs soul-tabs">' + scenes.map(function (s, i) {
+      return '<button type="button" class="' + (i === 0 ? 'active' : '') + '" data-scene="' + i + '">' + U.esc(s.scene) + '</button>';
+    }).join('') + '</div>' : '';
+    var api = U.modal({
+      title: '诗魂 · ' + soul.name,
+      body: '<div class="soul-view">' +
+        '<div class="soul-hero"><img class="soul-image" src="' + U.esc(scenes[0].art) + '" alt="' + U.esc(scenes[0].scene) + '"></div>' +
+        '<div class="soul-caption"><b class="soul-scene">' + U.esc(scenes[0].scene) + '</b>' +
+        '<span>' + U.esc((place.tang || '') + (place.modern ? ' · 今 ' + place.modern : '')) + '</span></div>' +
+        '<p class="soul-verse">' + U.esc(scenes[0].verse) + '</p>' +
+        '<p class="soul-text">' + U.esc(scenes[0].text) + '</p>' + tabs + '</div>',
+      actions: [{ text: '收好', kind: 'primary' }]
+    });
+    U.$$('[data-scene]', api.body).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = scenes[+b.dataset.scene];
+        if (!s) return;
+        var img = U.$('.soul-image', api.body);
+        if (img) {
+          img.style.opacity = 0;
+          setTimeout(function () { img.src = s.art; img.alt = s.scene; img.style.opacity = 1; }, 140);
+        }
+        var scene = U.$('.soul-scene', api.body); if (scene) scene.textContent = s.scene;
+        var verse = U.$('.soul-verse', api.body); if (verse) verse.textContent = s.verse;
+        var text = U.$('.soul-text', api.body); if (text) text.textContent = s.text;
+        U.$$('[data-scene]', api.body).forEach(function (x) { x.classList.toggle('active', x === b); });
+        Audio.play('click');
+      });
+    });
+  }
+
   /* ── 行囊 ── */
   T.bag = function () {
     var st = State.get();
@@ -50,11 +87,18 @@
       '<div class="progress-bar"><i style="width:' + rate + '%"></i></div>' +
       '<p class="meta">诗章 ' + st.poems.length + '/' + Data.poems.length +
       '　诗境 ' + st.realms.length + '/' + Data.realms.length +
-      '　风华 ' + st.fenghua.length + '/' + Data.fenghua.length +
+      '　诗魂 ' + st.souls.length + '/' + Data.souls.length +
       '　地名 ' + st.places.length + '/' + Data.places.length + '</p></div>' +
-      '<div class="entry"><h4>诗魂</h4>' +
-      (st.souls.length ? '<p>' + st.souls.map(function (s) { return '<span class="tag">' + U.esc(s) + '</span>'; }).join(' ') + '</p>'
-        : '<p class="meta">还没有诗魂入囊。</p>') + '</div>' +
+      '<div class="entry"><h4>诗魂 <small>点击可览其景</small></h4>' +
+      '<div class="soul-grid">' + Data.souls.map(function (s) {
+        var got = st.souls.indexOf(s.name) >= 0;
+        var pl = Data.place(s.place) || {};
+        return '<button type="button" class="soul-item' + (got ? '' : ' locked') + '" data-soul="' + U.esc(s.name) + '"' +
+          (got ? '' : ' disabled') + '>' +
+          '<span class="soul-art">' + (got ? '<img src="' + U.esc(s.art) + '" alt="' + U.esc(s.scene) + '" loading="lazy">' : '') + '</span>' +
+          '<span class="soul-info"><b>' + U.esc(got ? s.name : '未得') + '</b>' +
+          '<span>' + U.esc(got ? s.scene + ' · ' + (pl.tang || '') : '诗魂未聚') + '</span></span></button>';
+      }).join('') + '</div></div>' +
       '<div class="entry"><h4>物件 <small>点击查看来源与用途</small></h4>' +
       (st.items.length ? '<div class="inventory-grid">' + st.items.map(function (name) {
         var item = Data.item(name) || {};
@@ -62,12 +106,6 @@
           ' title="' + U.esc('来源：' + (item.source || '旅途中拾得') + '\n用途：' + (item.use || '纪念收藏')) + '">' +
           '<span class="inventory-icon">' + itemIcon(item) + '</span><span class="inventory-name">' + U.esc(name) + '</span></button>';
       }).join('') + '</div>' : '<p class="meta">囊中空空，只有半块胡饼。</p>') + '</div>' +
-      '<div class="entry"><h4>风华卡</h4>' +
-      '<div class="card-grid">' + Data.fenghua.map(function (c) {
-        var got = st.fenghua.indexOf(c.id) >= 0;
-        return '<div class="mini-card' + (got ? '' : ' locked') + '" data-fh="' + c.id + '"><b>' +
-          U.esc(got ? c.name : '未得') + '</b><span>' + U.esc(got ? ((Data.place(c.place) || {}).tang || '') : '盛唐风华') + '</span></div>';
-      }).join('') + '</div></div>' +
       '<div class="entry"><h4>支线 <small>六条</small></h4>' +
       Data.sidequests.map(function (s) {
         var q = st.sidequests[s.id];
@@ -84,19 +122,8 @@
         U.$$('[data-item]', root).forEach(function (b) {
           b.addEventListener('click', function () { openItem(b.dataset.item); });
         });
-        U.$$('[data-fh]', root).forEach(function (c) {
-          c.addEventListener('click', function () {
-            var card = Data.fenghuaCard(c.dataset.fh);
-            if (!card) return;
-            var got = State.get().fenghua.indexOf(card.id) >= 0;
-            U.modal({
-              title: got ? card.name : '盛唐风华',
-              body: got
-                ? '<p>' + U.esc(card.text) + '</p><p class="hint">' + U.esc(card.poem || '') + '</p>'
-                : '<p class="hint">尚未得此风华卡。走得更远些，或到' + U.esc((Data.place(card.place) || {}).tang || '当地') + '看看。</p>',
-              actions: [{ text: '知道了', kind: 'primary' }]
-            });
-          });
+        U.$$('[data-soul]', root).forEach(function (c) {
+          c.addEventListener('click', function () { openSoul(c.dataset.soul); });
         });
         U.$$('[data-sq]', root).forEach(function (b) {
           b.addEventListener('click', function () { T.openSidequest(b.dataset.sq); });

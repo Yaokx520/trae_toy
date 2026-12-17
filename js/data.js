@@ -16,6 +16,7 @@
     people: 'data/people/people.json',
     portraits: 'data/people/portraits.json',
     fenghua: 'data/fengwu/fenghua.json',
+    souls: 'data/souls/souls.json',
     anecdotes: 'data/fengwu/anecdotes.json',
     sidequests: 'data/sidequests/sidequests.json',
     dungeons: 'data/dungeons/dungeons.json',
@@ -38,6 +39,7 @@
     people: [],
     portraits: {},
     fenghua: [],
+    souls: [],
     anecdotes: [],
     sidequests: [],
     items: [],
@@ -47,7 +49,7 @@
   };
 
   var idx = {
-    poem: {}, place: {}, person: {}, arena: {}, sidequest: {}, item: {}, dungeon: {}, realm: {}, ending: {}, fenghua: {}
+    poem: {}, place: {}, person: {}, arena: {}, sidequest: {}, item: {}, dungeon: {}, realm: {}, ending: {}, fenghua: {}, soul: {}
   };
 
   function getJSON(url) {
@@ -99,6 +101,9 @@
 
       D.fenghua = raw.fenghua.cards || [];
       D.fenghua.forEach(function (c) { idx.fenghua[c.id] = c; });
+
+      D.souls = (raw.souls && raw.souls.souls) || [];
+      D.souls.forEach(function (s) { idx.soul[s.name] = s; });
 
       D.anecdotes = raw.anecdotes.anecdotes || [];
 
@@ -160,6 +165,7 @@
   D.dungeon = function (id) { return idx.dungeon[id] || null; };
   D.ending = function (id) { return idx.ending[id] || null; };
   D.fenghuaCard = function (id) { return idx.fenghua[id] || null; };
+  D.soul = function (name) { return idx.soul[name] || null; };
   D.branch = function (id) { return D.branchById[id] || null; };
   D.branchesOfPage = function (pageId) {
     return D.branches.filter(function (b) { return b.page === pageId; });
@@ -181,6 +187,7 @@
       places: D.places.length,
       people: D.people.length,
       fenghua: D.fenghua.length,
+      souls: D.souls.length,
       realms: D.realms.length,
       endings: D.endings.length,
       sidequests: D.sidequests.length,

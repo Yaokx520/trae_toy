@@ -395,6 +395,27 @@ body.feedback-open { overflow:hidden; }
 .inventory-icon .item-svg { width:31px; height:31px; }
 .inventory-icon .item-photo { width:100%; height:100%; object-fit:cover; border-radius:50%; transition:transform .25s ease; }
 .inventory-item:hover .item-photo { transform:scale(1.08); }
+
+/* 诗魂 · 景点 */
+.soul-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.soul-item { display:flex; gap:9px; align-items:center; padding:7px; text-align:left; background:#FBF6E9; border:1px solid var(--rule); border-radius:3px; cursor:pointer; transition:border-color .2s, transform .2s; }
+.soul-item:hover { border-color:#C9A84F; transform:translateY(-1px); }
+.soul-item.locked { opacity:.45; cursor:default; filter:grayscale(1); }
+.soul-art { position:relative; flex:0 0 52px; width:52px; height:52px; overflow:hidden; border-radius:2px; background:#E7DCC6; }
+.soul-art img { width:100%; height:100%; object-fit:cover; display:block; }
+.soul-info { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.soul-info b { font-size:12.5px; font-weight:600; }
+.soul-info span { overflow:hidden; font-size:10.5px; color:var(--ink-3); white-space:nowrap; text-overflow:ellipsis; }
+.soul-hero { position:relative; overflow:hidden; aspect-ratio:16/9; border-radius:3px; background:#202727; }
+.soul-image { display:block; width:100%; height:100%; object-fit:cover; transition:opacity .25s ease; }
+.soul-caption { display:flex; justify-content:space-between; gap:10px; margin-top:8px; color:var(--ink-3); font-size:11.5px; }
+.soul-caption b { color:var(--ink); font-size:13px; letter-spacing:.08em; }
+.soul-verse { margin:12px 0 8px; font-family:var(--font-kai); font-size:15px; line-height:1.9; letter-spacing:.06em; }
+.soul-text { color:var(--ink-2); font-size:12.5px; line-height:1.9; }
+.soul-tabs { margin-top:12px; }
+@media (max-width:560px) {
+  .soul-grid { grid-template-columns:1fr; }
+}
 .inventory-name { min-width:0; font-family:var(--font-kai); font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 .item-hero { position:relative; height:218px; display:grid; place-items:center; overflow:hidden; color:color-mix(in srgb,var(--item-color) 72%,#273a3b); background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--item-color) 20%,#fffaf0),color-mix(in srgb,var(--item-color) 8%,var(--paper))); border:1px solid color-mix(in srgb,var(--item-color) 40%,var(--rule)); border-radius:var(--r); }
 .item-hero::before,.item-hero::after { content:""; position:absolute; border:1px solid color-mix(in srgb,var(--item-color) 28%,transparent); border-radius:50%; }

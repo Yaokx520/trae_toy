@@ -94,6 +94,10 @@
       'L960 158 L1030 190 L1050 246 L1036 300 L1058 350 L1030 404 L1046 452 L1000 500 L940 534 L870 556 ' +
       'L782 578 L702 592 L612 600 L522 588 L442 572 L372 550 L312 524 L270 482 L246 432 L264 382 L238 332 L258 286 L212 270 Z" ' +
       'fill="none" stroke="#B4736A" stroke-width="1.3" stroke-dasharray="9 5" opacity=".55"/>';
+    /* 十五道区划虚线 */
+    out += '<g fill="none" stroke="#A99474" stroke-width="1.1" stroke-dasharray="5 6" opacity=".62">';
+    BOUNDARIES.forEach(function (d) { out += '<path d="' + d + '"/>'; });
+    out += '</g>';
     return out;
   }
 
@@ -115,8 +119,23 @@
     ['河南道', 714, 340], ['山南东道', 600, 398], ['剑南道', 424, 436], ['淮南道', 830, 420],
     ['江南东道', 900, 470], ['江南西道', 720, 496], ['岭南道', 760, 572], ['安西都护府', 248, 182]
   ];
-  var NEIGHBORS = [['吐蕃', 316, 506], ['回纥', 540, 92], ['南诏', 506, 614], ['渤海', 980, 120], ['新罗', 1032, 312]];
+  var NEIGHBORS = [['吐蕃', 316, 506], ['回纥', 540, 92], ['南诏', 506, 614], ['渤海', 980, 120]];
   var SEAS = [['东 海', 1128, 468, -68], ['南 海', 966, 672, 0]];
+
+  /* 十五道区划虚线（示意） */
+  var BOUNDARIES = [
+    'M296 168 L310 248 L292 330 L286 402',
+    'M556 146 L560 238 L572 302',
+    'M654 148 L664 238 L676 300',
+    'M706 116 L724 198 L742 262',
+    'M520 352 L596 380 L660 392',
+    'M664 362 L762 372 L858 382',
+    'M428 382 L448 440 L440 502',
+    'M384 332 L402 402 L420 462',
+    'M800 420 L818 470 L842 522',
+    'M758 442 L770 500 L780 560',
+    'M604 560 L700 570 L800 558'
+  ];
 
   function labelSvg() {
     var out = '<g font-family="serif" letter-spacing="2">';
@@ -222,16 +241,6 @@
       '<text y="-24" font-family="serif" font-size="10" fill="#5E5346" text-anchor="middle">北</text>' +
       '</g>';
 
-    var series = '<g transform="translate(940,676)">' +
-      '<line x1="0" y1="0" x2="112" y2="0" stroke="#7E7160" stroke-width="1.2"/>' +
-      '<line x1="0" y1="-4" x2="0" y2="4" stroke="#7E7160" stroke-width="1.2"/>' +
-      '<line x1="56" y1="-3" x2="56" y2="3" stroke="#7E7160" stroke-width="1"/>' +
-      '<line x1="112" y1="-4" x2="112" y2="4" stroke="#7E7160" stroke-width="1.2"/>' +
-      '<text x="0" y="16" font-family="serif" font-size="10" fill="#7E7160" text-anchor="middle">0</text>' +
-      '<text x="112" y="16" font-family="serif" font-size="10" fill="#7E7160" text-anchor="middle">千里</text>' +
-      '<text x="56" y="30" font-family="serif" font-size="9" fill="#9A8B76" text-anchor="middle">示意比例</text>' +
-      '</g>';
-
     var title = '<g transform="translate(30,40)">' +
       '<text font-family="serif" font-size="12" fill="#6E6151" letter-spacing="2.5">公元七〇一至七七〇年 · 李杜行迹</text>' +
       '<line x1="0" y1="8" x2="248" y2="8" stroke="#B9A887" stroke-width=".8" opacity=".8"/>' +
@@ -240,7 +249,7 @@
     var frame = '<rect x="8" y="8" width="1164" height="704" fill="none" stroke="#C1B08F" stroke-width="1" opacity=".55"/>' +
       '<rect x="13" y="13" width="1154" height="694" fill="none" stroke="#C1B08F" stroke-width=".6" opacity=".4"/>';
 
-    return frame + title + legend + compass + series;
+    return frame + title + legend + compass;
   }
 
   function fogSvg() {

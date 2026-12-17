@@ -164,11 +164,11 @@
     return key ? S.get()[key].indexOf(id) >= 0 : false;
   };
 
-  /* 收集率：诗章 / 诗境 / 风华卡 三类加权 */
+  /* 收集率：诗章 / 诗境 / 诗魂 三类加权 */
   S.collectRate = function () {
     var st = S.get();
-    var total = (Data.poems.length || 1) + (Data.realms.length || 1) + (Data.fenghua.length || 1);
-    var got = st.poems.length + st.realms.length + st.fenghua.length;
+    var total = (Data.poems.length || 1) + (Data.realms.length || 1) + (Data.souls.length || 1);
+    var got = st.poems.length + st.realms.length + Math.min(st.souls.length, Data.souls.length || 0);
     return Math.min(1, got / total);
   };
 
