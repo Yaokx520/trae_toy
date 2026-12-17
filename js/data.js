@@ -132,10 +132,16 @@
   D.place = function (id) { return idx.place[id] || null; };
   D.poem = function (id) { return idx.poem[id] || null; };
   D.person = function (id) { return idx.person[id] || null; };
+  /* 本章主角：决定左侧立绘人物 */
+  D.chapterProtagonist = function (chapterId) {
+    var rule = D.portraitChapters[chapterId] || {};
+    return rule.protagonist === 'dufu' ? 'dufu' : 'libai';
+  };
   D.portraitForChapter = function (chapterId, who) {
     var rule = D.portraitChapters[chapterId];
     if (!rule) return null;
-    var personId = rule[who] ? who : Object.keys(rule)[0];
+    var personId = rule[who] ? who : (rule[D.chapterProtagonist(chapterId)] ? D.chapterProtagonist(chapterId) : 'libai');
+    if (!rule[personId]) return null;
     var character = D.portraits[personId];
     if (!character) return null;
     var variantId = rule[personId] || character.default;

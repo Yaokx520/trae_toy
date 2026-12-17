@@ -70,7 +70,9 @@
     xingcha: { title: '星茶会', src: 'assets/music/星茶会.mp3' },
     ruji: { title: '如寄', src: 'assets/music/如寄.mp3' },
     yihuayijian: { title: '一花一剑', src: 'assets/music/一花一剑.mp3' },
-    renjian: { title: '人间惊鸿宴', src: 'assets/music/人间惊鸿宴.mp3' }
+    renjian: { title: '人间惊鸿宴', src: 'assets/music/人间惊鸿宴.mp3' },
+    zaomeng: { title: '载梦行舟', src: 'assets/music/载梦行舟.mp3' },
+    chuntingxue: { title: '春庭雪', src: 'assets/music/春庭雪.mp3' }
   };
   var MUSIC_VOLUME = 0.42;
   var musicPlayer = null, musicKey = '', musicCue = null, musicActive = false,

@@ -37,7 +37,7 @@
       "art": "assets/realms/taishan.jpg", "entry": "驻足",
       "scene": "天亮之前最冷。石阶结霜，脚踩上去咯吱响，东边一线青。",
       "prompt": "云海在石阶前退开，残月、新雪与雁影各自留痕。",
-      "music": { "base": "shanhai", "cards": { "yue": "tiandi", "xue": "tiandi", "yan": "cangshang", "song": "ruji", "ri": "wanxiang", "yun": "tiandi", "jie": "ruji", "feng": "shanhai" } },
+      "music": { "base": "shanhai", "cards": { "yue": "tiandi", "xue": "chuntingxue", "yan": "cangshang", "song": "ruji", "ri": "wanxiang", "yun": "tiandi", "jie": "ruji", "feng": "shanhai" } },
       "lines": ["会当凌绝顶", "一览众山小"],
       "cards": [
         { "id": "yue", "name": "月", "text": "月还没落，挂在山脊上，像谁忘收的灯。", "color": "#c9a84f", "sound": "moon" },
@@ -124,7 +124,7 @@
       "art": "assets/realms/baidi.jpg", "entry": "驻足",
       "scene": "城高，江在脚下拐了个急弯。早霞压在峡口，像谁把布泼了色。",
       "prompt": "朝霞染透峡口，轻舟、飞雁、垂柳与水汽随船而来。",
-      "music": { "base": "shanhai", "cards": { "zhou": "shanhai", "yan": "shanhai", "liu": "taohua", "qing": "shanhai", "xia": "shanhai", "yuan": "cangshang", "xia2": "shanhai", "lan": "tiandi" } },
+      "music": { "base": "zaomeng", "cards": { "zhou": "zaomeng", "yan": "zaomeng", "liu": "taohua", "qing": "zaomeng", "xia": "zaomeng", "yuan": "cangshang", "xia2": "zaomeng", "lan": "tiandi" } },
       "lines": ["两岸猿声啼不住", "轻舟已过万重山"],
       "cards": [
         { "id": "zhou", "name": "舟", "text": "船在峡里，快得像被人推。", "color": "#668ea3", "sound": "boat" },
@@ -240,7 +240,7 @@
       "art": "assets/realms/maowu.jpg", "entry": "端详",
       "scene": "屋上茅草新补过，颜色不一。桌上一方砚，砚池干着一层墨皮。",
       "prompt": "草堂灯火照亮旧物，干砚、窗柳、浊酒与漏月各有一段故事。",
-      "music": { "base": "xingcha", "cards": { "yan": "xingcha", "liu": "huajianci", "jiu": "renjian", "yue": "tiandi", "mao": "ruji", "deng": "xingcha", "yu": "ruji", "shu": "xingcha" } },
+      "music": { "base": "xingcha", "cards": { "yan": "xingcha", "liu": "huajianci", "jiu": "renjian", "yue": "tiandi", "mao": "ruji", "deng": "xingcha", "yu": "chuntingxue", "shu": "xingcha" } },
       "lines": ["安得广厦千万间", "大庇天下寒士俱欢颜"],
       "cards": [
         { "id": "yan", "name": "砚", "text": "砚池干裂，像一小片旱地。", "color": "#77685b", "sound": "ink" },

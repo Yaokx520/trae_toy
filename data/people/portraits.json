@@ -59,12 +59,16 @@
     "tangyuan": { "name": "汤圆", "default": "portrait", "encounter": { "sidequest": "luoxiao" }, "variants": [{ "id": "portrait", "label": "角色CG", "scene": "糯米灵宠 · 圆滚贪吃", "src": "assets/characters/tangyuan.jpg" }] }
   },
   "chapters": {
-    "v1c1": { "libai": "youth" }, "v1c2": { "libai": "youth" }, "v1c3": { "libai": "young" }, "v1c4": { "libai": "casual" },
-    "v2c1": { "libai": "casual", "dufu": "young" }, "v2c2": { "libai": "official", "dufu": "young" },
-    "v2c3": { "libai": "prime", "dufu": "young" }, "v2c4": { "dufu": "young", "libai": "young" },
-    "v2c5": { "libai": "prime" }, "v2c6": { "libai": "prime" }, "v2c7": { "libai": "young" },
-    "v2c8": { "dufu": "elder", "libai": "elder" }, "v3c1": { "dufu": "prime" }, "v3c2": { "dufu": "casual" },
-    "v3c3": { "dufu": "elder" }, "v3c4": { "libai": "elder" }, "v3c5": { "dufu": "elder" },
-    "v4c1": { "libai": "elder", "dufu": "elder" }
+    "v1c1": { "protagonist": "libai", "libai": "youth" }, "v1c2": { "protagonist": "libai", "libai": "youth" },
+    "v1c3": { "protagonist": "libai", "libai": "young" }, "v1c4": { "protagonist": "libai", "libai": "casual" },
+    "v2c1": { "protagonist": "libai", "libai": "casual", "dufu": "young" }, "v2c2": { "protagonist": "libai", "libai": "official", "dufu": "young" },
+    "v2c3": { "protagonist": "libai", "libai": "prime", "dufu": "young" }, "v2c4": { "protagonist": "dufu", "dufu": "wangyue", "libai": "young" },
+    "v2c5": { "protagonist": "libai", "libai": "tianmu" }, "v2c6": { "protagonist": "libai", "libai": "pubu" },
+    "v2c7": { "protagonist": "libai", "libai": "huanghelou" },
+    "v2c8": { "protagonist": "dufu", "dufu": "dongting", "libai": "elder" }, "v3c1": { "protagonist": "dufu", "dufu": "prime" },
+    "v3c2": { "protagonist": "dufu", "dufu": "maowu" },
+    "v3c3": { "protagonist": "dufu", "dufu": "denggao" }, "v3c4": { "protagonist": "libai", "libai": "baidi" },
+    "v3c5": { "protagonist": "dufu", "dufu": "luohua" },
+    "v4c1": { "protagonist": "libai", "libai": "elder", "dufu": "elder" }
   }
 }

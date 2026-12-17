@@ -56,7 +56,8 @@
     el.stMinxin.textContent = st.stats.minxin;
     el.stHaoqi.textContent = st.stats.haoqi;
     el.whoBtn.textContent = st.who === 'dufu' ? '杜' : '李';
-    el.whoBtn.title = '当前视角：' + (st.who === 'dufu' ? '杜甫' : '李白') + '（点击切换）';
+    el.whoBtn.title = '本章主角：' + (Data.chapterProtagonist(ch.id) === 'dufu' ? '杜甫' : '李白') +
+      '　当前视角：' + (st.who === 'dufu' ? '杜甫' : '李白') + '（点击切换）';
   };
 
   /* ── 正文段落 ── */
@@ -356,6 +357,8 @@
     if (!rec || rec.chapter.id !== ch.id) target = (ch.pages && ch.pages[0] && ch.pages[0].id) || null;
     if (!target) return false;
     State.travel(target);
+    /* 换章时立绘与视角跟随本章主角 */
+    State.get().who = Data.chapterProtagonist(ch.id);
     B.render(0);
     return true;
   };
