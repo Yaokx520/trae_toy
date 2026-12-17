@@ -157,7 +157,8 @@
     var first = set.variants.filter(function (v) { return v.id === set.default && Data.portraitStatus(personId, v).unlocked; })[0] ||
       set.variants.filter(function (v) { return Data.portraitStatus(personId, v).unlocked; })[0] || set.variants[0];
     return '<section class="portrait-viewer" data-person="' + personId + '">' +
-      '<div class="portrait-stage"><img src="' + first.src + '" alt="' + U.esc(set.name + ' · ' + first.scene) + '"></div>' +
+      '<div class="portrait-stage"><img class="portrait-bg" src="' + first.src + '" alt="" aria-hidden="true">' +
+      '<img class="portrait-main" src="' + first.src + '" alt="' + U.esc(set.name + ' · ' + first.scene) + '"></div>' +
       '<div class="portrait-caption"><b>' + U.esc(first.label + ' · ' + first.scene) + '</b><span>' + U.esc(set.companionText || '') + '</span></div>' +
       '<div class="tabs portrait-tabs">' + set.variants.map(function (v) {
         var status = Data.portraitStatus(personId, v);
@@ -175,8 +176,10 @@
         if (!v) return;
         var status = Data.portraitStatus(personId, v);
         if (!status.unlocked) { U.toast(status.reason); Audio.play('fail'); return; }
-        var img = root.querySelector('.portrait-stage img');
+        var img = root.querySelector('.portrait-stage .portrait-main');
         if (img) { img.src = v.src; img.alt = set.name + ' · ' + v.scene; }
+        var bg = root.querySelector('.portrait-stage .portrait-bg');
+        if (bg) bg.src = v.src;
         var cap = root.querySelector('.portrait-caption b'); if (cap) cap.textContent = v.label + ' · ' + v.scene;
         U.$$('[data-variant]', root).forEach(function (b) { b.classList.toggle('active', b === btn); }); Audio.play('click');
       });

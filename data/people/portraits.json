@@ -1,7 +1,7 @@
 {
   "characters": {
     "libai": {
-      "name": "李白", "companion": "雪团", "companionText": "雪团只在常服造型中相伴", "default": "casual",
+      "name": "李白", "companion": "雪团", "companionText": "雪团踏月而来，一肩风雪，一壶酒，皆可同醉。", "default": "casual",
       "variants": [
         { "id": "youth", "label": "少年", "scene": "青莲读书", "src": "assets/characters/libai-youth.jpg" },
         { "id": "young", "label": "青年", "scene": "仗剑出蜀", "src": "assets/characters/libai-young.jpg" },
@@ -9,11 +9,15 @@
         { "id": "elder", "label": "老年", "scene": "青山对月", "src": "assets/characters/libai-elder.jpg" },
         { "id": "official", "label": "官服", "scene": "供奉翰林", "src": "assets/characters/libai-official.jpg" },
         { "id": "casual", "label": "常服", "scene": "酒肆闲谈 · 雪团在肩", "src": "assets/characters/libai-casual.jpg" },
-        { "id": "moon", "label": "诗意CG", "scene": "举杯邀明月，对影成三人", "src": "assets/characters/libai-moon.jpg", "place": "changan" }
+        { "id": "moon", "label": "诗意·邀月", "scene": "举杯邀明月，对影成三人", "src": "assets/characters/libai-moon.jpg", "place": "changan" },
+        { "id": "pubu", "label": "诗意·望瀑", "scene": "飞流直下三千尺，疑是银河落九天", "src": "assets/characters/libai-pubu.jpg", "place": "lushan" },
+        { "id": "huanghelou", "label": "诗意·送帆", "scene": "孤帆远影碧空尽，唯见长江天际流", "src": "assets/characters/libai-huanghelou.jpg", "place": "jiangxia" },
+        { "id": "tianmu", "label": "诗意·梦游", "scene": "天姥连天向天横，势拔五岳掩赤城", "src": "assets/characters/libai-tianmu.jpg", "place": "yuezhong" },
+        { "id": "baidi", "label": "诗意·轻舟", "scene": "两岸猿声啼不住，轻舟已过万重山", "src": "assets/characters/libai-baidi.jpg", "place": "kuizhou" }
       ]
     },
     "dufu": {
-      "name": "杜甫", "companion": "墨卷", "companionText": "墨卷只在常服造型中随行", "default": "casual",
+      "name": "杜甫", "companion": "墨卷", "companionText": "墨卷衔诗而行，踏泥不弃，闻雨则伏膝。", "default": "casual",
       "variants": [
         { "id": "youth", "label": "少年", "scene": "巩县读书", "src": "assets/characters/dufu-youth.jpg" },
         { "id": "young", "label": "青年", "scene": "齐鲁望岳", "src": "assets/characters/dufu-young.jpg" },
@@ -21,7 +25,11 @@
         { "id": "elder", "label": "老年", "scene": "湘江舟中", "src": "assets/characters/dufu-elder.jpg" },
         { "id": "official", "label": "官服", "scene": "左拾遗", "src": "assets/characters/dufu-official.jpg" },
         { "id": "casual", "label": "常服", "scene": "草堂春雨 · 书卷与墨卷", "src": "assets/characters/dufu-casual.jpg" },
-        { "id": "wangyue", "label": "诗意CG", "scene": "会当凌绝顶，一览众山小", "src": "assets/characters/dufu-wangyue.jpg", "place": "taishan" }
+        { "id": "wangyue", "label": "诗意·望岳", "scene": "会当凌绝顶，一览众山小", "src": "assets/characters/dufu-wangyue.jpg", "place": "taishan" },
+        { "id": "maowu", "label": "诗意·茅屋", "scene": "安得广厦千万间，大庇天下寒士俱欢颜", "src": "assets/characters/dufu-maowu.jpg", "place": "chengdu" },
+        { "id": "denggao", "label": "诗意·登高", "scene": "无边落木萧萧下，不尽长江滚滚来", "src": "assets/characters/dufu-denggao.jpg", "place": "kuizhou" },
+        { "id": "dongting", "label": "诗意·洞庭", "scene": "吴楚东南坼，乾坤日夜浮", "src": "assets/characters/dufu-yueyang.jpg", "place": "yueyang" },
+        { "id": "luohua", "label": "诗意·落花", "scene": "正是江南好风景，落花时节又逢君", "src": "assets/characters/dufu-xiangjiang.jpg", "place": "xiangjiang" }
       ]
     },
     "hezhizhang": { "name": "贺知章", "default": "portrait", "encounter": { "place": "changan" }, "variants": [{ "id": "portrait", "label": "人物CG", "scene": "稳重长者 · 解金龟换酒", "src": "assets/characters/hezhizhang.jpg" }] },
