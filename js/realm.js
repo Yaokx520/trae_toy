@@ -1,7 +1,7 @@
 /* realm.js — 水墨诗境、意象反馈与诗意卡 */
 (function (global) {
   'use strict';
-  var R = {}, overlay, cur = null, picked = null;
+  var R = {}, overlay, cur = null, picked = null, activeCards = [], lastDecks = {};
   function close() {
     overlay.classList.remove('in');
     setTimeout(function () { overlay.hidden = true; overlay.innerHTML = ''; }, 420);
@@ -14,7 +14,21 @@
       '<div class="realm-type">' + U.esc(r.entry || '驻足') + '　·　' + U.esc(place.tang || '') + '</div>' +
       '<p class="realm-scene">' + U.esc(r.scene || '') + '</p><div class="realm-lines">' + (r.lines || []).map(function (l) { return '<div class="realm-line">' + U.esc(l) + '</div>'; }).join('') + '</div>';
   }
-  function selectedCard() { return (cur.cards || []).filter(function (c) { return c.id === picked; })[0] || cur.cards[0]; }
+  function selectedCard() { return activeCards.filter(function (c) { return c.id === picked; })[0] || activeCards[0]; }
+  function drawCards(r) {
+    var pool = (r.cards || []).slice(), deck = [], key = '', previous = lastDecks[r.id] || '';
+    for (var attempt = 0; attempt < 8; attempt++) {
+      var shuffled = pool.slice();
+      for (var i = shuffled.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+      }
+      deck = shuffled.slice(0, 3);
+      key = deck.map(function (c) { return c.id; }).sort().join('|');
+      if (key !== previous || pool.length <= 3) break;
+    }
+    lastDecks[r.id] = key;
+    return deck;
+  }
   function feedbackOptions(card) {
     var r = cur, place = Data.place(r.place) || {};
     return { kicker: '意象选择 · ' + r.type, title: card.name + ' · 意象浮现', subtitle: r.name + ' · ' + (place.tang || ''), verse: r.lines,
@@ -24,7 +38,7 @@
   function stepPick() {
     var r = cur;
     shell(header(r) + '<p class="realm-prompt">' + U.esc(r.prompt || '山川风物在眼前凝聚。择一枚意象，叩响诗境。') + '</p>' +
-      '<div class="realm-cards">' + (r.cards || []).map(function (c) {
+      '<div class="realm-deck-note">三枚意象 · 本次各不重复</div><div class="realm-cards">' + activeCards.map(function (c) {
         return '<button class="realm-card" data-card="' + c.id + '" style="--card-accent:' + U.esc(c.color || '#9c3b30') + '"><span class="rc-char">' + U.esc(c.name) + '</span><span class="rc-say">' + U.esc(c.text || '') + '</span></button>';
       }).join('') + '</div><div class="realm-foot"><button class="btn ghost" id="realmLeave">不入了</button></div>');
     U.$$('.realm-card', overlay).forEach(function (b) {
@@ -78,7 +92,7 @@
   }
   R.enter = function (id) {
     var r = Data.realm(id); if (!r) { U.toast('此处无诗境'); return; }
-    cur = r; picked = null; Data.encounterPeople('realm', id);
+    cur = r; picked = null; activeCards = drawCards(r); Data.encounterPeople('realm', id);
     if (!overlay) overlay = U.$('#realmOverlay');
     overlay.hidden = false; overlay.scrollTop = 0; Audio.play('enter');
     requestAnimationFrame(function () { overlay.classList.add('in'); }); stepPick();

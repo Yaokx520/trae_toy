@@ -12,7 +12,12 @@
       "cards": [
         { "id": "yue", "name": "月", "text": "石上生凉，水面有光。", "color": "#c9a84f", "sound": "moon" },
         { "id": "jiu", "name": "酒", "text": "酒气一冲，山风都热了。", "color": "#b66a3d", "sound": "wine" },
-        { "id": "jian", "name": "剑", "text": "剑不出鞘，水已断。", "color": "#7897a8", "sound": "sword" }
+        { "id": "jian", "name": "剑", "text": "剑不出鞘，水已断。", "color": "#7897a8", "sound": "sword" },
+        { "id": "pu", "name": "瀑", "text": "白练从崖顶垂落，声比山更先抵达。", "color": "#6f9faf", "sound": "boat" },
+        { "id": "hong", "name": "虹", "text": "水雾忽然亮了，七色只停留一息。", "color": "#ba8291", "sound": "chime" },
+        { "id": "tan", "name": "潭", "text": "千尺声势到了这里，只剩一圈深绿。", "color": "#527f78", "sound": "boat" },
+        { "id": "xia", "name": "霞", "text": "日光穿过飞沫，石头也染上薄红。", "color": "#ce8b70", "sound": "chime" },
+        { "id": "he", "name": "鹤", "text": "一点白影掠过上空，水声顿时远了。", "color": "#a8b5b4", "sound": "goose" }
       ],
       "dialogue": [
         { "who": "李白", "say": "你看它落得急。急才好——急了就不问去处。" },
@@ -35,7 +40,12 @@
       "cards": [
         { "id": "yue", "name": "月", "text": "月还没落，挂在山脊上，像谁忘收的灯。", "color": "#c9a84f", "sound": "moon" },
         { "id": "xue", "name": "雪", "text": "霜比雪硬，落在袖口不化。", "color": "#91b9ca", "sound": "snow" },
-        { "id": "yan", "name": "雁", "text": "一只鸟从脚下飞过去，翅膀比山低。", "color": "#7d8b96", "sound": "goose" }
+        { "id": "yan", "name": "雁", "text": "一只鸟从脚下飞过去，翅膀比山低。", "color": "#7d8b96", "sound": "goose" },
+        { "id": "song", "name": "松", "text": "根咬住石缝，枝叶却向云里伸。", "color": "#577967", "sound": "willow" },
+        { "id": "ri", "name": "日", "text": "一线金光越过云海，群山次第显形。", "color": "#d39452", "sound": "chime" },
+        { "id": "yun", "name": "云", "text": "云从脚下升起，来路忽然隐去。", "color": "#9aaeb5", "sound": "snow" },
+        { "id": "jie", "name": "阶", "text": "每一级都结着霜，也都朝着峰顶。", "color": "#7f817b", "sound": "page" },
+        { "id": "feng", "name": "风", "text": "衣袂向后鼓起，人却更想向前。", "color": "#799d9c", "sound": "willow" }
       ],
       "dialogue": [
         { "who": "杜甫", "say": "我落第那年上的山。榜上没名，山上倒有风。" },
@@ -59,7 +69,11 @@
         { "id": "zhou", "name": "舟", "text": "船小，帆比船白。", "color": "#668ea3", "sound": "boat" },
         { "id": "liu", "name": "柳", "text": "柳条垂到水面，被船带了一下。", "color": "#7d9a69", "sound": "willow" },
         { "id": "jiu", "name": "酒", "text": "杯底剩一口，晃着江。", "color": "#b66a3d", "sound": "wine" },
-        { "id": "yan", "name": "雁", "text": "雁排成人字，往南边去。", "color": "#7d8b96", "sound": "goose" }
+        { "id": "yan", "name": "雁", "text": "雁排成人字，往南边去。", "color": "#7d8b96", "sound": "goose" },
+        { "id": "fan", "name": "帆", "text": "一片白越走越小，最后贴上天边。", "color": "#c8c4ad", "sound": "boat" },
+        { "id": "lou", "name": "楼", "text": "木栏留着手温，旧诗留在身后。", "color": "#a27650", "sound": "page" },
+        { "id": "chao", "name": "潮", "text": "江面起伏一次，远帆便轻一回。", "color": "#527f92", "sound": "boat" },
+        { "id": "di", "name": "笛", "text": "一声从水上来，没人看见吹笛人。", "color": "#8a7796", "sound": "pluck" }
       ],
       "dialogue": [
         { "who": "李白", "say": "我送孟夫子。他上了船，一直没回头。" },
@@ -83,7 +97,11 @@
         { "id": "zhou", "name": "舟", "text": "一叶舟横在湖心，不动，也没人。", "color": "#668ea3", "sound": "boat" },
         { "id": "yue", "name": "月", "text": "月亮碎在水里，一片一片拼不上。", "color": "#c9a84f", "sound": "moon" },
         { "id": "liu", "name": "柳", "text": "岸柳被水泡着根，还绿。", "color": "#7d9a69", "sound": "willow" },
-        { "id": "yan", "name": "雁", "text": "孤雁叫一声，声在水上打滑。", "color": "#7d8b96", "sound": "goose" }
+        { "id": "yan", "name": "雁", "text": "孤雁叫一声，声在水上打滑。", "color": "#7d8b96", "sound": "goose" },
+        { "id": "hu", "name": "湖", "text": "八百里水气托起夜色，也托起层楼。", "color": "#4f7f8c", "sound": "boat" },
+        { "id": "deng", "name": "灯", "text": "火苗偏向一边，仍守着一桌旧纸。", "color": "#c68b4c", "sound": "pluck" },
+        { "id": "chao", "name": "潮", "text": "水拍楼脚，像有人一遍遍叩门。", "color": "#637f96", "sound": "boat" },
+        { "id": "di", "name": "荻", "text": "白絮伏低又扬起，替湖风写着草书。", "color": "#aaa58b", "sound": "willow" }
       ],
       "dialogue": [
         { "who": "杜甫", "say": "我这一生登过很多楼。这一座，最不敢久留。" },
@@ -107,7 +125,11 @@
         { "id": "zhou", "name": "舟", "text": "船在峡里，快得像被人推。", "color": "#668ea3", "sound": "boat" },
         { "id": "yan", "name": "雁", "text": "鸟从峡上过，叫声被石壁弹回来。", "color": "#7d8b96", "sound": "goose" },
         { "id": "liu", "name": "柳", "text": "峡口的柳少，石头多。", "color": "#7d9a69", "sound": "willow" },
-        { "id": "xue", "name": "雪", "text": "峡里没有雪，只有水汽。", "color": "#91b9ca", "sound": "snow" }
+        { "id": "qing", "name": "晴", "text": "云开一线，万重山忽然有了层次。", "color": "#d5aa67", "sound": "chime" },
+        { "id": "xia", "name": "霞", "text": "早红铺满石壁，连江水也暖起来。", "color": "#d18468", "sound": "chime" },
+        { "id": "yuan", "name": "猿", "text": "啼声沿两岸追着船，一声近，一声远。", "color": "#837665", "sound": "goose" },
+        { "id": "xia2", "name": "峡", "text": "两山夹住水路，却夹不住轻舟。", "color": "#647c78", "sound": "boat" },
+        { "id": "lan", "name": "岚", "text": "薄雾贴着山腰，船一过去便合拢。", "color": "#91a8a5", "sound": "snow" }
       ],
       "dialogue": [
         { "who": "李白", "say": "猿叫了。三声，一声比一声急。" },
@@ -131,7 +153,11 @@
         { "id": "jian", "name": "剑", "text": "剑光是冷的，日头是热的，两样撞在一起。", "color": "#7897a8", "sound": "sword" },
         { "id": "hua", "name": "花", "text": "花瓣落在剑上，被削成两半。", "color": "#c77f8c", "sound": "flower" },
         { "id": "jiu", "name": "酒", "text": "酒在案上，谁也没动。", "color": "#b66a3d", "sound": "wine" },
-        { "id": "liu", "name": "柳", "text": "柳絮飞起来，落在人肩上不落。", "color": "#7d9a69", "sound": "willow" }
+        { "id": "liu", "name": "柳", "text": "柳絮飞起来，落在人肩上不落。", "color": "#7d9a69", "sound": "willow" },
+        { "id": "gu", "name": "鼓", "text": "鼓点催紧一步，满场呼吸跟着一顿。", "color": "#a9684f", "sound": "pluck" },
+        { "id": "xiu", "name": "袖", "text": "长袖旋成半轮月，藏住剑的起势。", "color": "#b99aa5", "sound": "willow" },
+        { "id": "lei", "name": "雷", "text": "一声沉响压着曲江，剑锋恰好落下。", "color": "#68798b", "sound": "sword" },
+        { "id": "ying", "name": "影", "text": "人已经收势，墙上那一剑还未停。", "color": "#716b79", "sound": "page" }
       ],
       "dialogue": [
         { "who": "杜甫", "say": "我六岁看过她舞。仰着头，看不见人，只看见一片光。" },
@@ -155,7 +181,11 @@
         { "id": "hua", "name": "花", "text": "一朵开得过了头，边上焦了。", "color": "#c77f8c", "sound": "flower" },
         { "id": "jiu", "name": "酒", "text": "酒洒在花根，土立刻黑了一块。", "color": "#b66a3d", "sound": "wine" },
         { "id": "yue", "name": "月", "text": "月亮上来，花就白了些。", "color": "#c9a84f", "sound": "moon" },
-        { "id": "yan", "name": "燕", "text": "燕子低飞，翅膀擦着花头。", "color": "#718da0", "sound": "swallow" }
+        { "id": "yan", "name": "燕", "text": "燕子低飞，翅膀擦着花头。", "color": "#718da0", "sound": "swallow" },
+        { "id": "lu", "name": "露", "text": "花叶承着一滴光，风来也不肯落。", "color": "#8fb5b0", "sound": "chime" },
+        { "id": "xiang", "name": "香", "text": "未见花影，先有浓香撞进衣袖。", "color": "#b77d91", "sound": "flower" },
+        { "id": "lan2", "name": "栏", "text": "春风扶着雕栏，旧曲仿佛未尽。", "color": "#a17a61", "sound": "pluck" },
+        { "id": "die", "name": "蝶", "text": "蝶翅停在蕊上，花色便轻轻一晃。", "color": "#d2a074", "sound": "swallow" }
       ],
       "dialogue": [
         { "who": "李白", "say": "这花在洛阳开得好。诗是在长安写的。" },
@@ -178,8 +208,12 @@
       "cards": [
         { "id": "yue", "name": "月", "text": "月照在石上，石就白了。", "color": "#c9a84f", "sound": "moon" },
         { "id": "yan", "name": "雁", "text": "一只鸟冲上去，冲破一层云。", "color": "#7d8b96", "sound": "goose" },
-        { "id": "liu", "name": "柳", "text": "藤从崖上垂下来，摸上去是湿的。", "color": "#7d9a69", "sound": "willow" },
-        { "id": "jiu", "name": "酒", "text": "酒壶空了，人还站着。", "color": "#b66a3d", "sound": "wine" }
+        { "id": "teng", "name": "藤", "text": "藤从崖上垂下来，摸上去是湿的。", "color": "#6f9271", "sound": "willow" },
+        { "id": "jiu", "name": "酒", "text": "酒壶空了，人还站着。", "color": "#b66a3d", "sound": "wine" },
+        { "id": "meng", "name": "梦", "text": "脚下还是山路，眼前已换了星斗。", "color": "#8f81a4", "sound": "moon" },
+        { "id": "yun", "name": "云", "text": "云在腰间裂开，露出一座更高的峰。", "color": "#a1afb9", "sound": "snow" },
+        { "id": "pu", "name": "瀑", "text": "水从看不见的地方落下，像银河漏了一角。", "color": "#6f9faf", "sound": "boat" },
+        { "id": "jing", "name": "鲸", "text": "远处云涛一拱，仿佛巨兽驮山而行。", "color": "#627f9b", "sound": "boat" }
       ],
       "dialogue": [
         { "who": "李白", "say": "这山我梦见过。后来我真来了，才发现梦里的更高。" },
@@ -203,7 +237,11 @@
         { "id": "yan", "name": "砚", "text": "砚池干裂，像一小片旱地。", "color": "#77685b", "sound": "ink" },
         { "id": "liu", "name": "柳", "text": "窗外柳色软，风一过就低头。", "color": "#7d9a69", "sound": "willow" },
         { "id": "jiu", "name": "酒", "text": "酒是浊的，碗沿有个缺口。", "color": "#b66a3d", "sound": "wine" },
-        { "id": "yue", "name": "月", "text": "月好，屋漏的地方正好接光。", "color": "#c9a84f", "sound": "moon" }
+        { "id": "yue", "name": "月", "text": "月好，屋漏的地方正好接光。", "color": "#c9a84f", "sound": "moon" },
+        { "id": "mao", "name": "茅", "text": "新草压着旧草，屋顶仍透出天光。", "color": "#a49163", "sound": "willow" },
+        { "id": "deng", "name": "灯", "text": "灯芯结出小花，照见书页上的补丁。", "color": "#c58b50", "sound": "pluck" },
+        { "id": "yu", "name": "雨", "text": "雨点穿过屋顶，在碗里敲出回声。", "color": "#708b9b", "sound": "snow" },
+        { "id": "shu", "name": "书", "text": "纸角已经卷起，字却还坐得端正。", "color": "#9b7856", "sound": "page" }
       ],
       "dialogue": [
         { "who": "杜甫", "say": "这砚是我从秦州背来的。路上摔过一回，缺了个角。" },
@@ -227,7 +265,11 @@
         { "id": "yan", "name": "燕", "text": "燕子衔泥，泥是新的。", "color": "#718da0", "sound": "swallow" },
         { "id": "hua", "name": "花", "text": "墙头野花，开得比人自在。", "color": "#c77f8c", "sound": "flower" },
         { "id": "liu", "name": "柳", "text": "柳在巷口，风一吹就往里扫。", "color": "#7d9a69", "sound": "willow" },
-        { "id": "yue", "name": "月", "text": "月照在旧门槛上，门槛磨得很低。", "color": "#c9a84f", "sound": "moon" }
+        { "id": "yue", "name": "月", "text": "月照在旧门槛上，门槛磨得很低。", "color": "#c9a84f", "sound": "moon" },
+        { "id": "xiang2", "name": "巷", "text": "窄巷收住脚步，也收住百年的回声。", "color": "#8d7c6d", "sound": "page" },
+        { "id": "wa", "name": "瓦", "text": "旧瓦缺了一角，新苔正从那里生长。", "color": "#728478", "sound": "ink" },
+        { "id": "xi", "name": "夕", "text": "余晖越过门楣，把寻常人家染成金色。", "color": "#c48b62", "sound": "chime" },
+        { "id": "qiao", "name": "桥", "text": "石桥弓着背，看水把旧倒影送走。", "color": "#7b8582", "sound": "boat" }
       ],
       "dialogue": [
         { "who": "杜甫", "say": "这巷子从前住的是谁？" },
