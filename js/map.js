@@ -5,41 +5,60 @@
   var M = {};
   var selected = null;
 
-  /* 底图：assets/map/tang-map.jpg，原始尺寸 1600 × 983（摄自 map.cj-online.uk 701 年舆图） */
-  var PLATE = { w: 1600, h: 983, src: 'assets/map/tang-map.jpg' };
+  /* 底图：1600 × 983。点位优先取实测像素，新增地点可由 places.map 归一化坐标兜底。 */
+  var PLATE = { w: 1600, h: 983, src: 'assets/map/tang-map.jpg?v=3' };
 
-  /* 各地在底图上的像素位置 */
   var PINS = {
     suye: [45, 125],
+    anxi: [247, 158],
     dunhuang: [580, 221],
+    liangzhou: [782, 293],
     qinzhou: [884, 413],
     changan: [973, 422],
+    huashan: [1010, 405],
+    huanghe: [1046, 376],
     luoyang: [1069, 412],
+    taiyuan: [1010, 307],
+    youzhou: [1240, 218],
     liangsong: [1157, 419],
     liangshan: [1170, 372],
+    rencheng: [1185, 407],
     taishan: [1197, 357],
+    sizhou: [1198, 432],
     yangzhou: [1261, 486],
     jinling: [1244, 497],
     xuancheng: [1243, 533],
     dangtu: [1236, 512],
+    hangzhou: [1250, 570],
+    shimen: [1272, 636],
     lushan: [1167, 577],
     jiangxia: [1120, 544],
     yueyang: [1088, 583],
+    taoyuan: [1022, 608],
     xiangjiang: [1083, 618],
     kuizhou: [988, 530],
     chengdu: [839, 545],
     jiangyou: [857, 506],
+    jiange: [818, 488],
     jingmen: [1062, 530],
     anlu: [1103, 522],
     yuezhong: [1293, 563]
   };
 
-  var MAP_LABEL = { jiangyou: '江油' };
+  var MAP_LABEL = { jiangyou: '江油', rencheng: '任城' };
 
   function placeById(id) { return Data.place(id); }
   function isVisited(id) { return State.get().places.indexOf(id) >= 0; }
+  function pinXY(id) {
+    if (PINS[id]) return PINS[id];
+    var p = Data.place(id);
+    if (p && p.map && typeof p.map.x === 'number' && typeof p.map.y === 'number') {
+      return [p.map.x * PLATE.w, p.map.y * PLATE.h];
+    }
+    return null;
+  }
   function pinStyle(id) {
-    var p = PINS[id];
+    var p = pinXY(id);
     if (!p) return null;
     return 'left:' + (p[0] / PLATE.w * 100).toFixed(3) + '%;top:' + (p[1] / PLATE.h * 100).toFixed(3) + '%';
   }
@@ -179,10 +198,14 @@
     if (!style) return '';
     var visited = isVisited(p.id);
     var hasRealm = Data.realmsOfPlace(p.id).length > 0;
-    var left = PINS[p.id][0] / PLATE.w > 0.79;
+    var hasSidequest = Data.sidequestsOfPlace(p.id).length > 0;
+    var xy = pinXY(p.id);
+    var left = xy[0] / PLATE.w > 0.79;
+    var label = p.tang + ' · 今 ' + p.modern + (hasSidequest ? ' · 有支线' : '');
     return '<button type="button" class="map-dot' + (visited ? '' : ' upcoming') + (hasRealm ? ' realm' : '') +
-      (selected === p.id ? ' sel' : '') + (left ? ' left' : '') + '" data-place="' + p.id + '" style="' + style + '"' +
-      ' title="' + U.esc(p.tang + ' · 今 ' + p.modern) + '" aria-label="' + U.esc(p.tang + '，今 ' + p.modern) + '">' +
+      (hasSidequest ? ' sidequest' : '') + (selected === p.id ? ' sel' : '') + (left ? ' left' : '') +
+      '" data-place="' + p.id + '" style="' + style + '"' +
+      ' title="' + U.esc(label) + '" aria-label="' + U.esc(label) + '">' +
       '<span class="map-dot-core"></span>' +
       '<span class="map-dot-label">' + U.esc(MAP_LABEL[p.id] || p.tang) + '</span>' +
       '</button>';

@@ -538,6 +538,11 @@ a { color: var(--cinnabar); }
   content: ''; position: absolute; right: -5px; top: -5px; width: 5px; height: 5px;
   background: #2F6F63; border: 1px solid #FBF5E6;
 }
+.map-dot.sidequest .map-dot-core::before {
+  content: ''; position: absolute; left: -6px; top: -5px; width: 6px; height: 6px;
+  background: #B8923C; border: 1px solid #FBF5E6; transform: rotate(45deg);
+}
+.map-dot.sidequest .map-dot-core { box-shadow: 0 0 0 2px rgba(184, 146, 60, .35), 0 1px 3px rgba(0, 0, 0, .35); }
 .map-dot.sel .map-dot-core { box-shadow: 0 0 0 5px rgba(181, 52, 42, .2), 0 0 0 1px rgba(150, 40, 30, .6); }
 .map-dot.sel::after {
   content: ''; position: absolute; inset: -6px; border: 1px dashed rgba(181, 52, 42, .7);
@@ -700,7 +705,10 @@ a { color: var(--cinnabar); }
   .ch-title { font-size: 18px; }
   .story { font-size: 15px; }
   .map-wrap { grid-template-columns: 1fr; }
-  .map-plate { min-width: 820px; }
+  .map-plate { min-width: 0; width: 100%; }
+  .map-svg-box { overflow: hidden; }
+  .map-dot { width: 26px; height: 26px; touch-action: manipulation; }
+  .map-dot-core { width: 10px; height: 10px; }
   .map-side { max-height: 40vh; }
   .toolbar button { padding: 0 6px; }
   .toolbar button span { font-size: 10.5px; }
