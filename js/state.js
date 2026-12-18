@@ -5,7 +5,11 @@
   var KEY = 'duli.v1';
   var S = {};
 
-  var DEFAULT_STATS = { qian: 120, ti: 100, shiming: 10, minxin: 20, haoqi: 10, jianwen: 0 };
+  /* 宏观三项：体魄 / 财力 / 诗名 */
+  var DEFAULT_STATS = { ti: 60, qian: 80, shiming: 5 };
+  var STAT_MAX = { ti: 100, qian: 200, shiming: 100 };
+  /* 旧六项归并：民心、见闻入诗名，豪气入体魄 */
+  var STAT_ALIAS = { qian: 'qian', ti: 'ti', shiming: 'shiming', minxin: 'shiming', jianwen: 'shiming', haoqi: 'ti' };
 
   S.newState = function () {
     return {
@@ -82,8 +86,7 @@
   S.load = function (slot) {
     var d = readRaw(slot);
     if (!d || !d.state) return false;
-    current = d.state;
-    if (!current.stats) current.stats = JSON.parse(JSON.stringify(DEFAULT_STATS));
+    current = migrateStats(d.state);
     S.setSettings({ lastSlot: slot });
     return true;
   };
@@ -114,17 +117,36 @@
   /* ── 数值 ── */
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
+  /* 旧存档迁移到三项 */
+  function migrateStats(st) {
+    if (!st.stats) st.stats = JSON.parse(JSON.stringify(DEFAULT_STATS));
+    var s = st.stats;
+    if (typeof s.minxin === 'number' || typeof s.haoqi === 'number' || typeof s.jianwen === 'number') {
+      s.shiming = (s.shiming || 0) + (s.minxin || 0) + (s.jianwen || 0);
+      s.ti = (s.ti || 0) + (s.haoqi || 0);
+      delete s.minxin; delete s.haoqi; delete s.jianwen;
+    }
+    s.ti = clamp(typeof s.ti === 'number' ? s.ti : DEFAULT_STATS.ti, 0, STAT_MAX.ti);
+    s.qian = clamp(typeof s.qian === 'number' ? s.qian : DEFAULT_STATS.qian, 0, STAT_MAX.qian);
+    s.shiming = clamp(typeof s.shiming === 'number' ? s.shiming : DEFAULT_STATS.shiming, 0, STAT_MAX.shiming);
+    return st;
+  }
+  S.migrateStats = migrateStats;
+
   S.apply = function (effect) {
     if (!effect) return [];
     var st = S.get();
-    var notes = [];
-    ['qian', 'ti', 'shiming', 'minxin', 'haoqi', 'jianwen'].forEach(function (k) {
-      if (typeof effect[k] === 'number' && effect[k] !== 0) {
-        var before = st.stats[k] || 0;
-        var max = (k === 'shiming' || k === 'minxin' || k === 'haoqi') ? 100 : 999;
-        st.stats[k] = clamp(before + effect[k], 0, max);
-        notes.push(labelOf(k) + (effect[k] > 0 ? ' +' : ' ') + effect[k]);
-      }
+    var notes = [], delta = {};
+    Object.keys(STAT_ALIAS).forEach(function (k) {
+      if (typeof effect[k] !== 'number' || effect[k] === 0) return;
+      var key = STAT_ALIAS[k];
+      delta[key] = (delta[key] || 0) + effect[k];
+    });
+    Object.keys(delta).forEach(function (key) {
+      var before = st.stats[key] || 0;
+      st.stats[key] = clamp(before + delta[key], 0, STAT_MAX[key]);
+      var diff = st.stats[key] - before;
+      if (diff !== 0) notes.push(labelOf(key) + (diff > 0 ? ' +' : ' ') + diff);
     });
     if (effect.favor) {
       Object.keys(effect.favor).forEach(function (who) {
@@ -144,7 +166,7 @@
   };
 
   function labelOf(k) {
-    return { qian: '盘缠', ti: '体力', shiming: '诗名', minxin: '民心', haoqi: '豪气', jianwen: '见闻' }[k] || k;
+    return { qian: '财力', ti: '体魄', shiming: '诗名', minxin: '诗名', haoqi: '体魄', jianwen: '诗名' }[k] || k;
   }
   S.labelOf = labelOf;
 
@@ -216,10 +238,16 @@
   /* ── 结局判定 ── */
   function meets(cond, st) {
     if (!cond) return false;
-    if (typeof cond.shiming === 'number' && st.stats.shiming < cond.shiming) return false;
-    if (typeof cond.minxin === 'number' && st.stats.minxin < cond.minxin) return false;
-    if (typeof cond.haoqi === 'number' && st.stats.haoqi < cond.haoqi) return false;
-    if (typeof cond.jianwen === 'number' && st.stats.jianwen < cond.jianwen) return false;
+    var s = st.stats || {}, need = {};
+    ['ti', 'qian', 'shiming'].forEach(function (k) {
+      if (typeof cond[k] === 'number') need[k] = cond[k];
+    });
+    if (typeof cond.minxin === 'number') need.shiming = Math.max(need.shiming || 0, cond.minxin);
+    if (typeof cond.jianwen === 'number') need.shiming = Math.max(need.shiming || 0, cond.jianwen);
+    if (typeof cond.haoqi === 'number') need.ti = Math.max(need.ti || 0, cond.haoqi);
+    if (need.shiming && (s.shiming || 0) < need.shiming) return false;
+    if (need.ti && (s.ti || 0) < need.ti) return false;
+    if (need.qian && (s.qian || 0) < need.qian) return false;
     if (typeof cond.collect === 'number' && S.collectRate() < cond.collect) return false;
     if (cond.flags && cond.flags.length) {
       for (var i = 0; i < cond.flags.length; i++) if (!st.flags[cond.flags[i]]) return false;
@@ -255,9 +283,9 @@
     return false;
   };
 
-  /* 终章结算：按优先级取第一个满足条件的结局 */
+  /* 终章结算：盛世长歌为最高线，其余依终章题字分流，曲终人散兜底 */
   S.resolveEnding = function () {
-    var order = ['E05', 'E01', 'E02', 'E03', 'E04', 'E06'];
+    var order = ['E01', 'E05', 'E02', 'E03', 'E04', 'E06'];
     var st = S.get();
     for (var i = 0; i < order.length; i++) {
       var e = Data.ending(order[i]);

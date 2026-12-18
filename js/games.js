@@ -9,10 +9,10 @@
     if (!st.flags[flag]) {
       st.flags[flag] = true;
       State.apply({ jianwen: 2, qian: 5 });
-      U.toast(label + '：见闻 +2 · 盘缠 +5');
+      U.toast(label + '：诗名 +2 · 财力 +5');
       Audio.play('reward');
     } else {
-      U.toast(label + '：又长了一点见闻');
+      U.toast(label + '：又长了一点诗名');
       Audio.play('click');
     }
     State.save(State.lastSlot());

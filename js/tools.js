@@ -6,11 +6,12 @@
 
   function statRow() {
     var s = State.get().stats;
+    var tiers = (global.Book && global.Book.statTiers) ? global.Book.statTiers(s) : {};
     return '' +
       '<div class="progress-row" style="justify-content:space-between">' +
-      '<span>盘缠 <b>' + s.qian + '</b></span><span>体力 <b>' + s.ti + '</b></span>' +
-      '<span>诗名 <b>' + s.shiming + '</b></span><span>民心 <b>' + s.minxin + '</b></span>' +
-      '<span>豪气 <b>' + s.haoqi + '</b></span><span>见闻 <b>' + s.jianwen + '</b></span>' +
+      '<span>体魄 <b>' + U.esc(tiers.ti || '') + '</b></span>' +
+      '<span>财力 <b>' + U.esc(tiers.qian || '') + '</b></span>' +
+      '<span>诗名 <b>' + U.esc(tiers.shiming || '') + '</b></span>' +
       '</div>';
   }
 
@@ -82,7 +83,7 @@
     var st = State.get();
     var rate = Math.round(State.collectRate() * 100);
     var body = '' +
-      '<div class="entry"><h4>盘缠与行装</h4>' + statRow() + '</div>' +
+      '<div class="entry"><h4>体魄与行装</h4>' + statRow() + '</div>' +
       '<div class="entry"><h4>收集进度 <small>' + rate + '%</small></h4>' +
       '<div class="progress-bar"><i style="width:' + rate + '%"></i></div>' +
       '<p class="meta">诗章 ' + st.poems.length + '/' + Data.poems.length +
@@ -276,6 +277,7 @@
           '<b>' + (x.unlocked ? U.esc(e.name) : '？？？') + '</b>' +
           '<span class="ei-type">' + U.esc(e.type || '') + '</span>' +
           '<p>' + U.esc(x.unlocked ? ('已解锁。' + (e.hint || '')) : ('未解锁 · ' + (e.hint || '条件未明'))) + '</p>' +
+          (e.condText ? '<p class="ei-cond">解锁条件：' + U.esc(e.condText) + '</p>' : '') +
           (x.unlocked ? '<button class="linkish" data-ending="' + e.id + '">重读结局</button>' : '') +
           '</div>';
       }).join('');
@@ -537,6 +539,7 @@
     var st = State.get();
     var newly = replay ? false : State.unlockEnding(e.id);
     if (!replay) State.save(State.lastSlot());
+    var tiers = (global.Book && global.Book.statTiers) ? global.Book.statTiers(st.stats) : {};
     var rate = Math.round(State.collectRate() * 100);
     var companions = endingCompanions(e, rate);
     var cg = e.cg ? '<figure class="ending-cg"><div class="ending-cg-frame"><img class="ending-cg-image" src="' + U.esc(e.cg) + '" alt="' + U.esc(e.name + ' · 李杜结局主画面') + '">' +
@@ -549,8 +552,8 @@
       '<div class="ending-text">' + U.esc(e.text || '').replace(/\n/g, '</p><p>') + '</div>' +
       '<div class="ending-poem">' + U.esc(e.lastPoem || '') + '</div>' +
       '<div class="ending-stats">' +
-      '<span>诗名 ' + st.stats.shiming + '</span><span>民心 ' + st.stats.minxin + '</span>' +
-      '<span>豪气 ' + st.stats.haoqi + '</span><span>收集 ' + rate + '%</span>' +
+      '<span>诗名 · ' + U.esc(tiers.shiming || '') + '</span><span>财力 · ' + U.esc(tiers.qian || '') + '</span>' +
+      '<span>体魄 · ' + U.esc(tiers.ti || '') + '</span><span>收集 ' + rate + '%</span>' +
       '<span>诗章 ' + st.poems.length + '</span><span>支线 ' + Object.keys(st.sidequests).filter(function (k) { return st.sidequests[k].done; }).length + '/6</span>' +
       '</div>' +
       (newly ? '<p class="hint" style="margin-top:14px">结局已收入图鉴。</p>' : '') +

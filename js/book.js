@@ -25,12 +25,11 @@
     el.stEra = U.$('#stEra');
     el.stDate = U.$('#stDate');
     el.stPlace = U.$('#stPlace');
-    el.stQian = U.$('#stQian');
-    el.stTi = U.$('#stTi');
-    el.stShiming = U.$('#stShiming');
-    el.stMinxin = U.$('#stMinxin');
-    el.stHaoqi = U.$('#stHaoqi');
+    el.stQian = U.$('#statQian');
+    el.stTi = U.$('#statTi');
+    el.stShiming = U.$('#statShiming');
     el.whoBtn = U.$('#whoBtn');
+    el.whoBtnImg = U.$('#whoBtnImg');
   }
 
   function chapter() { return Data.chapter(State.get().chapterId); }
@@ -41,6 +40,22 @@
   B.chapter = chapter;
   B.page = page;
 
+  /* 三项数值的含蓄说法，不直接给数字 */
+  var TIERS = {
+    ti: [[20, '虚弱'], [40, '单薄'], [65, '尚健'], [85, '强健'], [101, '龙虎']],
+    qian: [[40, '拮据'], [90, '清贫'], [140, '宽裕'], [180, '富足'], [201, '豪奢']],
+    shiming: [[15, '无名'], [35, '初闻'], [55, '渐起'], [75, '远播'], [101, '天下']]
+  };
+  B.statTiers = function (stats) {
+    var out = {};
+    Object.keys(TIERS).forEach(function (k) {
+      var v = stats[k] || 0, list = TIERS[k], label = list[list.length - 1][1];
+      for (var i = 0; i < list.length; i++) if (v < list[i][0]) { label = list[i][1]; break; }
+      out[k] = label;
+    });
+    return out;
+  };
+
   /* ── 状态栏 ── */
   B.updateStatus = function () {
     var st = State.get();
@@ -50,14 +65,21 @@
     el.stEra.textContent = ch.era || '开元';
     el.stDate.textContent = ch.date || '';
     el.stPlace.textContent = pl ? (pl.tang + (pl.modern ? '·' + pl.modern : '')) : (ch.place || '');
-    el.stQian.textContent = st.stats.qian;
-    el.stTi.textContent = st.stats.ti;
-    el.stShiming.textContent = st.stats.shiming;
-    el.stMinxin.textContent = st.stats.minxin;
-    el.stHaoqi.textContent = st.stats.haoqi;
-    el.whoBtn.textContent = st.who === 'dufu' ? '杜' : '李';
+    var tiers = B.statTiers(st.stats);
+    el.stTi.textContent = tiers.ti;
+    el.stQian.textContent = tiers.qian;
+    el.stShiming.textContent = tiers.shiming;
+    el.stTi.parentNode.title = '体魄 · 筋骨与气力（' + tiers.ti + '）';
+    el.stQian.parentNode.title = '财力 · 盘缠与家底（' + tiers.qian + '）';
+    el.stShiming.parentNode.title = '诗名 · 声名与人望（' + tiers.shiming + '）';
+    var por = Data.portraitForChapter(ch.id, st.who);
+    if (el.whoBtnImg && por) {
+      el.whoBtnImg.src = por.variant.src;
+      el.whoBtnImg.alt = por.character.name;
+    }
     el.whoBtn.title = '本章主角：' + (Data.chapterProtagonist(ch.id) === 'dufu' ? '杜甫' : '李白') +
       '　当前视角：' + (st.who === 'dufu' ? '杜甫' : '李白') + '（点击切换）';
+    el.whoBtn.setAttribute('aria-label', '切换视角，当前' + (st.who === 'dufu' ? '杜甫' : '李白'));
   };
 
   /* ── 正文段落 ── */
@@ -148,8 +170,8 @@
     var st = State.get();
     var ok = true, why = '';
     if (b.cond) {
-      if (typeof b.cond.qian === 'number' && st.stats.qian < b.cond.qian) { ok = false; why = '盘缠不足'; }
-      if (typeof b.cond.ti === 'number' && st.stats.ti < b.cond.ti) { ok = false; why = '体力不支'; }
+      if (typeof b.cond.qian === 'number' && st.stats.qian < b.cond.qian) { ok = false; why = '财力不足'; }
+      if (typeof b.cond.ti === 'number' && st.stats.ti < b.cond.ti) { ok = false; why = '体魄不支'; }
       if (typeof b.cond.shiming === 'number' && st.stats.shiming < b.cond.shiming) { ok = false; why = '诗名未至'; }
       if (b.cond.flags) {
         b.cond.flags.forEach(function (f) { if (!st.flags[f]) { ok = false; why = '时机未到'; } });

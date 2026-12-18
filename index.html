@@ -52,15 +52,17 @@
       <span class="chip place" id="stPlace">碎叶</span>
     </div>
     <div class="status-mid">
-      <span class="stat" title="盘缠"><i>钱</i><b id="stQian">0</b></span>
-      <span class="stat" title="体力"><i>力</i><b id="stTi">0</b></span>
-      <span class="stat" title="诗名"><i>名</i><b id="stShiming">0</b></span>
-      <span class="stat" title="民心"><i>心</i><b id="stMinxin">0</b></span>
-      <span class="stat" title="豪气"><i>气</i><b id="stHaoqi">0</b></span>
+      <span class="stat" id="statTi" title="体魄 · 筋骨与气力"><i>体</i><b>尚健</b></span>
+      <span class="stat" id="statQian" title="财力 · 盘缠与家底"><i>财</i><b>清贫</b></span>
+      <span class="stat" id="statShiming" title="诗名 · 声名与人望"><i>名</i><b>初闻</b></span>
     </div>
     <div class="status-right">
-      <button class="icon-btn" id="whoBtn" title="切换视角（李白 / 杜甫）" aria-label="切换视角">杜</button>
-      <button class="icon-btn" id="tocBtn" title="目录" aria-label="目录">目</button>
+      <button class="icon-btn who-btn" id="whoBtn" title="切换视角（李白 / 杜甫）" aria-label="切换视角">
+        <img id="whoBtnImg" src="assets/characters/libai-youth.jpg" alt="">
+      </button>
+      <button class="icon-btn" id="tocBtn" title="目录" aria-label="目录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+      </button>
     </div>
   </header>
 
@@ -106,13 +108,13 @@
   </div>
 
   <nav class="toolbar" id="toolbar" aria-label="工具栏">
-    <button data-tool="map"><i>舆</i><span>舆图</span></button>
-    <button data-tool="bag"><i>囊</i><span>行囊</span></button>
-    <button data-tool="poems"><i>诗</i><span>诗囊</span></button>
-    <button data-tool="people"><i>人</i><span>图鉴</span></button>
-    <button data-tool="endings"><i>终</i><span>结局</span></button>
-    <button data-tool="save"><i>签</i><span>书签</span></button>
-    <button data-tool="settings"><i>设</i><span>设置</span></button>
+    <button data-tool="map" title="舆图" aria-label="舆图"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></i><span>舆图</span></button>
+    <button data-tool="bag" title="行囊" aria-label="行囊"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><span>行囊</span></button>
+    <button data-tool="poems" title="诗囊" aria-label="诗囊"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M8 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2"/><path d="M10 9h6M10 13h6"/></svg></i><span>诗囊</span></button>
+    <button data-tool="people" title="图鉴" aria-label="图鉴"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg></i><span>图鉴</span></button>
+    <button data-tool="endings" title="结局" aria-label="结局"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg></i><span>结局</span></button>
+    <button data-tool="save" title="书签" aria-label="书签"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-3.5L7 21V3Z"/></svg></i><span>书签</span></button>
+    <button data-tool="settings" title="设置" aria-label="设置"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></i><span>设置</span></button>
   </nav>
 </section>
 

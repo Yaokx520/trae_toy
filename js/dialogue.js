@@ -38,7 +38,7 @@
     if (d.cond) {
       if (d.cond.flags && d.cond.flags.some(function (f) { return !st.flags[f]; })) return false;
       if (d.cond.notFlags && d.cond.notFlags.some(function (f) { return st.flags[f]; })) return false;
-      if (typeof d.cond.minxin === 'number' && st.stats.minxin < d.cond.minxin) return false;
+      if (typeof d.cond.minxin === 'number' && st.stats.shiming < d.cond.minxin) return false;
       if (typeof d.cond.shiming === 'number' && st.stats.shiming < d.cond.shiming) return false;
     }
     if (d.place && ctx && ctx.place && d.place !== ctx.place) return false;

@@ -327,6 +327,7 @@
 .ending-item b { font-size: 15px; letter-spacing: .1em; }
 .ending-item .ei-type { font-size: 11.5px; color: var(--cinnabar); letter-spacing: .12em; margin-left: 8px; }
 .ending-item p { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }
+.ending-item .ei-cond { font-size: 11.5px; color: var(--ink-2); letter-spacing: .04em; }
 
 /* ── 进度条 ── */
 .progress-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-3); }
