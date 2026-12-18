@@ -133,6 +133,29 @@ a { color: var(--cinnabar); }
 }
 @keyframes coverBreathe { from { transform: scale(1); opacity: .9; } to { transform: scale(1.06); opacity: 1; } }
 .cover-inner { position: relative; z-index: 1; text-align: center; max-width: 760px; }
+/* 封面两侧 JOJO 立：做成小幅立轴，边缘即画框 */
+.cover-jojo {
+  position: absolute; bottom: clamp(14px, 4vh, 42px); z-index: 0;
+  width: clamp(170px, 21vw, 320px);
+  max-height: 72vh; object-fit: contain;
+  padding: 8px;
+  background: #FBF4E3;
+  border: 1px solid rgba(72, 54, 30, .24);
+  border-radius: 3px;
+  box-shadow: 0 16px 36px rgba(52, 38, 20, .2), 0 1px 0 rgba(255, 255, 255, .7) inset;
+  pointer-events: none;
+  animation: jojoBreathe 9s ease-in-out infinite alternate;
+}
+.cover-jojo.left { left: clamp(6px, 2vw, 30px); --tilt: -2.2deg; animation-delay: -2s; }
+.cover-jojo.right { right: clamp(6px, 2vw, 30px); --tilt: 2.2deg; }
+@keyframes jojoBreathe {
+  from { transform: rotate(var(--tilt, 0deg)) translateY(5px); }
+  to { transform: rotate(var(--tilt, 0deg)) translateY(-4px); }
+}
+@media (max-width: 1180px) { .cover-jojo { width: clamp(148px, 18vw, 200px); padding: 6px; } }
+@media (max-width: 900px) { .cover-jojo { width: 138px; } }
+@media (max-width: 720px) { .cover-jojo { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cover-jojo { animation: none; transform: rotate(var(--tilt, 0deg)); } }
 .cover-kicker {
   letter-spacing: .5em; text-indent: .5em; color: var(--ink-3);
   font-size: 13px; margin-bottom: 18px;
@@ -356,29 +379,34 @@ a { color: var(--cinnabar); }
 /* ── 工具栏 ── */
 .toolbar {
   position: fixed; left: 0; right: 0; bottom: 0; height: var(--tool-h);
-  display: flex; align-items: stretch; justify-content: center;
-  gap: clamp(2px, 1.4vw, 16px);
+  display: flex; align-items: center; justify-content: safe center;
+  gap: clamp(4px, 1vw, 10px);
   background: color-mix(in srgb, var(--paper) 92%, #fff 8%);
   border-top: 1px solid var(--rule);
   z-index: 30;
-  padding: 0 8px env(safe-area-inset-bottom);
+  padding: 0 10px env(safe-area-inset-bottom);
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
+.toolbar::-webkit-scrollbar { display: none; }
 .toolbar button {
-  border: 0; background: none; color: var(--ink-3);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2px; padding: 0 clamp(8px, 1.6vw, 20px);
-  transition: color .2s, background .2s;
+  flex: 0 0 auto;
+  border: 1px solid var(--rule); border-radius: 9px;
+  background: color-mix(in srgb, var(--paper) 82%, #fff 18%);
+  color: var(--ink-2);
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
+  gap: 7px; padding: 0 12px; min-height: 38px;
+  transition: color .2s, background .2s, border-color .2s, transform .12s;
 }
 .toolbar button i {
-  font-style: normal; font-family: var(--font-kai);
-  font-size: 17px; width: 26px; height: 26px; display: grid; place-items: center;
-  border: 1px solid var(--rule); border-radius: 50%;
+  font-style: normal; width: 20px; height: 20px; display: grid; place-items: center;
+  border: 0; border-radius: 0;
 }
-.toolbar button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.toolbar button:hover svg { stroke-width: 1.9; }
-.toolbar button span { font-size: 11.5px; letter-spacing: .08em; }
-.toolbar button:hover { color: var(--cinnabar); }
-.toolbar button:hover i { border-color: var(--cinnabar); }
+.toolbar button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.toolbar button span { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: var(--ink); white-space: nowrap; }
+.toolbar button:hover { color: var(--cinnabar); border-color: var(--cinnabar); background: var(--cinnabar-soft); }
+.toolbar button:hover span { color: var(--cinnabar); }
+.toolbar button:active { transform: translateY(1px); }
 
 /* ── 舆图 ── */
 .map-screen { padding: 20px clamp(12px, 4vw, 40px) 30px; overflow: auto; }
