@@ -24,9 +24,20 @@
     }
   };
 
+  function syncCoverMusic() {
+    var b = U.$('#coverMusic');
+    if (!b) return;
+    b.classList.toggle('muted', Audio.musicMuted);
+    b.setAttribute('aria-pressed', Audio.musicMuted ? 'true' : 'false');
+    b.setAttribute('aria-label', (Audio.musicMuted ? '取消静音' : '静音') + '，开场曲：' + Audio.introTitle);
+    b.title = (Audio.musicMuted ? '取消静音' : '静音') + ' · ' + Audio.introTitle;
+  }
+
   App.toCover = function () {
     App.screen('cover');
     refreshContinue();
+    Audio.startIntro();
+    syncCoverMusic();
   };
 
   App.toToc = function () {
@@ -49,6 +60,7 @@
       if (cur && cur.chapter.id === ch.id) rec = cur;
     }
     App.screen('game');
+    Audio.stopIntro();
     Book.open(ch.id, rec ? rec.page.id : null);
     Book.updateStatus();
     State.save(State.lastSlot());
@@ -99,6 +111,12 @@
 
   /* ── 事件 ── */
   function bind() {
+    var cm = U.$('#coverMusic');
+    if (cm) cm.addEventListener('click', function () {
+      Audio.resume();
+      Audio.toggleMusic();
+      syncCoverMusic();
+    });
     U.$('#startBtn').addEventListener('click', function () {
       Audio.resume();
       Audio.play('page');
@@ -204,6 +222,8 @@
       refreshContinue();
       U.$('#bootScreen').hidden = true;
       App.screen('cover');
+      Audio.startIntro();
+      syncCoverMusic();
       var info = Data.totalCounts();
       console.log('[盛唐行迹] 数据载入：', info);
     }).catch(function (err) {

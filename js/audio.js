@@ -72,7 +72,10 @@
     yihuayijian: { title: '一花一剑', src: 'assets/music/一花一剑.mp3' },
     renjian: { title: '人间惊鸿宴', src: 'assets/music/人间惊鸿宴.mp3' },
     zaomeng: { title: '载梦行舟', src: 'assets/music/载梦行舟.mp3' },
-    chuntingxue: { title: '春庭雪', src: 'assets/music/春庭雪.mp3' }
+    chuntingxue: { title: '春庭雪', src: 'assets/music/春庭雪.mp3' },
+    intro_yuexia: { title: '月下三兄贵进行曲', src: 'assets/music/月下三兄贵进行曲.mp3' },
+    intro_killer: { title: 'killer吉良吉影', src: 'assets/music/killer吉良吉影.mp3' },
+    intro_baitian: { title: '白金之星进行曲', src: 'assets/music/白金之星进行曲.mp3' }
   };
   var MUSIC_VOLUME = 0.42;
   var musicPlayer = null, musicKey = '', musicCue = null, musicActive = false,
@@ -143,6 +146,52 @@
     else start();
   }
 
+  /* ── 封面开场曲：三首轮播，独立播放器，不与诗境抢声道 ── */
+  var INTRO_TRACKS = ['intro_yuexia', 'intro_killer', 'intro_baitian'];
+  var introPlayer = null, introIndex = 0, introActive = false, introGestureBound = false;
+
+  function introTrack() { return MUSIC_TRACKS[INTRO_TRACKS[introIndex]] || MUSIC_TRACKS.intro_yuexia; }
+  function ensureIntro() {
+    if (introPlayer) return introPlayer;
+    introPlayer = document.createElement('audio');
+    introPlayer.preload = 'auto';
+    introPlayer.volume = 0.5;
+    introPlayer.addEventListener('ended', function () {
+      introIndex = (introIndex + 1) % INTRO_TRACKS.length;
+      if (!introActive) return;
+      introPlayer.src = introTrack().src;
+      introPlayer.load();
+      playIntro();
+    });
+    introPlayer.addEventListener('error', function () {
+      if (introActive && !musicMuted) U.toast('开场曲暂时无法播放');
+    });
+    return introPlayer;
+  }
+  function playIntro() {
+    if (!introActive || musicMuted || !introPlayer) return;
+    var r = introPlayer.play();
+    if (r && r.catch) r.catch(function (err) {
+      if (err && err.name === 'NotAllowedError') bindIntroGesture();
+    });
+  }
+  /* 浏览器禁止自动播放时，等用户第一次触碰封面再起 */
+  function bindIntroGesture() {
+    if (introGestureBound) return;
+    introGestureBound = true;
+    function once(ev) {
+      document.removeEventListener('pointerdown', once);
+      document.removeEventListener('keydown', once);
+      introGestureBound = false;
+      if (!introActive) return;
+      var t = ev && ev.target;
+      if (t && t.closest && (t.closest('#startBtn') || t.closest('#continueBtn'))) return;
+      playIntro();
+    }
+    document.addEventListener('pointerdown', once);
+    document.addEventListener('keydown', once);
+  }
+
   var API = {
     get enabled() { return enabled; },
     setEnabled: function (v) { enabled = !!v; if (!enabled) API.ambient(false); },
@@ -172,15 +221,32 @@
       if (musicMuted) {
         clearInterval(musicFade);
         if (musicPlayer) musicPlayer.pause();
+        if (introPlayer) introPlayer.pause();
       } else {
-        musicActive = true;
-        if (!musicPlayer || !musicPlayer.getAttribute('src')) switchMusic(musicCue && musicCue.base);
-        else { playMusic(); fadeTo(MUSIC_VOLUME, 600); }
+        if (introActive) playIntro();
+        if (musicActive) {
+          if (!musicPlayer || !musicPlayer.getAttribute('src')) switchMusic(musicCue && musicCue.base);
+          else { playMusic(); fadeTo(MUSIC_VOLUME, 600); }
+        }
       }
       syncMusicButton();
       return musicMuted;
     },
     syncMusicButton: syncMusicButton,
+    /* 封面开场曲 */
+    startIntro: function () {
+      if (introActive) return;
+      musicMuted = State.settings().musicMuted === true;
+      introActive = true;
+      var p = ensureIntro();
+      if (!p.getAttribute('src')) { p.src = introTrack().src; p.load(); }
+      playIntro();
+    },
+    stopIntro: function () {
+      introActive = false;
+      if (introPlayer) introPlayer.pause();
+    },
+    get introTitle() { return introTrack().title; },
     get musicMuted() { return musicMuted; },
     get currentMusicTitle() { return trackOf(musicKey).title; },
     resume: function () { var c = ensure(); if (c && c.state === 'suspended') c.resume(); },

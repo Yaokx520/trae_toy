@@ -156,6 +156,17 @@ a { color: var(--cinnabar); }
 @media (max-width: 900px) { .cover-jojo { width: 138px; } }
 @media (max-width: 720px) { .cover-jojo { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cover-jojo { animation: none; transform: rotate(var(--tilt, 0deg)); } }
+/* 封面开场曲静音键 */
+.cover-music {
+  position: absolute; top: clamp(14px, 3vh, 26px); right: clamp(14px, 3vw, 30px);
+  z-index: 3; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 19px; line-height: 1;
+  color: var(--ink); background: color-mix(in srgb, var(--paper) 82%, #fff 18%);
+  border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(60, 44, 24, .16);
+  cursor: pointer; transition: transform .2s, opacity .2s, border-color .2s;
+}
+.cover-music:hover { transform: translateY(-2px); border-color: var(--cinnabar); }
+.cover-music.muted { opacity: .42; filter: grayscale(1); }
 .cover-kicker {
   letter-spacing: .5em; text-indent: .5em; color: var(--ink-3);
   font-size: 13px; margin-bottom: 18px;
