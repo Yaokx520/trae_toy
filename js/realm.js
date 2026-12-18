@@ -7,10 +7,18 @@
     overlay.classList.remove('in');
     setTimeout(function () { overlay.hidden = true; overlay.innerHTML = ''; }, 420);
   }
+  function syncRealmMusic() {
+    var b = U.$('#realmMusicToggle', overlay);
+    if (!b) return;
+    b.classList.toggle('muted', Audio.musicMuted);
+    b.setAttribute('aria-pressed', Audio.musicMuted ? 'true' : 'false');
+    b.setAttribute('aria-label', Audio.musicMuted ? '取消静音' : '音乐静音');
+  }
   function shell(inner) {
     overlay.innerHTML = '<button type="button" class="realm-music-toggle" id="realmMusicToggle" aria-label="音乐静音" aria-pressed="false">🎵</button>' +
       '<div class="realm-scroll">' + inner + '</div>';
-    U.$('#realmMusicToggle', overlay).addEventListener('click', function () { Audio.toggleMusic(); });
+    U.$('#realmMusicToggle', overlay).addEventListener('click', function () { Audio.toggleMusic(); syncRealmMusic(); });
+    syncRealmMusic();
     Audio.syncMusicButton();
     overlay.scrollTop = 0;
   }

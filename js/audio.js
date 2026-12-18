@@ -155,6 +155,8 @@
     if (introPlayer) return introPlayer;
     introPlayer = document.createElement('audio');
     introPlayer.preload = 'auto';
+    introPlayer.hidden = true;
+    document.body.appendChild(introPlayer);
     introPlayer.volume = 0.5;
     introPlayer.addEventListener('ended', function () {
       introIndex = (introIndex + 1) % INTRO_TRACKS.length;

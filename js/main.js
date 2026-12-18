@@ -10,6 +10,7 @@
     screens.toc = U.$('#tocScreen');
     screens.game = U.$('#gameScreen');
     screens.map = U.$('#mapScreen');
+    screens.origin = U.$('#originScreen');
   }
 
   App.screen = function (name) {
@@ -31,6 +32,101 @@
     b.setAttribute('aria-pressed', Audio.musicMuted ? 'true' : 'false');
     b.setAttribute('aria-label', (Audio.musicMuted ? '取消静音' : '静音') + '，开场曲：' + Audio.introTitle);
     b.title = (Audio.musicMuted ? '取消静音' : '静音') + ' · ' + Audio.introTitle;
+  }
+
+  /* ── 定籍：五问定初始三维 ── */
+  var ORIGIN_STAT_NAME = { ti: '体魄', qian: '财力', shiming: '诗名' };
+  var ORIGIN = [
+    { q: '少年时，你多半在何处消磨？', sub: '第一问，定你的底子。', opts: [
+      { t: '山野砍柴，脚力比同龄人好', e: { ti: 10 } },
+      { t: '市集帮工，算账从不出错', e: { qian: 12 } },
+      { t: '私塾墙外旁听，认字不少', e: { shiming: 10 } },
+      { t: '随商队走南闯北，什么都见一点', e: { ti: 5, qian: 5 } }
+    ] },
+    { q: '囊中忽然有十贯钱，你先做什么？', sub: '钱怎么花，命就怎么长。', opts: [
+      { t: '买一匹瘦马，先让脚省些力', e: { ti: 8 } },
+      { t: '换好纸好墨，抄几卷诗', e: { shiming: 10 } },
+      { t: '借给落难的同行人', e: { shiming: 6, qian: 4 } },
+      { t: '缝进衣里，一文不动', e: { qian: 10 } }
+    ] },
+    { q: '有人当面笑你诗拙，你怎么办？', sub: '第三问，见你的气性。', opts: [
+      { t: '当场拔剑，先让他把话咽回去', e: { ti: 10 } },
+      { t: '回他一首，好丑由旁人评', e: { shiming: 12 } },
+      { t: '请他喝酒，酒桌上把话说开', e: { qian: 6, shiming: 4 } },
+      { t: '记下名字，日后再说', e: { shiming: 5, qian: 5 } }
+    ] },
+    { q: '远行千里，你最怕哪一样？', sub: '第四问，见你的软处。', opts: [
+      { t: '盘缠不够，半路断了炊', e: { qian: 12 } },
+      { t: '病倒途中，前不着村后不着店', e: { ti: 12 } },
+      { t: '无人识我，写下的诗没人看', e: { shiming: 12 } },
+      { t: '无友同行，夜里连个说话的人都没有', e: { qian: 5, shiming: 5 } }
+    ] },
+    { q: '你愿后世如何记你？', sub: '最后一问，定你的去处。', opts: [
+      { t: '一个走得动、站得稳的人', e: { ti: 12 } },
+      { t: '一个从不缺盘缠的人', e: { qian: 12 } },
+      { t: '一个诗被人记住的人', e: { shiming: 12 } },
+      { t: '一个一直在路上的人', e: { ti: 6, qian: 6 } }
+    ] }
+  ];
+  var ORIGIN_MAX = { ti: 120, qian: 240, shiming: 120 };
+  var originIdx = 0, originStats = null;
+
+  App.startOrigin = function () {
+    originIdx = 0;
+    originStats = { ti: 30, qian: 40, shiming: 0 };
+    App.screen('origin');
+    Audio.startIntro();
+    renderOrigin();
+  };
+
+  function renderOrigin() {
+    var q = ORIGIN[originIdx];
+    U.$('#originTitle').textContent = q.q;
+    U.$('#originSub').textContent = q.sub;
+    var box = U.$('#originOptions');
+    box.innerHTML = '';
+    q.opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'origin-opt';
+      var eff = Object.keys(o.e).map(function (k) { return ORIGIN_STAT_NAME[k] + ' +' + o.e[k]; }).join(' · ');
+      b.innerHTML = '<span>' + U.esc(o.t) + '</span><span class="eff">' + U.esc(eff) + '</span>';
+      b.addEventListener('click', function () {
+        Object.keys(o.e).forEach(function (k) { originStats[k] += o.e[k]; });
+        Audio.play('page');
+        if (originIdx < ORIGIN.length - 1) { originIdx++; renderOrigin(); }
+        else renderOriginResult();
+      });
+      box.appendChild(b);
+    });
+    U.$('#originDots').innerHTML = ORIGIN.map(function (_, i) {
+      return '<i class="' + (i <= originIdx ? 'on' : '') + '"></i>';
+    }).join('');
+  }
+
+  function renderOriginResult() {
+    U.$('#originTitle').textContent = '此身已定';
+    U.$('#originSub').textContent = '此后山高水长，皆由此身去走。';
+    var tiers = Book.statTiers(originStats);
+    U.$('#originOptions').innerHTML =
+      '<div class="origin-stats">' + ['ti', 'qian', 'shiming'].map(function (k) {
+        return '<div class="origin-stat" data-k="' + k + '"><span class="k">' + ORIGIN_STAT_NAME[k] + '</span>' +
+          '<span class="track"><span class="fill" style="width:' + (originStats[k] / ORIGIN_MAX[k] * 100).toFixed(1) + '%"></span></span>' +
+          '<span class="v">' + U.esc(tiers[k]) + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="origin-actions"><button class="btn primary big" id="originGo" type="button">以此刻入唐</button></div>';
+    U.$('#originDots').innerHTML = ORIGIN.map(function () { return '<i class="on"></i>'; }).join('');
+    U.$('#originGo').addEventListener('click', finishOrigin);
+  }
+
+  function finishOrigin() {
+    var st = State.newState();
+    st.stats = { ti: originStats.ti, qian: originStats.qian, shiming: originStats.shiming };
+    State.migrateStats(st);
+    State.set(st);
+    State.save(0);
+    App.toGame('v1c1');
+    U.toast('开始：长安元年，碎叶的雪');
   }
 
   App.toCover = function () {
@@ -120,14 +216,11 @@
     U.$('#startBtn').addEventListener('click', function () {
       Audio.resume();
       Audio.play('page');
-      if (!State.hasSlot(State.lastSlot()) && !State.hasSlot(0)) {
-        State.set(State.newState());
-        State.save(0);
-        App.toGame('v1c1');
-        U.toast('开始：长安元年，碎叶的雪');
+      if (State.hasSlot(State.lastSlot()) || State.hasSlot(0)) {
+        U.confirm({ title: '开新卷', desc: '从定籍重新开始，当前进度会被覆盖（书签保留）。', okText: '开新卷' })
+          .then(function (ok) { if (ok) App.startOrigin(); });
       } else {
-        State.load(State.lastSlot());
-        App.toGame();
+        App.startOrigin();
       }
     });
 

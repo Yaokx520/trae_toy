@@ -421,12 +421,10 @@
           this.textContent = on ? '开' : '关';
         });
         U.$('#setReset', root).addEventListener('click', function () {
-          U.confirm({ title: '重新开始', desc: '当前进度会清空（书签保留）。确定？', okText: '重来', danger: true }).then(function (ok) {
+          U.confirm({ title: '重新开始', desc: '当前进度会清空（书签保留），从定籍重来。确定？', okText: '重来', danger: true }).then(function (ok) {
             if (!ok) return;
-            State.set(State.newState());
-            State.save(State.lastSlot());
             U.closeDrawer();
-            global.App.toToc();
+            global.App.startOrigin();
           });
         });
       }
