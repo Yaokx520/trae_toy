@@ -719,6 +719,580 @@
       },
       "failText": "灯灭了，字回到黑暗里。",
       "echo": "识得几个番字，天地就宽一截。"
+    },
+    {
+      "id": "realm_jiangjinjiu",
+      "name": "长安·将进酒",
+      "type": "纵酒放歌",
+      "place": "changan",
+      "art": "assets/realms/jiangjinjiu.jpg",
+      "entry": "举杯邀客",
+      "scene": "西市的灯从楼下一直亮到街口，酒旗被风掀起又落下。案上金樽半空，酒渍在灯下像一小片黄河。",
+      "prompt": "金樽、黄河与镜里的白发，今晚挑一样下酒。",
+      "music": {
+        "base": "wanxiang",
+        "cards": {
+          "zun": "huajianci",
+          "he": "wanxiang",
+          "fa": "ruji",
+          "yue": "cangshang"
+        }
+      },
+      "lines": [
+        "君不见黄河之水天上来，奔流到海不复回。",
+        "人生得意须尽欢，莫使金樽空对月。"
+      ],
+      "cards": [
+        {
+          "id": "zun",
+          "name": "金樽",
+          "text": "杯沿有一道缺口，酒从缺口流下去，滴在案上。",
+          "color": "#b8923c",
+          "sound": "wine"
+        },
+        {
+          "id": "he",
+          "name": "黄河",
+          "text": "你没见过它，可今夜它在你杯里流，流得比谁都快。",
+          "color": "#b39a5e",
+          "sound": "tiandi"
+        },
+        {
+          "id": "fa",
+          "name": "白发",
+          "text": "镜子里那根白发，早上还没有。",
+          "color": "#8b8b8b",
+          "sound": "pluck"
+        },
+        {
+          "id": "yue",
+          "name": "明月",
+          "text": "月亮照在酒上，酒就成了银子。",
+          "color": "#7a8796",
+          "sound": "moon"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李白",
+          "say": "千金散尽还复来。我怕的从来不是没钱，是没话说。"
+        },
+        {
+          "who": "酒肆主人",
+          "say": "客官，酒还有。您慢慢说，我慢慢添。"
+        }
+      ],
+      "reward": {
+        "poem": "jiangjinjiu",
+        "stats": {
+          "shiming": 6,
+          "qian": 3
+        }
+      },
+      "failText": "酒冷了，月亮也移到了另一边。",
+      "echo": "明天醒来，黄河还在流。"
+    },
+    {
+      "id": "realm_zengwanglun",
+      "name": "宣城·赠汪伦",
+      "type": "离别有情",
+      "place": "xuancheng",
+      "art": "assets/realms/zengwanglun.jpg",
+      "entry": "登舟将行",
+      "scene": "桃花潭的水是深绿的，落花浮在上面不肯走。船已在岸边等，篙子点着水，一下，又一下。",
+      "prompt": "船、踏歌与岸，哪一样你带走。",
+      "music": {
+        "base": "zaomeng",
+        "cards": {
+          "zhou": "zaomeng",
+          "ta": "renjian",
+          "tan": "taohua",
+          "an": "cangshang"
+        }
+      },
+      "lines": [
+        "李白乘舟将欲行，忽闻岸上踏歌声。",
+        "桃花潭水深千尺，不及汪伦送我情。"
+      ],
+      "cards": [
+        {
+          "id": "zhou",
+          "name": "舟",
+          "text": "船很小，装不下多少人，却装得下很多话。",
+          "color": "#8a6b3f",
+          "sound": "boat"
+        },
+        {
+          "id": "ta",
+          "name": "踏歌",
+          "text": "岸上的人一边踏地一边唱，调子不准，声音很大。",
+          "color": "#b5767a",
+          "sound": "pluck"
+        },
+        {
+          "id": "tan",
+          "name": "桃花潭",
+          "text": "水很深，深得看不见底，也深得不必看见底。",
+          "color": "#5f7d63",
+          "sound": "taohua"
+        },
+        {
+          "id": "an",
+          "name": "岸",
+          "text": "你没有回头。回头的岸，会显得很远。",
+          "color": "#9a7a4f",
+          "sound": "willow"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "汪伦",
+          "say": "我不写诗。我只会踏歌，唱得不好，你别笑。"
+        },
+        {
+          "who": "李白",
+          "say": "我笑什么。水深千尺，不如你这一嗓子。"
+        }
+      ],
+      "reward": {
+        "poem": "zengwanglun",
+        "stats": {
+          "shiming": 5,
+          "qian": 3
+        }
+      },
+      "failText": "船开了，岸上的歌声被水声盖住。",
+      "echo": "路远，情不必远。"
+    },
+    {
+      "id": "realm_shudaonan",
+      "name": "剑阁·蜀道难",
+      "type": "知险而前",
+      "place": "jiange",
+      "art": "assets/realms/shudaonan.jpg",
+      "entry": "攀鸟道",
+      "scene": "栈道只剩一尺宽，下面是云，云下面还是云。鸟从脚边飞过去，比人从容。",
+      "prompt": "鸟道、天梯与扪参历井，选一样记住。",
+      "music": {
+        "base": "shanhai",
+        "cards": {
+          "niao": "shanhai",
+          "ti": "yihuayijian",
+          "ge": "jianxiao",
+          "can": "xingcha"
+        }
+      },
+      "lines": [
+        "噫吁嚱，危乎高哉！蜀道之难，难于上青天！",
+        "黄鹤之飞尚不得过，猿猱欲度愁攀援。"
+      ],
+      "cards": [
+        {
+          "id": "niao",
+          "name": "鸟道",
+          "text": "鸟不用路，所以它们不知道这里有多难。",
+          "color": "#7a8796",
+          "sound": "goose"
+        },
+        {
+          "id": "ti",
+          "name": "天梯",
+          "text": "石阶凿在崖上，抬头看不见顶。",
+          "color": "#6d6f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "ge",
+          "name": "剑阁",
+          "text": "两山如门，门里是蜀，门外是关中。",
+          "color": "#5c6570",
+          "sound": "jianxiao"
+        },
+        {
+          "id": "can",
+          "name": "扪参",
+          "text": "手贴着石壁，像摸到了天上的星。",
+          "color": "#8a6a4f",
+          "sound": "chime"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李白",
+          "say": "我写这首诗，不是劝你别去，是劝你想清楚再去。"
+        },
+        {
+          "who": "背盐人",
+          "say": "我们不走也得走。你们写诗的，替我们把难说出来就好。"
+        }
+      ],
+      "reward": {
+        "poem": "shudaonan",
+        "stats": {
+          "shiming": 6,
+          "ti": 3
+        }
+      },
+      "failText": "雾从谷底升上来，路就没了。",
+      "echo": "难，才值得写。"
+    },
+    {
+      "id": "realm_dujingmen",
+      "name": "荆门·渡荆门送别",
+      "type": "初出蜀门",
+      "place": "jingmen",
+      "art": "assets/realms/dujingmen.jpg",
+      "entry": "放舟东下",
+      "scene": "船出荆门，山忽然退了。江面一下子宽起来，宽得让人心里发空。",
+      "prompt": "平野、大荒与天上来的镜子。",
+      "music": {
+        "base": "zaomeng",
+        "cards": {
+          "ye": "tiandi",
+          "huang": "zaomeng",
+          "jing": "cangshang",
+          "lou": "xingcha"
+        }
+      },
+      "lines": [
+        "山随平野尽，江入大荒流。",
+        "月下飞天镜，云生结海楼。"
+      ],
+      "cards": [
+        {
+          "id": "ye",
+          "name": "平野",
+          "text": "山在身后断掉，前面是平地，一直没有边。",
+          "color": "#8a9a7a",
+          "sound": "tiandi"
+        },
+        {
+          "id": "huang",
+          "name": "大荒",
+          "text": "江流进去，不响，像被什么吞了。",
+          "color": "#9a8a6a",
+          "sound": "boat"
+        },
+        {
+          "id": "jing",
+          "name": "天镜",
+          "text": "月亮落在水里，船一过，就碎成很多个。",
+          "color": "#7a8796",
+          "sound": "moon"
+        },
+        {
+          "id": "lou",
+          "name": "海楼",
+          "text": "云堆起来，像城，一会儿又散了。",
+          "color": "#9aa8b0",
+          "sound": "chime"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李白",
+          "say": "在蜀中，抬头是山；出了荆门，抬头才是天。"
+        },
+        {
+          "who": "船家",
+          "say": "客官第一次出川？前头水宽，别看太久，会晕。"
+        }
+      ],
+      "reward": {
+        "poem": "dujingmen",
+        "stats": {
+          "shiming": 5,
+          "ti": 2
+        }
+      },
+      "failText": "船过去了，山还在身后。",
+      "echo": "人总要出一次门，才知道天有多大。"
+    },
+    {
+      "id": "realm_yuexiaduzhuo",
+      "name": "长安·月下独酌",
+      "type": "对影成三",
+      "place": "changan",
+      "art": "assets/realms/yuexiaduzhuo.jpg",
+      "entry": "花间独饮",
+      "scene": "花影落了一地，案上一壶一杯。月亮在头顶，影子在脚下，中间只坐得下一个人。",
+      "prompt": "花、酒、月与自己的影子。",
+      "music": {
+        "base": "ruji",
+        "cards": {
+          "hua": "taohua",
+          "jiu": "huajianci",
+          "yue": "cangshang",
+          "ying": "ruji"
+        }
+      },
+      "lines": [
+        "花间一壶酒，独酌无相亲。",
+        "举杯邀明月，对影成三人。"
+      ],
+      "cards": [
+        {
+          "id": "hua",
+          "name": "花间",
+          "text": "花开得很好，没有人看，也还是开。",
+          "color": "#b5767a",
+          "sound": "flower"
+        },
+        {
+          "id": "jiu",
+          "name": "一壶",
+          "text": "壶里剩得不多，够你喝到月亮偏西。",
+          "color": "#8a6b3f",
+          "sound": "wine"
+        },
+        {
+          "id": "yue",
+          "name": "明月",
+          "text": "月亮不会说话，可它一直在。",
+          "color": "#7a8796",
+          "sound": "moon"
+        },
+        {
+          "id": "ying",
+          "name": "影",
+          "text": "你举杯，影子也举杯。你放下，它慢半拍。",
+          "color": "#5c6570",
+          "sound": "ink"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李白",
+          "say": "我一个人喝，不是没人陪。是陪我的都不说话。"
+        },
+        {
+          "who": "杜甫",
+          "say": "那我说话。你喝，我听。"
+        }
+      ],
+      "reward": {
+        "poem": "yuexiaduzhuo",
+        "stats": {
+          "shiming": 5
+        }
+      },
+      "failText": "云过来，月亮和影子都暗了。",
+      "echo": "酒尽之前，三个人都在。"
+    },
+    {
+      "id": "realm_gulangyuexing",
+      "name": "碎叶·古朗月行",
+      "type": "童年望月",
+      "place": "suye",
+      "art": "assets/realms/gulangyuexing.jpg",
+      "entry": "仰头看月",
+      "scene": "雪落在屋顶上，天很干净。月亮大得不像话，像谁把一面镜子挂得太低。",
+      "prompt": "白玉盘、瑶台镜、桂树与蟾蜍。",
+      "music": {
+        "base": "xingcha",
+        "cards": {
+          "pan": "xingcha",
+          "jing": "cangshang",
+          "gui": "taohua",
+          "chan": "hudie"
+        }
+      },
+      "lines": [
+        "小时不识月，呼作白玉盘。",
+        "又疑瑶台镜，飞在青云端。"
+      ],
+      "cards": [
+        {
+          "id": "pan",
+          "name": "白玉盘",
+          "text": "你伸手去够，够不到，就认定它是盘子。",
+          "color": "#cdd7de",
+          "sound": "moon"
+        },
+        {
+          "id": "jing",
+          "name": "瑶台镜",
+          "text": "镜子飞在天上，照的却是地上的人。",
+          "color": "#9aa8b0",
+          "sound": "chime"
+        },
+        {
+          "id": "gui",
+          "name": "桂树",
+          "text": "老人说月里有树。你看久，真有影子在动。",
+          "color": "#5f7d63",
+          "sound": "flower"
+        },
+        {
+          "id": "chan",
+          "name": "蟾蜍",
+          "text": "你说那是蟾蜍。大人笑，你就不说了。",
+          "color": "#8a7a5f",
+          "sound": "goose"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李白",
+          "say": "小时候我以为月亮是盘子。现在知道不是，倒有点失望。"
+        },
+        {
+          "who": "邻家小儿",
+          "say": "那它是什么？",
+          "say2": ""
+        }
+      ],
+      "reward": {
+        "poem": "gulangyuexing",
+        "stats": {
+          "shiming": 5
+        }
+      },
+      "failText": "云把月亮吃了，又吐出来。",
+      "echo": "认识了月亮，就再也没那么大过。"
+    },
+    {
+      "id": "realm_emeishanyue",
+      "name": "益州·峨眉山月",
+      "type": "夜发清溪",
+      "place": "chengdu",
+      "art": "assets/realms/emeishanyue.jpg",
+      "entry": "夜发清溪",
+      "scene": "半轮秋月挂在山脊上，月影落在平羌江里，被船划开又合上。岸上的村子已经睡了。",
+      "prompt": "半轮秋、江中影、清溪与渝州。",
+      "music": {
+        "base": "zaomeng",
+        "cards": {
+          "yue": "cangshang",
+          "jiang": "zaomeng",
+          "xi": "xingcha",
+          "yu": "tiandi"
+        }
+      },
+      "lines": [
+        "峨眉山月半轮秋，影入平羌江水流。",
+        "夜发清溪向三峡，思君不见下渝州。"
+      ],
+      "cards": [
+        {
+          "id": "yue",
+          "name": "半轮秋",
+          "text": "月亮只出来一半，另一半像留在山里了。",
+          "color": "#cdd7de",
+          "sound": "moon"
+        },
+        {
+          "id": "jiang",
+          "name": "江影",
+          "text": "月影在水里走，比船走得稳。",
+          "color": "#5c6f7a",
+          "sound": "boat"
+        },
+        {
+          "id": "xi",
+          "name": "清溪",
+          "text": "溪水很浅，船底擦着石头，声音很轻。",
+          "color": "#7a9a9a",
+          "sound": "pluck"
+        },
+        {
+          "id": "yu",
+          "name": "渝州",
+          "text": "你没到过渝州，可你知道它在前头。",
+          "color": "#8a7a5f",
+          "sound": "willow"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李白",
+          "say": "我夜里走，是为了白天能多看一个地方。"
+        },
+        {
+          "who": "船家",
+          "say": "前头就是三峡了。客官，坐稳。"
+        }
+      ],
+      "reward": {
+        "poem": "emeishanyue",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "月亮被山挡住，江上就黑了。",
+      "echo": "地名一个个过去，人就远了。"
+    },
+    {
+      "id": "realm_chunyeyan",
+      "name": "安陆·春夜宴",
+      "type": "浮生一宴",
+      "place": "anlu",
+      "art": "assets/realms/chunyeyan.jpg",
+      "entry": "桃园夜宴",
+      "scene": "桃李开在夜里，灯笼把花瓣照成半透明。案上杯盏摆好，坐席却空着几个。",
+      "prompt": "桃李、夜宴、秉烛与文章。",
+      "music": {
+        "base": "taohua",
+        "cards": {
+          "li": "taohua",
+          "yan": "renjian",
+          "zhu": "ruji",
+          "wen": "xingcha"
+        }
+      },
+      "lines": [
+        "夫天地者，万物之逆旅也；",
+        "光阴者，百代之过客也。"
+      ],
+      "cards": [
+        {
+          "id": "li",
+          "name": "桃李",
+          "text": "花开在夜里，没人看也在开。",
+          "color": "#b5767a",
+          "sound": "flower"
+        },
+        {
+          "id": "yan",
+          "name": "夜宴",
+          "text": "杯子摆好了，人不一定来齐。",
+          "color": "#b8923c",
+          "sound": "wine"
+        },
+        {
+          "id": "zhu",
+          "name": "秉烛",
+          "text": "古人夜里举着蜡烛游，是怕黑，也是怕短。",
+          "color": "#b98a3f",
+          "sound": "pluck"
+        },
+        {
+          "id": "wen",
+          "name": "文章",
+          "text": "写下来的，才不算白过一夜。",
+          "color": "#6d6f7a",
+          "sound": "ink"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李白",
+          "say": "天地是客舍，我们都是过客。既然是过客，今夜就别说丧气话。"
+        },
+        {
+          "who": "堂弟",
+          "say": "兄长，酒温好了。"
+        }
+      ],
+      "reward": {
+        "poem": "chunyeyan",
+        "stats": {
+          "shiming": 5,
+          "qian": 3
+        }
+      },
+      "failText": "蜡烛烧短了，桃花还在落。",
+      "echo": "浮生若梦，为欢几何。"
     }
   ]
 }
