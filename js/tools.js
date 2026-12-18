@@ -103,17 +103,23 @@
       '<div class="entry"><h4>物件 <small>点击查看来源与用途</small></h4>' +
       (st.items.length ? '<div class="inventory-grid">' + st.items.map(function (name) {
         var item = Data.item(name) || {};
+        var bonus = item.stats ? Object.keys(item.stats).map(function (k) {
+          return ({ ti: '体', qian: '财', shiming: '名' })[k] + '+' + item.stats[k];
+        }).join(' ') : '';
         return '<button type="button" class="inventory-item" data-item="' + U.esc(name) + '" style="--item-color:' + U.esc(item.color || '#9c3b30') + '"' +
           ' title="' + U.esc('来源：' + (item.source || '旅途中拾得') + '\n用途：' + (item.use || '纪念收藏')) + '">' +
-          '<span class="inventory-icon">' + itemIcon(item) + '</span><span class="inventory-name">' + U.esc(name) + '</span></button>';
+          '<span class="inventory-icon">' + itemIcon(item) + '</span><span class="inventory-name">' + U.esc(name) + '</span>' +
+          (bonus ? '<span class="inventory-bonus">' + U.esc(bonus) + '</span>' : '') + '</button>';
       }).join('') + '</div>' : '<p class="meta">囊中空空，只有半块胡饼。</p>') + '</div>' +
-      '<div class="entry"><h4>支线 <small>六条</small></h4>' +
+      '<div class="entry"><h4>支线 <small>' + Data.sidequests.length + ' 条</small></h4>' +
       Data.sidequests.map(function (s) {
         var q = st.sidequests[s.id];
         var stars = q ? (q.done ? 3 : Math.min(3, q.step)) : 0;
+        var lack = gateLack(s);
         return '<div class="row"><div class="r-main"><b>' + U.esc(s.name) + '</b>' +
-          '<span>' + (q ? (q.done ? '已完成 · ' : '进行中 ') + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未触发 · 在' + ((Data.place(s.trigger) || {}).tang || '') + '') + '</span></div>' +
-          '<button class="btn small ghost" data-sq="' + s.id + '">' + (q && q.done ? '副本' : '去看看') + '</button></div>';
+          '<span>' + (q ? (q.done ? '已完成 · ' : '进行中 ') + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未触发 · 在' + U.esc((Data.place(s.trigger) || {}).tang || '')) +
+          (s.gate ? ' · 门槛 ' + U.esc(gateLabel(s)) : '') + '</span></div>' +
+          '<button class="btn small' + (lack ? ' ghost' : '') + '" data-sq="' + s.id + '">' + (q && q.done ? '副本' : (lack ? '未够格' : '去看看')) + '</button></div>';
       }).join('') + '</div>';
 
     U.drawer({
@@ -445,16 +451,39 @@
         body: '<p>三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。</p><p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p><p class="hint">副本「' + U.esc((Data.dungeon(sq.dungeon) || {}).name || '') + '」已开。</p>',
         actions: [
           { text: '导出纪念卡', kind: 'ghost', onClick: function () { Feedback.download(opts).catch(function () {}); return false; } },
-          { text: '回书页', kind: 'ghost' },
-          { text: '入副本', kind: 'primary', onClick: function () { T.openDungeon(sq.dungeon); } }
-        ] });
+          { text: '回书页', kind: 'ghost' }
+        ].concat(sq.dungeon ? [{ text: '入副本', kind: 'primary', onClick: function () { T.openDungeon(sq.dungeon); } }] : [{ text: '收下', kind: 'primary' }]) });
     };
     Feedback.show(opts);
+  }
+  /* 挑战门槛：三数值不足则不可入 */
+  var STAT_NAME = { ti: '体魄', qian: '财力', shiming: '诗名' };
+  function gateLack(sq) {
+    if (!sq || !sq.gate) return '';
+    var s = State.get().stats, out = [];
+    Object.keys(sq.gate).forEach(function (k) {
+      var need = sq.gate[k], have = s[k] || 0;
+      if (have < need) out.push(STAT_NAME[k] + '还差 ' + (need - have));
+    });
+    return out.join('、');
+  }
+  function gateLabel(sq) {
+    if (!sq || !sq.gate) return '';
+    return Object.keys(sq.gate).map(function (k) { return STAT_NAME[k] + sq.gate[k]; }).join(' · ');
   }
   T.openSidequest = function (id) {
     var sq = Data.sidequest(id); if (!sq) return;
     U.closeDrawer(); Data.encounterPeople('sidequest', id);
     var q = State.sq(id); if (q.done) { T.openDungeon(sq.dungeon); return; }
+    var lack = gateLack(sq);
+    if (lack) {
+      U.modal({ title: '火候未到 · ' + sq.name,
+        body: '<p>' + U.esc(sq.gateText || '这一步不是寻常路。') + '</p>' +
+          '<p class="hint">门槛：' + U.esc(gateLabel(sq)) + '</p>' +
+          '<p class="hint">眼下' + U.esc(lack) + '。先去行路、读书、攒些盘缠，再来。</p>',
+        actions: [{ text: '再去走走', kind: 'ghost' }] });
+      return;
+    }
     var ch = sq.chapters[q.step] || sq.chapters[sq.chapters.length - 1], body = U.el('div', '');
     body.innerHTML = '<p class="hint">' + U.esc(sq.triggerText || '') + '　（' + U.esc(sq.name) + ' · 第' + (q.step + 1) + ' / ' + sq.chapters.length + ' 章）</p>' +
       '<h4 style="margin:10px 0 6px;letter-spacing:.08em">' + U.esc(ch.title) + '</h4><p style="font-size:14px;line-height:2">' + U.esc(ch.text) + '</p>' +

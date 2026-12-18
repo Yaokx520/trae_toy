@@ -290,6 +290,435 @@
       "reward": { "poem": "wuyixiang", "soul": "燕子诗魂", "stats": { "shiming": 7, "minxin": 2 } },
       "failText": "燕群忽然起飞，遮住日头。只得“旧时”二字，不罚。",
       "echo": "二次入：李白说“你上回数燕子，数到十七就乱了。”他问，“这回数清了？”"
+    },
+    {
+      "id": "realm_huashan",
+      "name": "华山·削壁问道",
+      "type": "知难而进",
+      "place": "huashan",
+      "art": "assets/realms/huashan.jpg",
+      "entry": "攀千尺幢",
+      "scene": "铁索在雾里时隐时现，石阶只容半只脚，上面的人下来时得贴着崖让路。",
+      "prompt": "风声、铁索与脚下的空处，等你选一样记住。",
+      "music": {
+        "base": "shanhai",
+        "cards": {
+          "suo": "jianxiao",
+          "song": "tiandi",
+          "yun": "tiandi",
+          "zhang": "yihuayijian"
+        }
+      },
+      "lines": [
+        "只有天在上，更无山与齐。",
+        "举头红日近，回首白云低。"
+      ],
+      "cards": [
+        {
+          "id": "suo",
+          "name": "铁索",
+          "text": "铁环一节节嵌进石里，握久了，掌心是凉的，也是实的。",
+          "color": "#8a6a3a",
+          "sound": "sword"
+        },
+        {
+          "id": "song",
+          "name": "崖松",
+          "text": "松从石缝里横着长出来，根比枝更用力。",
+          "color": "#5d6b4a",
+          "sound": "pluck"
+        },
+        {
+          "id": "yun",
+          "name": "云海",
+          "text": "云在脚下翻，像谁把一锅水烧开又忘了关。",
+          "color": "#7a8b95",
+          "sound": "chime"
+        },
+        {
+          "id": "zhang",
+          "name": "掌印",
+          "text": "崖上五指深陷，你把掌贴上去，只够到拇指。",
+          "color": "#8a5a45",
+          "sound": "pluck"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "寇准",
+          "say": "我七岁上此山，只记得抬头时天很低，别的都忘了。"
+        },
+        {
+          "who": "陈抟",
+          "say": "棋没下完，谁都能续。你若想赢，就别急着落子。"
+        }
+      ],
+      "reward": {
+        "poem": "yonghuashan",
+        "stats": {
+          "shiming": 4,
+          "ti": 3
+        }
+      },
+      "failText": "雾合上时，铁索只剩手里一段。",
+      "echo": "山还在那里，等一个能把气喘匀的人。"
+    },
+    {
+      "id": "realm_huanghe",
+      "name": "风陵渡·大河绝唱",
+      "type": "触景生情",
+      "place": "huanghe",
+      "art": "assets/realms/huanghe.jpg",
+      "entry": "立岸看水",
+      "scene": "河比想象中宽，也比想象中黄。沙洲把水切成几股，舟子蹲在船头辨水色。",
+      "prompt": "落日、浊流与对岸的楼影，各留一句。",
+      "music": {
+        "base": "tiandi",
+        "cards": {
+          "ri": "tiandi",
+          "zhou": "zaomeng",
+          "sha": "tiandi",
+          "lou": "wanxiang"
+        }
+      },
+      "lines": [
+        "白日依山尽，黄河入海流。",
+        "欲穷千里目，更上一层楼。"
+      ],
+      "cards": [
+        {
+          "id": "ri",
+          "name": "落日",
+          "text": "日头贴着山脊下去，河面一下暗了。",
+          "color": "#b5653c",
+          "sound": "chime"
+        },
+        {
+          "id": "zhou",
+          "name": "渡舟",
+          "text": "船到中流，竹篙弯成弓，水声忽然大了。",
+          "color": "#8a6b3f",
+          "sound": "boat"
+        },
+        {
+          "id": "sha",
+          "name": "沙洲",
+          "text": "沙一层层堆，像有人把上游搬了下来。",
+          "color": "#b39a5e",
+          "sound": "pluck"
+        },
+        {
+          "id": "lou",
+          "name": "鹳雀楼",
+          "text": "楼不高，台阶被踩得发亮，墙上题字题得歪。",
+          "color": "#9a6b4f",
+          "sound": "chime"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "王之涣",
+          "say": "我不是劝人做官。我是说，站高一层，看见的东西真的不一样。"
+        },
+        {
+          "who": "舟子",
+          "say": "水色发白就走中间，发黑就贴岸。河不骗人，人骗人。"
+        }
+      ],
+      "reward": {
+        "poem": "dengguanquelou",
+        "stats": {
+          "shiming": 5
+        }
+      },
+      "failText": "风把河面吹皱，什么也没留住。",
+      "echo": "河每天都是新的，昨天的那句诗是旧的。"
+    },
+    {
+      "id": "realm_shimen",
+      "name": "石门洞·山水初光",
+      "type": "寻幽",
+      "place": "shimen",
+      "art": "assets/realms/shimen.jpg",
+      "entry": "穿水帘",
+      "scene": "两块巨岩相对，水从门顶落下，溅成薄帘；帘后石壁上是苔，苔下是旧题。",
+      "prompt": "水声、苔痕与石上的字，挑一样带走。",
+      "music": {
+        "base": "xingcha",
+        "cards": {
+          "lian": "xingcha",
+          "tai": "ruji",
+          "ti": "yihuayijian",
+          "pu": "tiandi"
+        }
+      },
+      "lines": [
+        "疏峰抗高馆，对峙临回溪。",
+        "长林罗户庭，积石拥阶基。"
+      ],
+      "cards": [
+        {
+          "id": "lian",
+          "name": "水帘",
+          "text": "穿过去只要三步，出来时全身湿透，天光成一片白。",
+          "color": "#7c9a9a",
+          "sound": "snow"
+        },
+        {
+          "id": "tai",
+          "name": "苔壁",
+          "text": "苔是绿的，也是软的，一按就出水。",
+          "color": "#5f7d63",
+          "sound": "pluck"
+        },
+        {
+          "id": "ti",
+          "name": "旧题",
+          "text": "墨扑两遍再揭，字比原来看得清。",
+          "color": "#6b5540",
+          "sound": "pluck"
+        },
+        {
+          "id": "pu",
+          "name": "瀑后光",
+          "text": "水在头顶奔，光从水里透进来，整面石壁都在动。",
+          "color": "#8fa7a0",
+          "sound": "chime"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "谢灵运",
+          "say": "我辞了官才看清一条溪怎么拐弯。你说这算不算亏？"
+        },
+        {
+          "who": "陶弘景",
+          "say": "山里没有闲人，只有不肯赶路的人。"
+        }
+      ],
+      "reward": {
+        "poem": "dengshimen",
+        "stats": {
+          "shiming": 5
+        }
+      },
+      "failText": "水声太大，你只记住了冷。",
+      "echo": "洞还在，字被水气一年年养着。"
+    },
+    {
+      "id": "realm_taoyuan",
+      "name": "桃源·避世之境",
+      "type": "入梦",
+      "place": "taoyuan",
+      "art": "assets/realms/taoyuan.jpg",
+      "entry": "入洞",
+      "scene": "桃林一路落花，洞口有风出来，带着草木气；洞那边有田，有屋，有鸡在墙头。",
+      "prompt": "桃花、洞口与田里的炊烟，选一样记住。",
+      "music": {
+        "base": "taohua",
+        "cards": {
+          "hua": "taohua",
+          "dong": "hudie",
+          "tian": "xingcha",
+          "ji": "taohua"
+        }
+      },
+      "lines": [
+        "嬴氏乱天纪，贤者避其世。",
+        "往迹浸复湮，来径遂芜废。"
+      ],
+      "cards": [
+        {
+          "id": "hua",
+          "name": "桃林",
+          "text": "花开得没有章法，落了一地，水里也漂着。",
+          "color": "#b5767a",
+          "sound": "pluck"
+        },
+        {
+          "id": "dong",
+          "name": "洞口",
+          "text": "刚好一人高，风从里面出来，地上的旧脚印被苔填满。",
+          "color": "#5d6b4a",
+          "sound": "chime"
+        },
+        {
+          "id": "tian",
+          "name": "田畴",
+          "text": "田埂笔直，桑树成行，米是新米，菜是淡的。",
+          "color": "#7c8b53",
+          "sound": "pluck"
+        },
+        {
+          "id": "ji",
+          "name": "鸡犬",
+          "text": "鸡在墙头，狗在门口，见了生人也不叫。",
+          "color": "#9a7a4f",
+          "sound": "pluck"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "陶渊明",
+          "say": "我写的是避秦的人，不是叫你现在就躲进去。"
+        },
+        {
+          "who": "村人",
+          "say": "外面改了几个年号？我们这儿只记桑叶什么时候发芽。"
+        }
+      ],
+      "reward": {
+        "poem": "taohuayuanshi",
+        "stats": {
+          "shiming": 5,
+          "qian": 3
+        }
+      },
+      "failText": "你回头，洞口已经被桃枝遮住。",
+      "echo": "来时的路荒了，不是坏事。"
+    },
+    {
+      "id": "realm_jiange",
+      "name": "剑阁·天险孤关",
+      "type": "怀古",
+      "place": "jiange",
+      "art": "assets/realms/jiange.jpg",
+      "entry": "过关楼",
+      "scene": "两山断崖相对，关楼嵌在缝里，栈道钉在崖壁上，下面的水声像有人在磨刀。",
+      "prompt": "关楼、栈道与崖上的铭文。",
+      "music": {
+        "base": "jianxiao",
+        "cards": {
+          "guan": "ruji",
+          "zhan": "jianxiao",
+          "ya": "tiandi",
+          "ming": "ruji"
+        }
+      },
+      "lines": [
+        "岩岩梁山，积石峨峨。",
+        "狭过彭碣，高逾嵩华。"
+      ],
+      "cards": [
+        {
+          "id": "guan",
+          "name": "关楼",
+          "text": "门轴响了一声，很重，像把外面关在了外面。",
+          "color": "#6d6f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "zhan",
+          "name": "栈道",
+          "text": "木板有些朽了，脚踩上去会响，下面就看不见底。",
+          "color": "#7a6a55",
+          "sound": "pluck"
+        },
+        {
+          "id": "ya",
+          "name": "崖壁",
+          "text": "石壁粗粝，掌心磨得发热。",
+          "color": "#5c6570",
+          "sound": "sword"
+        },
+        {
+          "id": "ming",
+          "name": "铭文",
+          "text": "读到“兴实在德，险亦难恃”，你停了一下。",
+          "color": "#8a6a4f",
+          "sound": "chime"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "张载",
+          "say": "我写这铭，不是夸山险，是怕守的人只信山险。"
+        },
+        {
+          "who": "守关兵",
+          "say": "天黑之前出去。夜里关门一落，谁叫都不开。"
+        }
+      ],
+      "reward": {
+        "poem": "jiangeiming",
+        "stats": {
+          "shiming": 5,
+          "ti": 3
+        }
+      },
+      "failText": "风从关缝里穿过，你的话被吹散了。",
+      "echo": "关还在，守关的人换了很多批。"
+    },
+    {
+      "id": "realm_fanshu",
+      "name": "敦煌·番书夜读",
+      "type": "博闻",
+      "place": "dunhuang",
+      "art": "assets/realms/fanshu.jpg",
+      "entry": "挑灯读卷",
+      "scene": "灯下摊着几张旧纸，横写的字像风梳过的沙；窗外是沙丘，月很白。",
+      "prompt": "灯火、番字与窗外的月。",
+      "music": {
+        "base": "xingcha",
+        "cards": {
+          "deng": "xingcha",
+          "juan": "ruji",
+          "yue": "tiandi",
+          "sha": "tiandi"
+        }
+      },
+      "lines": [
+        "走马西来欲到天，辞家见月两回圆。",
+        "今夜不知何处宿，平沙万里绝人烟。"
+      ],
+      "cards": [
+        {
+          "id": "deng",
+          "name": "灯火",
+          "text": "灯芯结了个花，光晃了一下，字也跟着晃。",
+          "color": "#b98a3f",
+          "sound": "chime"
+        },
+        {
+          "id": "juan",
+          "name": "残卷",
+          "text": "纸上有土腥味，汉文与番文夹在一起写。",
+          "color": "#9a6b4f",
+          "sound": "pluck"
+        },
+        {
+          "id": "yue",
+          "name": "关月",
+          "text": "月照在沙上，沙像水，只是不流。",
+          "color": "#7a8796",
+          "sound": "moon"
+        },
+        {
+          "id": "sha",
+          "name": "平沙",
+          "text": "平沙万里，没有一处人烟，也没有一处不是路。",
+          "color": "#b39a5e",
+          "sound": "goose"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "胡商",
+          "say": "这个字，是“家”。我们走多远，都带着这个字。"
+        },
+        {
+          "who": "老僧",
+          "say": "卷子留下的人，有的抄经，有的只写了一个名字。"
+        }
+      ],
+      "reward": {
+        "poem": "qizhongzuo",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "灯灭了，字回到黑暗里。",
+      "echo": "识得几个番字，天地就宽一截。"
     }
   ]
 }

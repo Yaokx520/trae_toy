@@ -54,9 +54,15 @@
       <span class="chip place" id="stPlace">碎叶</span>
     </div>
     <div class="status-mid">
-      <span class="stat" id="statTi" title="体魄 · 筋骨与气力"><i>体</i><b>尚健</b></span>
-      <span class="stat" id="statQian" title="财力 · 盘缠与家底"><i>财</i><b>清贫</b></span>
-      <span class="stat" id="statShiming" title="诗名 · 声名与人望"><i>名</i><b>初闻</b></span>
+      <div class="statbar" data-k="ti" title="体魄 · 筋骨与气力">
+        <i>体</i><span class="track"><span class="fill" id="barTi"></span></span><b id="statTi">单薄</b>
+      </div>
+      <div class="statbar" data-k="qian" title="财力 · 盘缠与家底">
+        <i>财</i><span class="track"><span class="fill" id="barQian"></span></span><b id="statQian">清贫</b>
+      </div>
+      <div class="statbar" data-k="shiming" title="诗名 · 声名与人望">
+        <i>名</i><span class="track"><span class="fill" id="barShiming"></span></span><b id="statShiming">无名</b>
+      </div>
     </div>
     <div class="status-right">
       <button class="icon-btn who-btn" id="whoBtn" title="切换视角（李白 / 杜甫）" aria-label="切换视角">

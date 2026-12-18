@@ -6,8 +6,8 @@
   var S = {};
 
   /* 宏观三项：体魄 / 财力 / 诗名 */
-  var DEFAULT_STATS = { ti: 60, qian: 80, shiming: 5 };
-  var STAT_MAX = { ti: 100, qian: 200, shiming: 100 };
+  var DEFAULT_STATS = { ti: 30, qian: 40, shiming: 0 };
+  var STAT_MAX = { ti: 120, qian: 240, shiming: 120 };
   /* 旧六项归并：民心、见闻入诗名，豪气入体魄 */
   var STAT_ALIAS = { qian: 'qian', ti: 'ti', shiming: 'shiming', minxin: 'shiming', jianwen: 'shiming', haoqi: 'ti' };
 
@@ -177,6 +177,11 @@
     if (!key) return false;
     if (st[key].indexOf(id) >= 0) return false;
     st[key].push(id);
+    /* 物品首次入囊即生效数值加成 */
+    if (kind === 'item') {
+      var item = Data.item(id);
+      if (item && item.stats) S.apply(item.stats);
+    }
     return true;
   };
 

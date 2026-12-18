@@ -1,23 +1,97 @@
 {
   "items": [
-    { "name": "小雪球随行", "icon": "paw", "image": "assets/items/xiaoxueqiu.jpg", "color": "#91b9ca", "sidequest": "xueqiu", "source": "支线「小雪球历险记」、副本「雪夜诗笺」", "use": "同行纪念，可回看小雪球角色 CG；无数值加成。", "description": "它把墨色爪印留在你靴面，算是承认这段同路的情分。" },
-    { "name": "猫爪诗印", "icon": "seal", "image": "assets/items/cat-paw-seal.jpg", "color": "#7d9aae", "sidequest": "xueqiu", "source": "支线「小雪球历险记」、副本「雪夜诗笺」", "use": "收藏诗印，见证白猫与老画工共同完成的雪夜图；无数值加成。", "description": "印面不像猫爪，倒像一朵小小的梅花，落在纸上就带着雪气。" },
-    { "name": "白猫围巾", "icon": "scarf", "image": "assets/items/white-cat-scarf.jpg", "color": "#b8cbd2", "sidequest": "xueqiu", "source": "完成支线「小雪球历险记」", "use": "保暖纪念品，记录雪停时的一次选择；无数值加成。", "description": "围巾上留着一圈浅浅白毛，摸起来仍像那团柔软的雪。" },
-    { "name": "老鼋贝叶", "icon": "leaf", "image": "assets/items/turtle-leaf.jpg", "color": "#82977d", "sidequest": "xiyou", "source": "支线「沙州说书记」、副本「通天河·晒经台」", "use": "收藏贝叶，回看通天河与老鼋未得回答的一问；无数值加成。", "description": "叶脉像鼋壳上的旧纹，细细一看，仿佛还有水从上面退去。" },
-    { "name": "晒经残页", "icon": "page", "image": "assets/items/sutra-page.jpg", "color": "#b79665", "sidequest": "xiyou", "source": "支线「沙州说书记」、副本「通天河·晒经台」", "use": "收藏残页，保留晒经台上半个未散的字；无数值加成。", "description": "纸角仍带水印，那半个字像一只蹲着的小兽，也在看你。" },
-    { "name": "行者金箍影", "icon": "ring", "image": "assets/items/golden-circlet.jpg", "color": "#c5a34e", "sidequest": "xiyou", "source": "完成支线「沙州说书记」", "use": "幻境留影，回忆毛脸行者收起最后一片残页的时刻；无数值加成。", "description": "一圈淡金色的光，握不住，也没有真正套住谁。" },
-    { "name": "天罡石屑", "icon": "stone", "image": "assets/items/star-stone.jpg", "color": "#75828b", "sidequest": "shuihu", "source": "支线「州桥说书棚」、副本「天星道·石碣」", "use": "收藏石屑，回看水泊石碣与被点过的名字；无数值加成。", "description": "灰白石屑边缘被水磨圆了，掌心一合，像听见远处点名声。" },
-    { "name": "说书人醒木", "icon": "wood", "image": "assets/items/storyteller-wood.jpg", "color": "#8b5e4a", "sidequest": "shuihu", "source": "支线「州桥说书棚」、副本「天星道·石碣」", "use": "收藏醒木，重返州桥说书棚；无数值加成。", "description": "木面被掌心磨得发亮，轻轻一碰，棚里的铜钱声便像又响了。" },
-    { "name": "水泊芦苇", "icon": "reed", "image": "assets/items/reeds.jpg", "color": "#87956b", "sidequest": "shuihu", "source": "完成支线「州桥说书棚」", "use": "收藏芦花，纪念水泊里一百零八盏灯；无数值加成。", "description": "芦花落在肩上不化，像有人还没走完，也不肯被忘记。" },
-    { "name": "葬花绢袋", "icon": "bag", "image": "assets/items/flower-pouch.jpg", "color": "#c77f8c", "sidequest": "honglou", "source": "支线「太虚幻境·册子」、副本「大观园·省亲夜」", "use": "收藏绢袋，回看花树下那次认真埋葬；无数值加成。", "description": "袋口系得很紧，里面半袋花瓣还沾着一点湿土。" },
-    { "name": "太虚册影", "aliases": ["太虚幻境册影"], "icon": "book", "image": "assets/items/taixu-book.jpg", "color": "#9b8cae", "sidequest": "honglou", "source": "支线「太虚幻境·册子」、副本「大观园·省亲夜」", "use": "收藏册影，翻看太虚幻境尚未写完的空白页；无数值加成。", "description": "册页薄得透光，翻到最后，空白处像正等你慢慢落笔。" },
-    { "name": "通灵玉穗", "icon": "tassel", "image": "assets/items/jade-tassel.jpg", "color": "#b56c72", "sidequest": "honglou", "source": "完成支线「太虚幻境·册子」", "use": "收藏玉穗，纪念廊下少年没有说完的一句话；无数值加成。", "description": "丝穗被汗浸得微潮，灯影一过，仍像那只攥紧玉的手。" },
-    { "name": "补天小盒", "icon": "box", "image": "assets/items/mending-box.jpg", "color": "#5d9eaa", "sidequest": "xiaoling", "source": "支线「漫游者小灵」、副本「补天·2086大唐不夜城」", "use": "收藏小盒，回看送给未来的一句诗；无数值加成。", "description": "盒里缺口已经合拢，偶尔仍会透出一点想家的光。" },
-    { "name": "未来灯芯", "icon": "flame", "image": "assets/items/future-wick.jpg", "color": "#68a7ad", "sidequest": "xiaoling", "source": "支线「漫游者小灵」、副本「补天·2086大唐不夜城」", "use": "收藏灯芯，点亮未来长安的一段记忆；无数值加成。", "description": "它没有烟，只有很轻的一声电流，像灯在低声念诗。" },
-    { "name": "小灵的纸片", "icon": "note", "image": "assets/items/xiaoling-note.jpg", "color": "#6b9da5", "sidequest": "xiaoling", "source": "完成支线「漫游者小灵」", "use": "收藏字纸，保留小灵认真记下的那句“写坏了也算写”；无数值加成。", "description": "纸片边缘仍在微微发光，上面只有一行认真得近乎笨拙的字。" },
-    { "name": "汤圆随行", "icon": "mochi", "image": "assets/items/tangyuan.jpg", "color": "#a7cbb9", "sidequest": "luoxiao", "source": "支线「灵兽会馆」、副本「龙游·灵兽夜行」", "use": "同行纪念，可回看汤圆角色 CG；无数值加成。", "description": "白团子滚三步又回来看看，最后在你的书页上睡成一团。" },
-    { "name": "会馆门印", "icon": "gate", "image": "assets/items/gate-seal.jpg", "color": "#6f9270", "sidequest": "luoxiao", "source": "支线「灵兽会馆」、副本「龙游·灵兽夜行」", "use": "收藏门印，作为敲门的凭证；重温灵兽会馆入口。", "description": "旧印摸上去微凉，记着无涯故意留宽一点的那道门缝。" },
-    { "name": "灵囊补线", "icon": "thread", "image": "assets/items/spirit-thread.jpg", "color": "#b36a61", "sidequest": "luoxiao", "source": "完成支线「灵兽会馆」", "use": "收藏红线，纪念被送回灵囊的小光；无数值加成。", "description": "线头沾着金粉，轻轻拉直，像风栖笔尖没散的那一笔。" }
+    { "name": "小雪球随行", "icon": "paw", "image": "assets/items/xiaoxueqiu.jpg", "color": "#91b9ca", "stats": { "ti": 2 }, "sidequest": "xueqiu", "source": "支线「小雪球历险记」、副本「雪夜诗笺」", "use": "同行纪念，可回看小雪球角色 CG；无数值加成。", "description": "它把墨色爪印留在你靴面，算是承认这段同路的情分。" },
+    { "name": "猫爪诗印", "icon": "seal", "image": "assets/items/cat-paw-seal.jpg", "color": "#7d9aae", "stats": { "shiming": 2 }, "sidequest": "xueqiu", "source": "支线「小雪球历险记」、副本「雪夜诗笺」", "use": "收藏诗印，见证白猫与老画工共同完成的雪夜图；无数值加成。", "description": "印面不像猫爪，倒像一朵小小的梅花，落在纸上就带着雪气。" },
+    { "name": "白猫围巾", "icon": "scarf", "image": "assets/items/white-cat-scarf.jpg", "color": "#b8cbd2", "stats": { "ti": 1, "shiming": 1 }, "sidequest": "xueqiu", "source": "完成支线「小雪球历险记」", "use": "保暖纪念品，记录雪停时的一次选择；无数值加成。", "description": "围巾上留着一圈浅浅白毛，摸起来仍像那团柔软的雪。" },
+    { "name": "老鼋贝叶", "icon": "leaf", "image": "assets/items/turtle-leaf.jpg", "color": "#82977d", "stats": { "shiming": 3 }, "sidequest": "xiyou", "source": "支线「沙州说书记」、副本「通天河·晒经台」", "use": "收藏贝叶，回看通天河与老鼋未得回答的一问；无数值加成。", "description": "叶脉像鼋壳上的旧纹，细细一看，仿佛还有水从上面退去。" },
+    { "name": "晒经残页", "icon": "page", "image": "assets/items/sutra-page.jpg", "color": "#b79665", "stats": { "shiming": 2 }, "sidequest": "xiyou", "source": "支线「沙州说书记」、副本「通天河·晒经台」", "use": "收藏残页，保留晒经台上半个未散的字；无数值加成。", "description": "纸角仍带水印，那半个字像一只蹲着的小兽，也在看你。" },
+    { "name": "行者金箍影", "icon": "ring", "image": "assets/items/golden-circlet.jpg", "color": "#c5a34e", "stats": { "ti": 3 }, "sidequest": "xiyou", "source": "完成支线「沙州说书记」", "use": "幻境留影，回忆毛脸行者收起最后一片残页的时刻；无数值加成。", "description": "一圈淡金色的光，握不住，也没有真正套住谁。" },
+    { "name": "天罡石屑", "icon": "stone", "image": "assets/items/star-stone.jpg", "color": "#75828b", "stats": { "ti": 2 }, "sidequest": "shuihu", "source": "支线「州桥说书棚」、副本「天星道·石碣」", "use": "收藏石屑，回看水泊石碣与被点过的名字；无数值加成。", "description": "灰白石屑边缘被水磨圆了，掌心一合，像听见远处点名声。" },
+    { "name": "说书人醒木", "icon": "wood", "image": "assets/items/storyteller-wood.jpg", "color": "#8b5e4a", "stats": { "shiming": 2 }, "sidequest": "shuihu", "source": "支线「州桥说书棚」、副本「天星道·石碣」", "use": "收藏醒木，重返州桥说书棚；无数值加成。", "description": "木面被掌心磨得发亮，轻轻一碰，棚里的铜钱声便像又响了。" },
+    { "name": "水泊芦苇", "icon": "reed", "image": "assets/items/reeds.jpg", "color": "#87956b", "stats": { "qian": 2 }, "sidequest": "shuihu", "source": "完成支线「州桥说书棚」", "use": "收藏芦花，纪念水泊里一百零八盏灯；无数值加成。", "description": "芦花落在肩上不化，像有人还没走完，也不肯被忘记。" },
+    { "name": "葬花绢袋", "icon": "bag", "image": "assets/items/flower-pouch.jpg", "color": "#c77f8c", "stats": { "shiming": 2 }, "sidequest": "honglou", "source": "支线「太虚幻境·册子」、副本「大观园·省亲夜」", "use": "收藏绢袋，回看花树下那次认真埋葬；无数值加成。", "description": "袋口系得很紧，里面半袋花瓣还沾着一点湿土。" },
+    { "name": "太虚册影", "aliases": ["太虚幻境册影"], "icon": "book", "image": "assets/items/taixu-book.jpg", "color": "#9b8cae", "stats": { "shiming": 3 }, "sidequest": "honglou", "source": "支线「太虚幻境·册子」、副本「大观园·省亲夜」", "use": "收藏册影，翻看太虚幻境尚未写完的空白页；无数值加成。", "description": "册页薄得透光，翻到最后，空白处像正等你慢慢落笔。" },
+    { "name": "通灵玉穗", "icon": "tassel", "image": "assets/items/jade-tassel.jpg", "color": "#b56c72", "stats": { "qian": 3 }, "sidequest": "honglou", "source": "完成支线「太虚幻境·册子」", "use": "收藏玉穗，纪念廊下少年没有说完的一句话；无数值加成。", "description": "丝穗被汗浸得微潮，灯影一过，仍像那只攥紧玉的手。" },
+    { "name": "补天小盒", "icon": "box", "image": "assets/items/mending-box.jpg", "color": "#5d9eaa", "stats": { "shiming": 2 }, "sidequest": "xiaoling", "source": "支线「漫游者小灵」、副本「补天·2086大唐不夜城」", "use": "收藏小盒，回看送给未来的一句诗；无数值加成。", "description": "盒里缺口已经合拢，偶尔仍会透出一点想家的光。" },
+    { "name": "未来灯芯", "icon": "flame", "image": "assets/items/future-wick.jpg", "color": "#68a7ad", "stats": { "shiming": 3 }, "sidequest": "xiaoling", "source": "支线「漫游者小灵」、副本「补天·2086大唐不夜城」", "use": "收藏灯芯，点亮未来长安的一段记忆；无数值加成。", "description": "它没有烟，只有很轻的一声电流，像灯在低声念诗。" },
+    { "name": "小灵的纸片", "icon": "note", "image": "assets/items/xiaoling-note.jpg", "color": "#6b9da5", "stats": { "qian": 2 }, "sidequest": "xiaoling", "source": "完成支线「漫游者小灵」", "use": "收藏字纸，保留小灵认真记下的那句“写坏了也算写”；无数值加成。", "description": "纸片边缘仍在微微发光，上面只有一行认真得近乎笨拙的字。" },
+    { "name": "汤圆随行", "icon": "mochi", "image": "assets/items/tangyuan.jpg", "color": "#a7cbb9", "stats": { "ti": 2 }, "sidequest": "luoxiao", "source": "支线「灵兽会馆」、副本「龙游·灵兽夜行」", "use": "同行纪念，可回看汤圆角色 CG；无数值加成。", "description": "白团子滚三步又回来看看，最后在你的书页上睡成一团。" },
+    { "name": "会馆门印", "icon": "gate", "image": "assets/items/gate-seal.jpg", "color": "#6f9270", "stats": { "qian": 2 }, "sidequest": "luoxiao", "source": "支线「灵兽会馆」、副本「龙游·灵兽夜行」", "use": "收藏门印，作为敲门的凭证；重温灵兽会馆入口。", "description": "旧印摸上去微凉，记着无涯故意留宽一点的那道门缝。" },
+    { "name": "灵囊补线", "icon": "thread", "image": "assets/items/spirit-thread.jpg", "color": "#b36a61", "stats": { "ti": 1, "shiming": 1 }, "sidequest": "luoxiao", "source": "完成支线「灵兽会馆」", "use": "收藏红线，纪念被送回灵囊的小光；无数值加成。", "description": "线头沾着金粉，轻轻拉直，像风栖笔尖没散的那一笔。" },
+    {
+      "name": "华山铁索",
+      "icon": "seal",
+      "color": "#8a6a3a",
+      "sidequest": "huashan",
+      "stats": {
+        "ti": 6
+      },
+      "source": "挑战「登华山」",
+      "use": "体魄 +6：铁索握久了，手心起茧，脚也稳了。",
+      "description": "一截换下的旧铁索，环扣磨得发亮。"
+    },
+    {
+      "name": "渡河符",
+      "icon": "seal",
+      "color": "#7a6fa0",
+      "sidequest": "huanghe",
+      "stats": {
+        "qian": 10
+      },
+      "source": "挑战「渡黄河」",
+      "use": "财力 +10：渡口的舟子认这符，肯赊你半程船钱。",
+      "description": "黄纸朱印，边角被河风卷起。"
+    },
+    {
+      "name": "石门苔纸",
+      "icon": "scroll",
+      "color": "#5f7d63",
+      "sidequest": "shimen",
+      "stats": {
+        "shiming": 5
+      },
+      "source": "挑战「入岩洞」",
+      "use": "诗名 +5：洞中苔痕拓在纸上，字自带水气。",
+      "description": "纸面有细密的苔绿，像一张缩小的山。"
+    },
+    {
+      "name": "桃源桃核",
+      "icon": "keepsake",
+      "color": "#b5767a",
+      "sidequest": "taoyuan",
+      "stats": {
+        "ti": 4,
+        "shiming": 3
+      },
+      "source": "挑战「觅桃源」",
+      "use": "体魄 +4、诗名 +3：核上纹路像一条回不去的路。",
+      "description": "小小一枚，握久了发热。"
+    },
+    {
+      "name": "剑门关砖",
+      "icon": "seal",
+      "color": "#6d6f7a",
+      "sidequest": "jiange",
+      "stats": {
+        "ti": 5,
+        "qian": 4
+      },
+      "source": "挑战「过剑阁」",
+      "use": "体魄 +5、财力 +4：关砖压囊，也压得住心。",
+      "description": "砖侧有凿痕，是守关人留下的记号。"
+    },
+    {
+      "name": "番书残卷",
+      "icon": "scroll",
+      "color": "#9a6b4f",
+      "sidequest": "fanshu",
+      "stats": {
+        "shiming": 7
+      },
+      "source": "挑战「识番书」",
+      "use": "诗名 +7：认得几个番字，眼界便宽了一截。",
+      "description": "纸上的字横写，像风刮过沙地。"
+    }
   ],
   "sidequests": [
     {
@@ -391,6 +465,499 @@
       "dungeon": "longyou",
       "rewards": ["汤圆随行", "会馆门印", "灵囊补线"],
       "flag": "sq_luoxiao"
+    },
+    {
+      "id": "huashan",
+      "name": "登华山",
+      "trigger": "huashan",
+      "gate": {
+        "ti": 45
+      },
+      "gateText": "千尺幢三百级石阶，只容半只脚。体魄不到「尚健」，上去了也下不来。",
+      "color": "#8a6a3a",
+      "sound": "pluck",
+      "triggerText": "石阶凿在崖壁上，宽不过一尺，两旁是换过几回的铁索。雾从脚",
+      "chapters": [
+        {
+          "title": "千尺幢",
+          "text": "石阶凿在崖壁上，宽不过一尺，两旁是换过几回的铁索。雾从脚底往上涌，握索的手先凉，再麻。上面有人下来，侧身让你，背贴着崖。",
+          "choices": [
+            {
+              "text": "抓索直上",
+              "effect": {
+                "ti": 3,
+                "shiming": 2
+              },
+              "reply": "你数着阶，数到一百七十就忘了。到顶时腿在抖，心里却静。"
+            },
+            {
+              "text": "在回心石前歇一歇",
+              "effect": {
+                "ti": 1,
+                "qian": 2
+              },
+              "reply": "你在石上坐了很久。有人笑你怯，你只把水囊递过去。"
+            }
+          ]
+        },
+        {
+          "title": "下棋亭",
+          "text": "亭里一副残棋，棋子是石头磨的。传说陈抟在此一局赢了整座华山，从此山不纳粮。看亭的老人说，棋没下完，谁都能续。",
+          "choices": [
+            {
+              "text": "替古人续一着",
+              "effect": {
+                "shiming": 3
+              },
+              "reply": "你把黑子落在角上。老人看了半晌，说这一手不赢，但好看。"
+            },
+            {
+              "text": "只看，不落子",
+              "effect": {
+                "ti": 2,
+                "shiming": 1
+              },
+              "reply": "你看风把棋枰上的松针吹来吹去，像有人替你想了很久。"
+            }
+          ]
+        },
+        {
+          "title": "掌形崖",
+          "text": "崖上有一个巨大的掌印，五指张开，深陷石中。传说仙人推山留下的。你把掌贴上去，只够到拇指。",
+          "choices": [
+            {
+              "text": "以掌抵石，用力一推",
+              "effect": {
+                "ti": 2,
+                "shiming": 2
+              },
+              "reply": "石头没动，你掌心热了一整天。"
+            },
+            {
+              "text": "记下掌印的尺寸",
+              "effect": {
+                "shiming": 3
+              },
+              "reply": "你在纸上画下轮廓。回去比量，比自己的手大了三倍。"
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        "华山铁索"
+      ],
+      "flag": "sq_huashan"
+    },
+    {
+      "id": "huanghe",
+      "name": "渡黄河",
+      "trigger": "huanghe",
+      "gate": {
+        "qian": 60
+      },
+      "gateText": "风陵渡的舟资、纤夫钱、还有上岸的酒，一样都省不得。财力不到「清贫」，只能在岸边看水。",
+      "color": "#7a6fa0",
+      "sound": "pluck",
+      "triggerText": "河水比想象中宽，也比想象中黄。舟子蹲在船头看水色，说今日",
+      "chapters": [
+        {
+          "title": "风陵渡",
+          "text": "河水比想象中宽，也比想象中黄。舟子蹲在船头看水色，说今日有沙，走之字。你问多少钱，他伸出三根手指，又添一根。",
+          "choices": [
+            {
+              "text": "付足舟资",
+              "effect": {
+                "qian": -12,
+                "shiming": 2
+              },
+              "reply": "舟子把钱塞进腰带，多看了你一眼：“你是个好客。”"
+            },
+            {
+              "text": "替他搬两趟货抵账",
+              "effect": {
+                "ti": -2,
+                "qian": -4
+              },
+              "reply": "你扛了盐包，肩头磨红。他少收你三成，还塞了两个枣。"
+            }
+          ]
+        },
+        {
+          "title": "中流",
+          "text": "船到河心，水声忽然大了。上游冲下来的木料打着旋，舟子喊你坐低。对岸的山看着近，划了半个时辰还没到。",
+          "choices": [
+            {
+              "text": "帮他撑一篙",
+              "effect": {
+                "ti": 3
+              },
+              "reply": "竹篙弯成弓，你手上一沉，船头正过来了。"
+            },
+            {
+              "text": "看水，记住它的颜色",
+              "effect": {
+                "shiming": 3
+              },
+              "reply": "你记住了那种黄——不是泥的黄，是许多地方被冲走之后的黄。"
+            }
+          ]
+        },
+        {
+          "title": "鹳雀楼",
+          "text": "上岸就是蒲州。楼不高，台阶被踩得发亮。王之涣当年站的地方，如今有人在墙上题字，题得歪。",
+          "choices": [
+            {
+              "text": "登楼看日落",
+              "effect": {
+                "shiming": 3,
+                "ti": 1
+              },
+              "reply": "白日贴着山脊下去，黄河在东边拐了个弯。你忽然明白“更上一层楼”不是劝人上进，是劝人站高些看。"
+            },
+            {
+              "text": "替守楼人扫一层灰",
+              "effect": {
+                "shiming": 2,
+                "qian": 2
+              },
+              "reply": "他给了你一碗热水，说楼上风大，别站太久。"
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        "渡河符"
+      ],
+      "flag": "sq_huanghe"
+    },
+    {
+      "id": "shimen",
+      "name": "入岩洞",
+      "trigger": "shimen",
+      "gate": {
+        "ti": 40,
+        "shiming": 20
+      },
+      "gateText": "石门洞要过水帘、钻石缝，体魄不足会在洞里发晕；诗名不足，看不出石上题刻的好。",
+      "color": "#5f7d63",
+      "sound": "pluck",
+      "triggerText": "瓯江在此收窄，两块巨岩相对，像一扇没关严的门。水从门顶落",
+      "chapters": [
+        {
+          "title": "洞口",
+          "text": "瓯江在此收窄，两块巨岩相对，像一扇没关严的门。水从门顶落下，溅成一层薄帘。谢灵运当年就在这里开山居。",
+          "choices": [
+            {
+              "text": "穿水帘而入",
+              "effect": {
+                "ti": 2,
+                "shiming": 1
+              },
+              "reply": "水凉得刺骨，你进去时全身湿透，回头看，帘外天光成了一片白。"
+            },
+            {
+              "text": "在洞外等雨小些",
+              "effect": {
+                "qian": 1,
+                "shiming": 1
+              },
+              "reply": "江上渔船靠岸，船家卖你一碗鱼汤。汤是白的。"
+            }
+          ]
+        },
+        {
+          "title": "石乳",
+          "text": "洞里没有风，却听得见水声在深处走。石乳从顶下垂，一百年长一寸。有人用炭在石上写“到此”，字被水气糊了。",
+          "choices": [
+            {
+              "text": "拓下石上的旧题",
+              "effect": {
+                "shiming": 3
+              },
+              "reply": "纸贴上去，墨扑两遍。揭下来时，字比原来看得清。"
+            },
+            {
+              "text": "摸黑往里再走十步",
+              "effect": {
+                "ti": 3,
+                "shiming": 1
+              },
+              "reply": "十步之后你停住。再往前没有光，也没有声音。"
+            }
+          ]
+        },
+        {
+          "title": "洞后飞瀑",
+          "text": "洞的尽头是一条缝，缝外是瀑布的背面。水在头顶奔，光从水里透进来，整面石壁都在动。",
+          "choices": [
+            {
+              "text": "站在瀑后看光",
+              "effect": {
+                "shiming": 3,
+                "ti": 1
+              },
+              "reply": "你站了很久，出来时耳朵还在响。"
+            },
+            {
+              "text": "接一瓢水带走",
+              "effect": {
+                "ti": 2,
+                "qian": 1
+              },
+              "reply": "水装在葫芦里，一路晃，晃到山下还是凉的。"
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        "石门苔纸"
+      ],
+      "flag": "sq_shimen"
+    },
+    {
+      "id": "taoyuan",
+      "name": "觅桃源",
+      "trigger": "taoyuan",
+      "gate": {
+        "shiming": 30
+      },
+      "gateText": "桃林深处岔路极多，诗名不到「初闻」，看不出哪一条是入山的路。",
+      "color": "#b5767a",
+      "sound": "pluck",
+      "triggerText": "沅水边的桃花开得没有章法，落了一地。有人在树下钓鱼，鱼篓",
+      "chapters": [
+        {
+          "title": "桃林",
+          "text": "沅水边的桃花开得没有章法，落了一地。有人在树下钓鱼，鱼篓是空的，人却不急。",
+          "choices": [
+            {
+              "text": "问他桃源怎么走",
+              "effect": {
+                "shiming": 2
+              },
+              "reply": "他指了指上游，又摇头：“我在这住了三十年，没进去过。”"
+            },
+            {
+              "text": "陪他坐一会儿",
+              "effect": {
+                "ti": 2,
+                "shiming": 1
+              },
+              "reply": "他把鱼竿让给你。你什么也没钓到，走时他送你两个桃子。"
+            }
+          ]
+        },
+        {
+          "title": "洞口",
+          "text": "山壁上有一个洞，刚好一人高。洞口有风出来，带着草木气。你看见地上有很旧的脚印，被苔填满了。",
+          "choices": [
+            {
+              "text": "侧身进洞",
+              "effect": {
+                "ti": 2,
+                "shiming": 2
+              },
+              "reply": "洞里有光，不是天光，像是从石头里透出来的。"
+            },
+            {
+              "text": "在洞口留个记号",
+              "effect": {
+                "shiming": 2
+              },
+              "reply": "你折了一枝桃枝插在石缝。回头看时，桃枝已经发了芽。"
+            }
+          ]
+        },
+        {
+          "title": "村中",
+          "text": "出洞是田。田埂笔直，桑树成行，鸡在墙头。有人邀你吃饭，饭是新的，菜是淡的。他们说不知道外面改了多少年号。",
+          "choices": [
+            {
+              "text": "留下吃一顿饭",
+              "effect": {
+                "ti": 2,
+                "qian": 2
+              },
+              "reply": "饭很香。你问米价，他们说不收钱，收的是人情。"
+            },
+            {
+              "text": "把外面的消息讲给他们听",
+              "effect": {
+                "shiming": 4
+              },
+              "reply": "你讲得很慢。讲到一半，有人起身去喂鸡，回来接着听。"
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        "桃源桃核"
+      ],
+      "flag": "sq_taoyuan"
+    },
+    {
+      "id": "fanshu",
+      "name": "识番书",
+      "trigger": "dunhuang",
+      "gate": {
+        "shiming": 35
+      },
+      "gateText": "番书横写，字随音转。诗名不到「初闻」，看半日也只认得几个笔画。",
+      "color": "#9a6b4f",
+      "sound": "pluck",
+      "triggerText": "胡商的摊上摊着几张旧纸，纸上有横写的字，弯弯曲曲，像沙子",
+      "chapters": [
+        {
+          "title": "市口",
+          "text": "胡商的摊上摊着几张旧纸，纸上有横写的字，弯弯曲曲，像沙子被风梳过。他说这是账，不是经。",
+          "choices": [
+            {
+              "text": "请他念一段",
+              "effect": {
+                "qian": -4,
+                "shiming": 2
+              },
+              "reply": "他念得很快，音节像马蹄。念完指着其中一个词：“这个，是‘家’。”"
+            },
+            {
+              "text": "拿一张纸回去琢磨",
+              "effect": {
+                "qian": -6,
+                "shiming": 1
+              },
+              "reply": "你捏着纸角走开，走了十步才敢展开看。"
+            }
+          ]
+        },
+        {
+          "title": "寺中",
+          "text": "寺后的屋子里堆着旧卷，汉文与番文夹在一起。老僧说这些是路上的人留下的，有人抄经，有人记账，有人只写了一个名字。",
+          "choices": [
+            {
+              "text": "按行对照着读",
+              "effect": {
+                "shiming": 4
+              },
+              "reply": "你对照了半日，认出三个字：日、月、马。"
+            },
+            {
+              "text": "替他整理卷子",
+              "effect": {
+                "ti": 2,
+                "shiming": 2
+              },
+              "reply": "卷子有土腥味。整理到最后一卷，你发现有人用番文写了一句汉诗。"
+            }
+          ]
+        },
+        {
+          "title": "夜读",
+          "text": "灯下再看那几张纸，字忽然不那么生。你试着把音节连起来，连出一句半懂的话，像是有人在很远的地方说他今天走了多少路。",
+          "choices": [
+            {
+              "text": "把番字抄进自己的册子",
+              "effect": {
+                "shiming": 3
+              },
+              "reply": "你抄得很慢。抄完发现，自己记住的不是字，是那条路。"
+            },
+            {
+              "text": "把纸还给胡商",
+              "effect": {
+                "shiming": 2,
+                "qian": 2
+              },
+              "reply": "他愣了一下，笑起来，塞给你一小袋葡萄干。"
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        "番书残卷"
+      ],
+      "flag": "sq_fanshu"
+    },
+    {
+      "id": "jiange",
+      "name": "过剑阁",
+      "trigger": "jiange",
+      "gate": {
+        "ti": 50
+      },
+      "gateText": "剑门关的栈道只剩半尺宽，体魄不到「尚健」，风一大就站不稳。",
+      "color": "#6d6f7a",
+      "sound": "pluck",
+      "triggerText": "两山断崖相对，中间一条缝，关楼就嵌在缝里。守关的兵验过文",
+      "chapters": [
+        {
+          "title": "关楼",
+          "text": "两山断崖相对，中间一条缝，关楼就嵌在缝里。守关的兵验过文书，抬眼看你：“过可以，天黑之前出去。”",
+          "choices": [
+            {
+              "text": "当日过关",
+              "effect": {
+                "ti": 3
+              },
+              "reply": "你接过文书，往关里走。身后的门轴响了一声，很重。"
+            },
+            {
+              "text": "在关下歇一夜",
+              "effect": {
+                "qian": -4,
+                "ti": 2
+              },
+              "reply": "夜里风穿关门，声音像有人在磨刀。"
+            }
+          ]
+        },
+        {
+          "title": "栈道",
+          "text": "栈道钉在崖壁上，木板有些朽了，脚踩上去会响。下面看不见底，只听见水。前面有人背盐，走得很稳。",
+          "choices": [
+            {
+              "text": "跟着背盐人走",
+              "effect": {
+                "ti": 3,
+                "shiming": 2
+              },
+              "reply": "他走三步停一下，你学他。学到后来，脚下就不虚了。"
+            },
+            {
+              "text": "扶壁慢行",
+              "effect": {
+                "ti": 1,
+                "shiming": 2
+              },
+              "reply": "石壁粗粝，掌心被磨得发热。你把每一步都记住。"
+            }
+          ]
+        },
+        {
+          "title": "出关",
+          "text": "关外的天忽然宽了。回头看，那两扇崖壁像合上了一半的门。张载当年在这里刻铭，说此地“一人荷戟，万夫趑趄”。",
+          "choices": [
+            {
+              "text": "在关外读一遍铭文",
+              "effect": {
+                "shiming": 4
+              },
+              "reply": "读到“兴实在德，险亦难恃”，你停了一下。"
+            },
+            {
+              "text": "拾一块关砖带走",
+              "effect": {
+                "ti": 2,
+                "qian": 2
+              },
+              "reply": "砖很沉。你走了很远，才把它从囊里拿出来看。"
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        "剑门关砖"
+      ],
+      "flag": "sq_jiange"
     }
   ]
 }

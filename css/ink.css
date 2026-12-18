@@ -407,6 +407,8 @@ body.feedback-open { overflow:hidden; }
 .inventory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:10px; }
 .inventory-item { min-width:0; display:flex; align-items:center; gap:10px; padding:9px; text-align:left; color:var(--ink); background:color-mix(in srgb,var(--paper) 88%,#fff 12%); border:1px solid var(--rule); border-radius:var(--r); transition:transform .2s,border-color .2s,box-shadow .2s; }
 .inventory-item:hover { transform:translateY(-3px); border-color:var(--item-color); box-shadow:0 8px 20px color-mix(in srgb,var(--item-color) 18%,transparent); }
+.inventory-item { position:relative; }
+.inventory-bonus { position:absolute; top:5px; right:7px; font-size:10px; font-weight:700; letter-spacing:.02em; color:var(--cinnabar); opacity:.9; }
 .inventory-icon { flex:none; width:45px; height:45px; display:grid; place-items:center; color:color-mix(in srgb,var(--item-color) 72%,#2f2922); background:color-mix(in srgb,var(--item-color) 13%,var(--paper)); border-radius:50%; }
 .inventory-icon { overflow:hidden; }
 .inventory-icon .item-svg { width:31px; height:31px; }

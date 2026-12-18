@@ -28,6 +28,9 @@
     el.stQian = U.$('#statQian');
     el.stTi = U.$('#statTi');
     el.stShiming = U.$('#statShiming');
+    el.barTi = U.$('#barTi');
+    el.barQian = U.$('#barQian');
+    el.barShiming = U.$('#barShiming');
     el.whoBtn = U.$('#whoBtn');
     el.whoBtnImg = U.$('#whoBtnImg');
   }
@@ -42,9 +45,13 @@
 
   /* 三项数值的含蓄说法，不直接给数字 */
   var TIERS = {
-    ti: [[20, '虚弱'], [40, '单薄'], [65, '尚健'], [85, '强健'], [101, '龙虎']],
-    qian: [[40, '拮据'], [90, '清贫'], [140, '宽裕'], [180, '富足'], [201, '豪奢']],
-    shiming: [[15, '无名'], [35, '初闻'], [55, '渐起'], [75, '远播'], [101, '天下']]
+    ti: [[15, '虚弱'], [35, '单薄'], [60, '尚健'], [85, '强健'], [105, '龙虎'], [121, '绝顶']],
+    qian: [[30, '拮据'], [70, '清贫'], [110, '宽裕'], [160, '富足'], [200, '豪奢'], [241, '巨富']],
+    shiming: [[10, '无名'], [30, '初闻'], [55, '渐起'], [80, '远播'], [100, '天下'], [121, '诗圣']]
+  };
+  var STAT_MAX = { ti: 120, qian: 240, shiming: 120 };
+  B.statRatio = function (stats, key) {
+    return Math.max(0, Math.min(1, (stats[key] || 0) / STAT_MAX[key]));
   };
   B.statTiers = function (stats) {
     var out = {};
@@ -69,6 +76,10 @@
     el.stTi.textContent = tiers.ti;
     el.stQian.textContent = tiers.qian;
     el.stShiming.textContent = tiers.shiming;
+    var bars = { ti: el.barTi, qian: el.barQian, shiming: el.barShiming };
+    Object.keys(bars).forEach(function (k) {
+      if (bars[k]) bars[k].style.width = (B.statRatio(st.stats, k) * 100).toFixed(1) + '%';
+    });
     el.stTi.parentNode.title = '体魄 · 筋骨与气力（' + tiers.ti + '）';
     el.stQian.parentNode.title = '财力 · 盘缠与家底（' + tiers.qian + '）';
     el.stShiming.parentNode.title = '诗名 · 声名与人望（' + tiers.shiming + '）';
