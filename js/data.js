@@ -6,6 +6,7 @@
     volume1: 'data/chapters/volume1.json',
     volume2: 'data/chapters/volume2.json',
     volume3: 'data/chapters/volume3.json',
+    volume4: 'data/chapters/volume4.json',
     finale: 'data/chapters/finale.json',
     branches: 'data/branches/branches.json',
     endings: 'data/endings/endings.json',
@@ -67,7 +68,7 @@
       var raw = {};
       list.forEach(function (item) { raw[item.k] = item.json; });
 
-      ['volume1', 'volume2', 'volume3', 'finale'].forEach(function (v) {
+      ['volume1', 'volume2', 'volume3', 'volume4', 'finale'].forEach(function (v) {
         (raw[v].chapters || []).forEach(function (ch) {
           D.chapters.push(ch);
           D.chapterOrder.push(ch.id);

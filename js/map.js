@@ -13,39 +13,47 @@
     anxi: [247, 158],
     dunhuang: [580, 221],
     liangzhou: [782, 293],
-    qinzhou: [884, 413],
-    changan: [973, 422],
-    huashan: [1010, 405],
-    huanghe: [1046, 376],
-    luoyang: [1069, 412],
-    taiyuan: [1010, 307],
+    qinzhou: [842, 406],
+    changan: [926, 407],
+    huashan: [1010, 397],
+    huanghe: [1063, 312],
+    luoyang: [1095, 396],
+    taiyuan: [978, 307],
     youzhou: [1240, 218],
-    liangsong: [1157, 419],
-    liangshan: [1170, 372],
-    rencheng: [1185, 407],
-    taishan: [1197, 357],
-    sizhou: [1198, 432],
-    yangzhou: [1261, 486],
-    jinling: [1244, 497],
-    xuancheng: [1243, 533],
-    dangtu: [1236, 512],
-    hangzhou: [1250, 570],
-    shimen: [1272, 636],
-    lushan: [1167, 577],
-    jiangxia: [1120, 544],
-    yueyang: [1088, 583],
-    taoyuan: [1022, 608],
-    xiangjiang: [1083, 618],
-    kuizhou: [988, 530],
-    chengdu: [839, 545],
-    jiangyou: [857, 506],
-    jiange: [818, 488],
-    jingmen: [1062, 530],
-    anlu: [1103, 522],
-    yuezhong: [1293, 563]
+    liangsong: [1121, 479],
+    liangshan: [1149, 310],
+    rencheng: [1180, 395],
+    taishan: [1234, 310],
+    sizhou: [1265, 395],
+    yangzhou: [1370, 480],
+    jinling: [1202, 481],
+    xuancheng: [1215, 650],
+    dangtu: [1287, 480],
+    hangzhou: [1287, 566],
+    shimen: [1300, 651],
+    lushan: [1204, 565],
+    jiangxia: [1120, 565],
+    yueyang: [1128, 651],
+    taoyuan: [950, 612],
+    xiangjiang: [1043, 652],
+    kuizhou: [949, 526],
+    chengdu: [839, 577],
+    jiangyou: [864, 492],
+    jiange: [779, 492],
+    jingmen: [1036, 567],
+    anlu: [1036, 482],
+    yuezhong: [1372, 566]
   };
 
-  var MAP_LABEL = { jiangyou: '江油', rencheng: '任城' };
+  var MAP_LABEL = {
+    suye: '碎叶', jiangyou: '江油', jingmen: '峡州', anlu: '安陆', changan: '长安',
+    luoyang: '洛阳', liangsong: '汴宋', taishan: '泰山', yangzhou: '扬州', jinling: '金陵',
+    xuancheng: '宣城', dangtu: '当涂', lushan: '庐山', jiangxia: '江夏', yueyang: '岳阳',
+    kuizhou: '夔州', chengdu: '益州', qinzhou: '秦州', yuezhong: '越中', xiangjiang: '潭州',
+    dunhuang: '沙州', liangshan: '梁山', huashan: '华山', huanghe: '风陵', shimen: '石门',
+    taoyuan: '桃源', jiange: '剑阁', sizhou: '泗州', anxi: '安西', liangzhou: '凉州',
+    taiyuan: '太原', youzhou: '幽州', hangzhou: '杭州', rencheng: '任城'
+  };
 
   function placeById(id) { return Data.place(id); }
   function isVisited(id) { return State.get().places.indexOf(id) >= 0; }
@@ -131,8 +139,8 @@
       side.innerHTML = '<h3>土地公 · 阿土</h3>' +
         '<p class="ms-sub">拄杖，背罗盘，爱喝一口，怕李白劝酒。</p>' +
         '<p>「啪——嚏！」白胡子老头从土里冒出来，先是一张舆图拍在你面前，' +
-        '「图上红点，点一个，老朽就从那地方钻出来给你讲。没亮的地方，得自己走过去。」</p>' +
-        '<p class="hint">已行 ' + State.get().places.length + ' / ' + Data.places.length + ' 处。点图上红点，听古今地名。</p>' +
+        '「图上朱印，点一个，老朽就从那地方钻出来给你讲。印色淡的，得自己走过去。」</p>' +
+        '<p class="hint">已行 ' + State.get().places.length + ' / ' + Data.places.length + ' 处。点图上朱印，听古今地名。</p>' +
         '<div class="ms-actions">' +
         '  <button class="btn ghost small" id="sideGame">舆图考校</button>' +
         '  <button class="btn ghost small" id="sideTalk">唠两句</button>' +
@@ -164,7 +172,7 @@
       '<button class="btn ghost small" data-go="' + p.id + '">走到这里</button>' +
       '<button class="btn ghost small" data-games="1">考校舆图</button>' +
       '</div>' +
-      '<p class="hint" style="margin-top:10px">' + (visited ? '此处已行。' : '此处尚未走到，图上为空心点。') + '</p>';
+      '<p class="hint" style="margin-top:10px">' + (visited ? '此处已行，印色为实。' : '此处尚未走到，印色为淡。') + '</p>';
 
     U.$$('#mapSide [data-detail]').forEach(function (b) {
       b.addEventListener('click', function () { placeDetail(placeById(b.dataset.detail)); });
@@ -197,17 +205,18 @@
     var style = pinStyle(p.id);
     if (!style) return '';
     var visited = isVisited(p.id);
-    var hasRealm = Data.realmsOfPlace(p.id).length > 0;
-    var hasSidequest = Data.sidequestsOfPlace(p.id).length > 0;
-    var xy = pinXY(p.id);
-    var left = xy[0] / PLATE.w > 0.79;
-    var label = p.tang + ' · 今 ' + p.modern + (hasSidequest ? ' · 有支线' : '');
-    return '<button type="button" class="map-dot' + (visited ? '' : ' upcoming') + (hasRealm ? ' realm' : '') +
-      (hasSidequest ? ' sidequest' : '') + (selected === p.id ? ' sel' : '') + (left ? ' left' : '') +
-      '" data-place="' + p.id + '" style="' + style + '"' +
+    var realms = Data.realmsOfPlace(p.id);
+    var sqs = Data.sidequestsOfPlace(p.id);
+    var label = p.tang + ' · 今 ' + p.modern +
+      (realms.length ? ' · 诗境 ' + realms.length + ' 处' : '') +
+      (sqs.length ? ' · 支线 ' + sqs.length + ' 条' : '');
+    var name = MAP_LABEL[p.id] || p.tang;
+    return '<button type="button" class="map-dot' + (visited ? '' : ' upcoming') +
+      (selected === p.id ? ' sel' : '') + '" data-place="' + p.id + '" style="' + style + '"' +
       ' title="' + U.esc(label) + '" aria-label="' + U.esc(label) + '">' +
-      '<span class="map-dot-core"></span>' +
-      '<span class="map-dot-label">' + U.esc(MAP_LABEL[p.id] || p.tang) + '</span>' +
+      '<span class="map-dot-label">' + name.split('').map(function (c) {
+        return '<i>' + U.esc(c) + '</i>';
+      }).join('') + '</span>' +
       '</button>';
   }
 

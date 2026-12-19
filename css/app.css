@@ -518,45 +518,56 @@ a { color: var(--cinnabar); }
 }
 .map-source a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
 
-/* ── 舆图底图 + 红点 ── */
-.map-plate { position: relative; line-height: 0; min-width: 640px; }
+/* ── 舆图底图 + 朱印 ── */
+@font-face {
+  font-family: "XingjiSealMap";
+  src: url("../assets/fonts/XingjiSealMap.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.map-plate { position: relative; line-height: 0; min-width: 1200px; }
 .map-plate img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .map-dot {
   position: absolute; transform: translate(-50%, -50%);
-  width: 22px; height: 22px; padding: 0; border: 0; background: none;
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--paper) 90%, #fff 10%);
+  border: 2px solid #9C3B30;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(60, 30, 20, .22);
   cursor: pointer; z-index: 3; -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease, color .18s ease;
 }
-.map-dot-core {
-  position: absolute; left: 50%; top: 50%; width: 12px; height: 12px;
-  border-radius: 50%; background: var(--cinnabar, #B5342A);
-  border: 2px solid #FBF5E6; box-shadow: 0 0 0 1px rgba(150, 40, 30, .5), 0 1px 3px rgba(0, 0, 0, .35);
-  transform: translate(-50%, -50%); transition: transform .16s ease, background .16s ease;
+.map-dot::before {
+  content: ''; position: absolute; inset: 3px;
+  border: 1px solid rgba(156, 59, 48, .55);
+  border-radius: 1px; pointer-events: none;
 }
-.map-dot:hover .map-dot-core { transform: translate(-50%, -50%) scale(1.22); }
-.map-dot.upcoming .map-dot-core { background: #FBF5E6; border-color: rgba(181, 52, 42, .85); }
-.map-dot.realm .map-dot-core::after {
-  content: ''; position: absolute; right: -5px; top: -5px; width: 5px; height: 5px;
-  background: #2F6F63; border: 1px solid #FBF5E6;
+.map-dot:hover { transform: translate(-50%, -50%) scale(1.1); z-index: 6; box-shadow: 0 6px 16px rgba(90, 35, 25, .34); }
+.map-dot.upcoming { opacity: .56; }
+.map-dot.upcoming:hover { opacity: .85; }
+.map-dot.sel {
+  background: #9C3B30;
+  box-shadow: 0 0 0 3px rgba(156, 59, 48, .22), 0 6px 18px rgba(90, 35, 25, .3);
 }
-.map-dot.sidequest .map-dot-core::before {
-  content: ''; position: absolute; left: -6px; top: -5px; width: 6px; height: 6px;
-  background: #B8923C; border: 1px solid #FBF5E6; transform: rotate(45deg);
-}
-.map-dot.sidequest .map-dot-core { box-shadow: 0 0 0 2px rgba(184, 146, 60, .35), 0 1px 3px rgba(0, 0, 0, .35); }
-.map-dot.sel .map-dot-core { box-shadow: 0 0 0 5px rgba(181, 52, 42, .2), 0 0 0 1px rgba(150, 40, 30, .6); }
-.map-dot.sel::after {
-  content: ''; position: absolute; inset: -6px; border: 1px dashed rgba(181, 52, 42, .7);
-  border-radius: 50%; animation: mapHalo 2.6s ease-in-out infinite;
-}
+.map-dot.sel::before { border-color: rgba(251, 243, 226, .62); }
 .map-dot-label {
-  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-  white-space: nowrap; font-family: var(--font-serif); font-size: 12px; letter-spacing: .04em;
-  color: #2C231B; background: rgba(250, 244, 230, .92); padding: 1px 5px; border-radius: 2px;
-  opacity: 0; transition: opacity .15s; pointer-events: none; line-height: 1.6;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: "XingjiSealMap", var(--font-kai);
+  font-size: 18px; line-height: 1; letter-spacing: 0;
+  color: #9C3B30; pointer-events: none;
+  -webkit-text-stroke: 1px currentColor;
+  paint-order: stroke fill;
+  transition: color .18s ease;
 }
-.map-dot.left .map-dot-label { left: auto; right: 15px; }
-.map-dot:hover .map-dot-label, .map-dot.sel .map-dot-label { opacity: 1; }
-@keyframes mapHalo { 0%, 100% { opacity: .8; } 50% { opacity: .25; } }
+.map-dot-label i {
+  display: block; font-style: normal;
+  height: 1.02em; line-height: 1.02;
+}
+.map-dot.sel .map-dot-label { color: #FBF3E2; }
 
 /* 地点详解 */
 .place-detail .pd-lead { font-family: var(--font-kai); color: var(--ink-2); margin-bottom: 6px; }
@@ -705,10 +716,10 @@ a { color: var(--cinnabar); }
   .ch-title { font-size: 18px; }
   .story { font-size: 15px; }
   .map-wrap { grid-template-columns: 1fr; }
-  .map-plate { min-width: 0; width: 100%; }
-  .map-svg-box { overflow: hidden; }
-  .map-dot { width: 26px; height: 26px; touch-action: manipulation; }
-  .map-dot-core { width: 10px; height: 10px; }
+  .map-plate { min-width: 1200px; }
+  .map-svg-box { overflow: auto; }
+  .map-dot { width: 42px; height: 42px; touch-action: manipulation; }
+  .map-dot-label { font-size: 16px; }
   .map-side { max-height: 40vh; }
   .toolbar button { padding: 0 6px; }
   .toolbar button span { font-size: 10.5px; }

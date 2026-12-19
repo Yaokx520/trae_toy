@@ -244,17 +244,48 @@
     var branches = Data.branchesOfPage(pg.id);
     branches.forEach(function (b, i) { el.choices.appendChild(branchEl(b, i)); });
 
+    var shownRealm = {};
+    function addRealmChoice(r) {
+      shownRealm[r.id] = true;
+      var done = State.has('realm', r.id);
+      var rb = U.el('button', 'choice', '<span class="c-idx">境</span><span class="c-text">' +
+        (done ? '再入诗境 · ' : '入诗境 · ') + U.esc(r.name) + '</span>' +
+        '<span class="c-cond">' + U.esc(r.type || '诗境') + '</span>');
+      rb.type = 'button';
+      rb.addEventListener('click', function () { global.Realm.enter(r.id); });
+      el.choices.appendChild(rb);
+    }
+
+    var shownSq = {};
+    function addSqChoice(sq) {
+      shownSq[sq.id] = true;
+      var done = State.get().flags[sq.flag];
+      var sb = U.el('button', 'choice', '<span class="c-idx">支</span><span class="c-text">' +
+        (done ? '再入幻境 · ' : '支线 · ') + U.esc(sq.name) + '</span>' +
+        '<span class="c-cond">幻境</span>');
+      sb.type = 'button';
+      sb.addEventListener('click', function () { global.Tools.openSidequest(sq.id); });
+      el.choices.appendChild(sb);
+    }
+
     if (pg.realm) {
       var r = Data.realm(pg.realm);
-      if (r) {
-        var done = State.has('realm', pg.realm);
-        var rb = U.el('button', 'choice', '<span class="c-idx">境</span><span class="c-text">' +
-          (done ? '再入诗境 · ' : '入诗境 · ') + U.esc(r.name) + '</span>' +
-          '<span class="c-cond">' + U.esc(r.type) + '</span>');
-        rb.type = 'button';
-        rb.addEventListener('click', function () { global.Realm.enter(r.id); });
-        el.choices.appendChild(rb);
-      }
+      if (r) addRealmChoice(r);
+    }
+
+    (pg.sidequests || []).forEach(function (sqId) {
+      var sq = Data.sidequest(sqId);
+      if (sq) addSqChoice(sq);
+    });
+
+    /* 末页把本地未走完的诗境与支线一并列出，主线一处不落 */
+    if (pg.next === '#end') {
+      Data.sidequestsOfPlace(ch.place).forEach(function (sq) {
+        if (!shownSq[sq.id]) addSqChoice(sq);
+      });
+      Data.realmsOfPlace(ch.place).forEach(function (rn) {
+        if (!shownRealm[rn.id]) addRealmChoice(rn);
+      });
     }
 
     if (pg.next === '#end' && !branches.length) {
@@ -265,18 +296,6 @@
       endBtn.addEventListener('click', function () { B.chapterEnd(); });
       el.choices.appendChild(endBtn);
     }
-
-    (pg.sidequests || []).forEach(function (sqId) {
-      var sq = Data.sidequest(sqId);
-      if (!sq) return;
-      var done = State.get().flags[sq.flag];
-      var sb = U.el('button', 'choice', '<span class="c-idx">支</span><span class="c-text">' +
-        (done ? '再入幻境 · ' : '支线 · ') + U.esc(sq.name) + '</span>' +
-        '<span class="c-cond">幻境</span>');
-      sb.type = 'button';
-      sb.addEventListener('click', function () { global.Tools.openSidequest(sqId); });
-      el.choices.appendChild(sb);
-    });
 
     el.indicator.textContent = (idx + 1) + ' / ' + (ch.pages || []).length;
     el.pageNoL.textContent = '卷之 ' + (ch.volume || '');

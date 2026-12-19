@@ -581,7 +581,7 @@
       '<div class="ending-stats">' +
       '<span>诗名 · ' + U.esc(tiers.shiming || '') + '</span><span>财力 · ' + U.esc(tiers.qian || '') + '</span>' +
       '<span>体魄 · ' + U.esc(tiers.ti || '') + '</span><span>收集 ' + rate + '%</span>' +
-      '<span>诗章 ' + st.poems.length + '</span><span>支线 ' + Object.keys(st.sidequests).filter(function (k) { return st.sidequests[k].done; }).length + '/6</span>' +
+      '<span>诗章 ' + st.poems.length + '</span><span>支线 ' + Object.keys(st.sidequests).filter(function (k) { return st.sidequests[k].done; }).length + '/' + Data.sidequests.length + '</span>' +
       '</div>' +
       (newly ? '<p class="hint" style="margin-top:14px">结局已收入图鉴。</p>' : '') +
       '<div class="ending-foot">' +
