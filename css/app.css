@@ -156,8 +156,11 @@ a { color: var(--cinnabar); }
   position: absolute; z-index: 1; top: 5%; left: 50%; transform: translateX(-50%);
   margin: 0; white-space: nowrap; pointer-events: none;
   font-family: var(--font-kai); font-size: clamp(38px, 7vw, 96px);
-  letter-spacing: .16em; color: rgba(54, 69, 72, .12);
+  letter-spacing: .16em; color: rgba(54, 69, 72, .34);
 }
+.cover-screen:not(.has-art) .cover-quote {
+  color: rgba(156, 59, 48, .5);
+  text-shadow: 0 1px 0 rgba(255, 252, 244, .7);
 
 /* ── 藏书楼：篇章入口 ── */
 .library-screen {

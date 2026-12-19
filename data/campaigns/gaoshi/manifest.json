@@ -11,7 +11,7 @@
   },
   "coverSub": "宋州的雪，蓟门的雪，蜀州初春的风。半生布衣，一朝封侯，诗里始终留着土。",
   "coverImage": "assets/campaigns/gaoshi-yuyang-cover.jpg",
-  "coverFoot": "高适主线 · 岑参 王昌龄 王之涣 李颀 杜甫 · 十一处诗境",
+  "coverFoot": "高适主线 · 十二章 · 岑参 王昌龄 王之涣 李颀 杜甫 · 十一处诗境",
   "startChapter": "gs1c1",
   "startWho": "gaoshi",
   "introTracks": [
@@ -24,9 +24,9 @@
     "gaoshi"
   ],
   "storageKey": "gaoshi.v1",
-  "tocTip": "渔阳卷 · 高适主线　一 · 宋州少年　二 · 东都交游　三 · 旗亭画壁　四 · 燕歌行　五 · 哥舒幕府　六 · 潼关与蜀州",
+  "tocTip": "一 宋州少年　二 淇上寓居　三 梁园怀古　四 东平留赠　五 东都交游　六 旗亭画壁　七 燕歌行　八 蓟北烟尘　九 凉州夜集　十 哥舒幕府　十一 潼关江淮　十二 彭蜀春早",
   "mapTitle": "渔阳行迹图",
-  "mapTip": "点朱印听老卒讲边事；印色淡者为尚未走到，印色实者为已行之处。本卷列宋州、洛阳、幽州、鄯州、华山、蜀州六地。",
+  "mapTip": "点朱印听老卒讲边事；印色淡者为尚未走到，印色实者为已行之处。本卷列宋州、淇上、梁园、东平、洛阳、幽州、蓟北、凉州、鄯州、华山、江淮、彭州、蜀州十三地。",
   "endingOrder": [
     "GS_SAMPLE"
   ],
@@ -58,6 +58,34 @@
       "shuzhou": [
         860,
         572
+      ],
+      "qishang": [
+        1116,
+        378
+      ],
+      "liangyuan": [
+        1148,
+        428
+      ],
+      "dongping": [
+        1190,
+        368
+      ],
+      "jibei": [
+        1276,
+        164
+      ],
+      "liangzhou": [
+        852,
+        250
+      ],
+      "pengzhou": [
+        822,
+        530
+      ],
+      "jianghuai": [
+        1260,
+        500
       ]
     },
     "labels": {
@@ -66,7 +94,14 @@
       "youzhou": "幽州",
       "shanzhou": "鄯州",
       "huashan": "华山",
-      "shuzhou": "蜀州"
+      "shuzhou": "蜀州",
+      "qishang": "淇上",
+      "liangyuan": "梁园",
+      "dongping": "东平",
+      "jibei": "蓟北",
+      "liangzhou": "凉州",
+      "pengzhou": "彭州",
+      "jianghuai": "江淮"
     },
     "guide": {
       "name": "老卒 · 阿烽",
