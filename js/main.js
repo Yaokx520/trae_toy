@@ -195,6 +195,7 @@
   };
 
   App.toMap = function () {
+    App.mapFrom = (document.body.dataset.screen || 'cover');
     MapView.render();
     App.screen('map');
   };
@@ -302,6 +303,11 @@
     });
 
     U.$('#libraryBtn').addEventListener('click', App.toLibrary);
+    var coverMap = U.$('#coverMapBtn');
+    if (coverMap) coverMap.addEventListener('click', function () {
+      Audio.resume();
+      App.toMap();
+    });
     U.$('#tocLibraryBtn').addEventListener('click', App.toLibrary);
     U.$('#libraryBackBtn').addEventListener('click', App.toCover);
     U.$$('.library-card').forEach(function (card) {

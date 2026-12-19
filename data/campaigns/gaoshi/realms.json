@@ -1,0 +1,55 @@
+{
+  "realms": [
+    {
+      "id": "gs_qiting",
+      "name": "旗亭画壁 · 凉州词",
+      "type": "即景成诗",
+      "place": "luoyang",
+      "art": "assets/paintings/ink-city.svg",
+      "entry": "入席",
+      "scene": "酒楼三层，灯影摇晃。伶人抱琵琶上楼，弦一响，满座都停了筷子。壁上已有两道淡淡的画痕。",
+      "prompt": "歌女启唇，先唱谁的句子？壁上还空着一道。",
+      "music": {
+        "base": "chuntingxue",
+        "cards": {
+          "yue": "jianxiao",
+          "guan": "tiandi",
+          "jiu": "renjian",
+          "ge": "xingcha",
+          "xue": "shanhai",
+          "qi": "yihuayijian",
+          "xian": "chuntingxue",
+          "sai": "ruji"
+        }
+      },
+      "lines": [
+        "黄河远上白云间",
+        "一片孤城万仞山"
+      ],
+      "cards": [
+        { "id": "yue", "name": "月", "text": "秦时的月照到今夜，还是同一轮。", "color": "#c9a84f", "sound": "moon" },
+        { "id": "guan", "name": "关", "text": "关门不开，人就在门外老去。", "color": "#8a7e6d", "sound": "chime" },
+        { "id": "jiu", "name": "酒", "text": "三只杯子碰在一起，谁也没先干。", "color": "#b66a3d", "sound": "wine" },
+        { "id": "ge", "name": "歌", "text": "歌女唱到「人未还」，楼上静了一瞬。", "color": "#ba8291", "sound": "pluck" },
+        { "id": "xue", "name": "雪", "text": "窗外没有雪，诗里却下了一场。", "color": "#a8b5b4", "sound": "goose" },
+        { "id": "qi", "name": "旗", "text": "酒旗贴在柱上，风一停，它就垂下来。", "color": "#b08a4b", "sound": "boat" },
+        { "id": "xian", "name": "弦", "text": "一根弦断了，余音还在梁上。", "color": "#9c8f7a", "sound": "pluck" },
+        { "id": "sai", "name": "塞", "text": "他们都没去过玉门关，却都写得出那里的风。", "color": "#527f78", "sound": "sword" }
+      ],
+      "dialogue": [
+        { "who": "王昌龄", "say": "唱了两道，都是我的。高三十五，你还不画？" },
+        { "who": "高适", "say": "我的诗在宋州，唱到这里要绕路。" },
+        { "who": "王之涣", "say": "绕路也是路。等最后一支。" },
+        { "who": "歌女", "say": "……羌笛何须怨杨柳，春风不度玉门关。" },
+        { "who": "王之涣", "say": "这一道，画在这里。" }
+      ],
+      "reward": {
+        "poem": "gs_liangzhou",
+        "soul": "旗亭诗魂",
+        "stats": { "shiming": 6 }
+      },
+      "failText": "只捉住「春风」二字，玉门关便远得没了边，境就散了。不扣分，改日再来。",
+      "echo": "二次入：歌女认得你，先唱了《凉州词》，才问：「这回画哪一道？」"
+    }
+  ]
+}

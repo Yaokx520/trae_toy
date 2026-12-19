@@ -256,7 +256,9 @@
 
   M.init = function () {
     U.$('#mapBackBtn').addEventListener('click', function () {
-      if (State.get().pageId) global.App.screen('game');
+      var from = global.App.mapFrom;
+      if (from === 'cover') global.App.toCover();
+      else if (from === 'game' || State.get().pageId) global.App.screen('game');
       else global.App.toToc();
     });
     var gameBtn = U.$('#mapGameBtn');

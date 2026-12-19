@@ -7,8 +7,8 @@
 <title>杜少陵与李太白的奇妙历险记</title>
 <link rel="icon" href="assets/ui/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/XingjiSealMap.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=19">
-<link rel="stylesheet" href="css/ink.css?v=19">
+<link rel="stylesheet" href="css/app.css?v=20">
+<link rel="stylesheet" href="css/ink.css?v=20">
 </head>
 <body data-screen="cover">
 
@@ -30,8 +30,9 @@
     <div class="cover-actions">
       <button class="btn primary big" id="startBtn">展 卷</button>
       <button class="btn ghost big" id="continueBtn" hidden>续 读</button>
+      <button class="btn ghost big" id="coverMapBtn">舆 图</button>
       <button class="btn ghost big" id="creditBtn">版权与考据</button>
-      <button class="btn ghost big" id="libraryBtn">藏书楼 · 选篇</button>
+      <button class="btn ghost big" id="libraryBtn">启程 · 选篇</button>
     </div>
     <p class="cover-foot" id="coverFoot">诗篇为公版原文 · 人物与美术原创 · 传说标注「相传」</p>
   </div>
@@ -40,7 +41,7 @@
 <!-- ── 藏书楼：选篇 ── -->
 <section class="screen library-screen" id="libraryScreen" hidden>
   <header class="library-head">
-    <div><p class="origin-kicker">藏 书 楼</p><h2>择一卷，入一生</h2></div>
+    <div><p class="origin-kicker">启 程</p><h2>择一卷，入一生</h2></div>
     <button class="btn ghost small" id="libraryBackBtn">返回当前篇</button>
   </header>
   <div class="library-grid">
@@ -54,7 +55,7 @@
     </button>
     <button class="library-card gaoshi" type="button" data-campaign="gaoshi">
       <span class="library-art"><img src="assets/campaigns/gaoshi-yuyang-cover.jpg" alt="燕山长城雪原，紫袍诗人远望，骑兵与烽燧"></span>
-      <span class="library-copy"><b>渔阳篇 · 四章样卷</b><strong>渔阳鞞鼓动地来</strong><small>宋州少年 · 旗亭画壁 · 燕歌行 · 潼关与蜀州</small><i>莫愁前路无知己</i><em>进入此卷 →</em></span>
+      <span class="library-copy"><b>渔阳篇 · 六章样卷</b><strong>渔阳鞞鼓动地来</strong><small>宋州少年 · 东都交游 · 旗亭画壁 · 燕歌行 · 哥舒幕府 · 潼关与蜀州</small><i>莫愁前路无知己</i><em>进入此卷 →</em></span>
     </button>
   </div>
   <p class="library-note">两篇各自展卷、各自书签；诗章、人物与结局互不相混。</p>
@@ -193,17 +194,17 @@
 <div class="toast-root" id="toastRoot"></div>
 <div class="book-loading" id="bootScreen"><span class="seal-spin"></span><p>正在展卷…</p></div>
 
-<script src="js/ui.js?v=19"></script>
-<script src="js/audio.js?v=19"></script>
-<script src="js/feedback.js?v=19"></script>
-<script src="js/data.js?v=19"></script>
-<script src="js/state.js?v=19"></script>
-<script src="js/dialogue.js?v=19"></script>
-<script src="js/realm.js?v=19"></script>
-<script src="js/book.js?v=19"></script>
-<script src="js/map.js?v=19"></script>
-<script src="js/games.js?v=19"></script>
-<script src="js/tools.js?v=19"></script>
-<script src="js/main.js?v=19"></script>
+<script src="js/ui.js?v=20"></script>
+<script src="js/audio.js?v=20"></script>
+<script src="js/feedback.js?v=20"></script>
+<script src="js/data.js?v=20"></script>
+<script src="js/state.js?v=20"></script>
+<script src="js/dialogue.js?v=20"></script>
+<script src="js/realm.js?v=20"></script>
+<script src="js/book.js?v=20"></script>
+<script src="js/map.js?v=20"></script>
+<script src="js/games.js?v=20"></script>
+<script src="js/tools.js?v=20"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>
