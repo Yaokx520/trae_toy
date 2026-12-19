@@ -13,7 +13,7 @@
   "storageKey": "gaoshi.v1",
   "tocTip": "渔阳卷 · 高适主线　一 · 宋州少年　二 · 东都交游　三 · 旗亭画壁　四 · 燕歌行　五 · 哥舒幕府　六 · 潼关与蜀州",
   "mapTitle": "渔阳行迹图",
-  "mapTip": "点朱印听老卒讲边事；印色淡者为尚未走到，印色实者为已行之处。本卷列宋州、洛阳、幽州、鄯州、潼关、蜀州六地。",
+  "mapTip": "点朱印听老卒讲边事；印色淡者为尚未走到，印色实者为已行之处。本卷列宋州、洛阳、幽州、鄯州、华山、蜀州六地。",
   "endingOrder": ["GS_SAMPLE"],
   "map": {
     "src": "assets/map/anshi-map.jpg",
@@ -24,10 +24,10 @@
       "luoyang": [1069, 412],
       "youzhou": [1240, 218],
       "shanzhou": [802, 316],
-      "tongguan": [996, 430],
+      "huashan": [1008, 408],
       "shuzhou": [860, 572]
     },
-    "labels": { "songzhou": "宋州", "luoyang": "洛阳", "youzhou": "幽州", "shanzhou": "鄯州", "tongguan": "潼关", "shuzhou": "蜀州" },
+    "labels": { "songzhou": "宋州", "luoyang": "洛阳", "youzhou": "幽州", "shanzhou": "鄯州", "huashan": "华山", "shuzhou": "蜀州" },
     "guide": {
       "name": "老卒 · 阿烽",
       "sub": "守过蓟门，退过潼关，如今替书卷看门。",

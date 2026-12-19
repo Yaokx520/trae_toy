@@ -591,6 +591,7 @@
       '</div></div></div>';
     ov.hidden = false;
     Audio.play('chime');
+    if (Data.campaign && Data.campaign.endingMusic) Audio.startMusic({ base: Data.campaign.endingMusic });
     U.$('#endGallery').addEventListener('click', function () { ov.hidden = true; T.endings(); });
     U.$('#endToc').addEventListener('click', function () { ov.hidden = true; global.App.toToc(); });
     U.$('#endStay').addEventListener('click', function () { ov.hidden = true; });

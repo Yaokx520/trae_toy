@@ -15,7 +15,8 @@
   "tocTip": "卷一 · 千里唱和（样章）　第一章 · 京华同年　第二章 · 江州夜雨　第三章 · 杭州冬雪",
   "mapTitle": "元白行迹图",
   "mapTip": "点朱印听守卷人讲古；印色淡者为尚未走到，印色实者为已行之处。样章暂列长安、江州、杭州三地。",
-  "introTracks": ["chuntingxue", "ruji", "zaomeng"],
+  "introTracks": ["cangshang"],
+  "endingMusic": "cangshang",
   "endingOrder": ["YB_SAMPLE"],
   "map": {
     "src": "assets/map/tang-map-yuanbai.jpg",
