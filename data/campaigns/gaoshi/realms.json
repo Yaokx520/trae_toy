@@ -27,29 +27,1214 @@
         "一片孤城万仞山"
       ],
       "cards": [
-        { "id": "yue", "name": "月", "text": "秦时的月照到今夜，还是同一轮。", "color": "#c9a84f", "sound": "moon" },
-        { "id": "guan", "name": "关", "text": "关门不开，人就在门外老去。", "color": "#8a7e6d", "sound": "chime" },
-        { "id": "jiu", "name": "酒", "text": "三只杯子碰在一起，谁也没先干。", "color": "#b66a3d", "sound": "wine" },
-        { "id": "ge", "name": "歌", "text": "歌女唱到「人未还」，楼上静了一瞬。", "color": "#ba8291", "sound": "pluck" },
-        { "id": "xue", "name": "雪", "text": "窗外没有雪，诗里却下了一场。", "color": "#a8b5b4", "sound": "goose" },
-        { "id": "qi", "name": "旗", "text": "酒旗贴在柱上，风一停，它就垂下来。", "color": "#b08a4b", "sound": "boat" },
-        { "id": "xian", "name": "弦", "text": "一根弦断了，余音还在梁上。", "color": "#9c8f7a", "sound": "pluck" },
-        { "id": "sai", "name": "塞", "text": "他们都没去过玉门关，却都写得出那里的风。", "color": "#527f78", "sound": "sword" }
+        {
+          "id": "yue",
+          "name": "月",
+          "text": "秦时的月照到今夜，还是同一轮。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "guan",
+          "name": "关",
+          "text": "关门不开，人就在门外老去。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "jiu",
+          "name": "酒",
+          "text": "三只杯子碰在一起，谁也没先干。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "ge",
+          "name": "歌",
+          "text": "歌女唱到「人未还」，楼上静了一瞬。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "xue",
+          "name": "雪",
+          "text": "窗外没有雪，诗里却下了一场。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "qi",
+          "name": "旗",
+          "text": "酒旗贴在柱上，风一停，它就垂下来。",
+          "color": "#b08a4b",
+          "sound": "boat"
+        },
+        {
+          "id": "xian",
+          "name": "弦",
+          "text": "一根弦断了，余音还在梁上。",
+          "color": "#9c8f7a",
+          "sound": "pluck"
+        },
+        {
+          "id": "sai",
+          "name": "塞",
+          "text": "他们都没去过玉门关，却都写得出那里的风。",
+          "color": "#527f78",
+          "sound": "sword"
+        }
       ],
       "dialogue": [
-        { "who": "王昌龄", "say": "唱了两道，都是我的。高三十五，你还不画？" },
-        { "who": "高适", "say": "我的诗在宋州，唱到这里要绕路。" },
-        { "who": "王之涣", "say": "绕路也是路。等最后一支。" },
-        { "who": "歌女", "say": "……羌笛何须怨杨柳，春风不度玉门关。" },
-        { "who": "王之涣", "say": "这一道，画在这里。" }
+        {
+          "who": "王昌龄",
+          "say": "唱了两道，都是我的。高三十五，你还不画？"
+        },
+        {
+          "who": "高适",
+          "say": "我的诗在宋州，唱到这里要绕路。"
+        },
+        {
+          "who": "王之涣",
+          "say": "绕路也是路。等最后一支。"
+        },
+        {
+          "who": "歌女",
+          "say": "……羌笛何须怨杨柳，春风不度玉门关。"
+        },
+        {
+          "who": "王之涣",
+          "say": "这一道，画在这里。"
+        }
       ],
       "reward": {
         "poem": "gs_liangzhou",
         "soul": "旗亭诗魂",
-        "stats": { "shiming": 6 }
+        "stats": {
+          "shiming": 6
+        }
       },
       "failText": "只捉住「春风」二字，玉门关便远得没了边，境就散了。不扣分，改日再来。",
       "echo": "二次入：歌女认得你，先唱了《凉州词》，才问：「这回画哪一道？」"
+    },
+    {
+      "id": "gs_r_biedongda",
+      "name": "宋州雪野 · 别董大",
+      "type": "以送别入诗",
+      "place": "songzhou",
+      "art": "assets/paintings/ink-snow.svg",
+      "entry": "送别",
+      "scene": "睢阳城外，黄云压野，北风吹雁。董庭兰抱琴上路，高适送至岔口，雪落在两人的肩上。",
+      "prompt": "前路无知己？先取哪一物宽他？",
+      "music": {
+        "base": "jianxiao",
+        "cards": {
+          "yun": "jianxiao",
+          "yan": "jianxiao",
+          "qin": "jianxiao",
+          "jiu": "jianxiao",
+          "xue": "jianxiao",
+          "lu": "jianxiao",
+          "jian": "jianxiao",
+          "tian": "jianxiao"
+        }
+      },
+      "lines": [
+        "千里黄云白日曛",
+        "北风吹雁雪纷纷"
+      ],
+      "cards": [
+        {
+          "id": "yun",
+          "name": "云",
+          "text": "黄云千里，日色发昏。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "yan",
+          "name": "雁",
+          "text": "雁叫一声，雪更密。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "qin",
+          "name": "琴",
+          "text": "董大的琴囊，用旧布包着。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "jiu",
+          "name": "酒",
+          "text": "一杯薄酒，送行不送愁。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "xue",
+          "name": "雪",
+          "text": "雪落无声，路上有痕。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "lu",
+          "name": "路",
+          "text": "前路虽远，处处有人识君。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "jian",
+          "name": "剑",
+          "text": "高适按剑，没有说一句软话。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "tian",
+          "name": "天",
+          "text": "天下谁人不识君。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "董庭兰",
+          "say": "此去不知何处容身。"
+        },
+        {
+          "who": "高适",
+          "say": "你的琴到哪里，哪里就是席。"
+        },
+        {
+          "who": "高适",
+          "say": "莫愁前路无知己。"
+        },
+        {
+          "who": "高适",
+          "say": "天下谁人不识君。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_biedongda",
+        "soul": "雪野诗魂",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：岔口雪深，董大的琴声从远处回来。"
+    },
+    {
+      "id": "gs_r_gucongjun",
+      "name": "交河饮马 · 古从军行",
+      "type": "借汉写唐",
+      "place": "songzhou",
+      "art": "assets/paintings/ink-mountain.svg",
+      "entry": "论边",
+      "scene": "宋州书斋，李颀摊开一幅旧边图。白日烽火，黄昏饮马，图角写着「蒲桃入汉家」。",
+      "prompt": "年年战骨，空见蒲桃。先问哪一笔？",
+      "music": {
+        "base": "ruji",
+        "cards": {
+          "feng": "ruji",
+          "ma": "ruji",
+          "gu": "ruji",
+          "tao": "ruji",
+          "he": "ruji",
+          "hun": "ruji",
+          "bi": "ruji",
+          "sha": "ruji"
+        }
+      },
+      "lines": [
+        "白日登山望烽火",
+        "黄昏饮马傍交河"
+      ],
+      "cards": [
+        {
+          "id": "feng",
+          "name": "烽",
+          "text": "烽火台一座接一座。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "ma",
+          "name": "马",
+          "text": "交河饮马，水冷刺骨。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "gu",
+          "name": "骨",
+          "text": "战骨埋在荒外，无人收。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "tao",
+          "name": "萄",
+          "text": "蒲桃入汉家，车马络绎不绝。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "he",
+          "name": "河",
+          "text": "交河水浅，照见甲光。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "hun",
+          "name": "昏",
+          "text": "黄昏一到，营门紧闭。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "bi",
+          "name": "笔",
+          "text": "李颀落笔，不写凯歌。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "sha",
+          "name": "沙",
+          "text": "风沙打纸，字都发涩。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "李颀",
+          "say": "人人写战胜，我写战骨。"
+        },
+        {
+          "who": "高适",
+          "say": "这句要留着。"
+        },
+        {
+          "who": "李颀",
+          "say": "空见蒲桃入汉家。"
+        },
+        {
+          "who": "高适",
+          "say": "记住这四个字，再去燕赵。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_gucongjun",
+        "soul": "交河诗魂",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：旧边图还在，图角的「蒲桃」被人圈了一道。"
+    },
+    {
+      "id": "gs_r_chusai",
+      "name": "明月汉关 · 出塞",
+      "type": "以古压今",
+      "place": "luoyang",
+      "art": "assets/paintings/ink-moon.svg",
+      "entry": "候曲",
+      "scene": "旗亭未散，王昌龄指壁上第一道画痕。秦月汉关，万里长征，他说的不是前朝，是此刻。",
+      "prompt": "明月还是那轮明月。先取哪一象？",
+      "music": {
+        "base": "jiangshanxue",
+        "cards": {
+          "yue": "jiangshanxue",
+          "guan": "jiangshanxue",
+          "zheng": "jiangshanxue",
+          "long": "jiangshanxue",
+          "yin": "jiangshanxue",
+          "bi": "jiangshanxue",
+          "jiu": "jiangshanxue",
+          "sheng": "jiangshanxue"
+        }
+      },
+      "lines": [
+        "秦时明月汉时关",
+        "万里长征人未还"
+      ],
+      "cards": [
+        {
+          "id": "yue",
+          "name": "月",
+          "text": "秦时的月，今夜仍照。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "guan",
+          "name": "关",
+          "text": "汉时的关，门轴早换了。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "zheng",
+          "name": "征",
+          "text": "万里长征，人还未还。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "long",
+          "name": "龙",
+          "text": "龙城飞将，只在一想。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "yin",
+          "name": "阴",
+          "text": "阴山在北，胡马难渡。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "bi",
+          "name": "壁",
+          "text": "壁上一道痕，记一首。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "jiu",
+          "name": "酒",
+          "text": "酒凉了，话还热。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "sheng",
+          "name": "声",
+          "text": "歌声压过更鼓。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "王昌龄",
+          "say": "这一首，不用雕饰。"
+        },
+        {
+          "who": "高适",
+          "say": "四句能压多久？"
+        },
+        {
+          "who": "王昌龄",
+          "say": "压到关不在为止。"
+        },
+        {
+          "who": "王昌龄",
+          "say": "不教胡马度阴山。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_chusai",
+        "soul": "汉关诗魂",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：壁上第一道痕最深，像被反复描过。"
+    },
+    {
+      "id": "gs_r_yingzhou",
+      "name": "营州少年 · 营州歌",
+      "type": "即景写人",
+      "place": "youzhou",
+      "art": "assets/paintings/ink-city.svg",
+      "entry": "观猎",
+      "scene": "营州城下，猎骑成群。狐裘蒙茸，少年呼鹰，胡儿十岁就敢控马。高适勒住缰，看了很久。",
+      "prompt": "边地的豪健，先写哪一处？",
+      "music": {
+        "base": "jianxiao",
+        "cards": {
+          "qiu": "jianxiao",
+          "lie": "jianxiao",
+          "ying": "jianxiao",
+          "ma": "jianxiao",
+          "jiu": "jianxiao",
+          "yuan": "jianxiao",
+          "cheng": "jianxiao",
+          "gao": "jianxiao"
+        }
+      },
+      "lines": [
+        "营州少年厌原野",
+        "胡儿十岁能骑马"
+      ],
+      "cards": [
+        {
+          "id": "qiu",
+          "name": "裘",
+          "text": "狐裘蒙茸，雪不粘身。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "lie",
+          "name": "猎",
+          "text": "猎骑一出，城下尘起。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "ying",
+          "name": "鹰",
+          "text": "鹰立在臂上，不肯落。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "ma",
+          "name": "马",
+          "text": "十岁胡儿，控马如大人。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "jiu",
+          "name": "酒",
+          "text": "虏酒千钟，不醉也豪。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "yuan",
+          "name": "原",
+          "text": "原野太平，少年爱它。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "cheng",
+          "name": "城",
+          "text": "城下有人叫阵，也有人叫好。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "gao",
+          "name": "高",
+          "text": "高适在马上记下这一笔。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "高适",
+          "say": "这里的少年，先生在马背上。"
+        },
+        {
+          "who": "老卒",
+          "say": "会骑马，不等于不怕死。"
+        },
+        {
+          "who": "高适",
+          "say": "所以更要写他们活的样子。"
+        },
+        {
+          "who": "高适",
+          "say": "胡儿十岁能骑马。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_yingzhou",
+        "soul": "营州诗魂",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：猎骑又出，少年冲你扬了扬鞭。"
+    },
+    {
+      "id": "gs_r_yange",
+      "name": "蓟门军前 · 燕歌行",
+      "type": "军中实录",
+      "place": "youzhou",
+      "art": "assets/paintings/ink-mountain.svg",
+      "entry": "观军",
+      "scene": "蓟门军前，山川萧条。前军苦战，后帐歌舞。高适立在营门外，听见两种声音同时传来。",
+      "prompt": "半死生与犹歌舞，先记哪一边？",
+      "music": {
+        "base": "rongyao",
+        "cards": {
+          "zhan": "rongyao",
+          "zhang": "rongyao",
+          "qi": "rongyao",
+          "dao": "rongyao",
+          "ge": "rongyao",
+          "xun": "rongyao",
+          "feng": "rongyao",
+          "bi": "rongyao"
+        }
+      },
+      "lines": [
+        "战士军前半死生",
+        "美人帐下犹歌舞"
+      ],
+      "cards": [
+        {
+          "id": "zhan",
+          "name": "战",
+          "text": "阵前白刃，血纷纷。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "zhang",
+          "name": "帐",
+          "text": "帐里歌舞，不曾停。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "qi",
+          "name": "旗",
+          "text": "大旗倒了，又被人扶起。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "dao",
+          "name": "刀",
+          "text": "刀口卷了，人还在。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "ge",
+          "name": "歌",
+          "text": "歌声越软，营外越冷。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "xun",
+          "name": "勋",
+          "text": "死节从来岂顾勋。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "feng",
+          "name": "风",
+          "text": "风雨夹着胡骑来。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "bi",
+          "name": "笔",
+          "text": "这一笔，要写得直。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "高适",
+          "say": "将军知道外面在死人么？"
+        },
+        {
+          "who": "老卒",
+          "say": "知道，帐里也听得见。"
+        },
+        {
+          "who": "高适",
+          "say": "那就让天下都听见。"
+        },
+        {
+          "who": "高适",
+          "say": "战士军前半死生。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_yange",
+        "soul": "蓟门诗魂",
+        "stats": {
+          "shiming": 8
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：营门依旧，帐里的歌声低了一些。"
+    },
+    {
+      "id": "gs_r_baixue",
+      "name": "轮台飞雪 · 白雪歌",
+      "type": "苦寒生花",
+      "place": "youzhou",
+      "art": "assets/paintings/ink-snow.svg",
+      "entry": "听雪",
+      "scene": "岑参自安西寄来新诗。北风卷地，八月飞雪，他偏说千树万树梨花开。高适在灯下读了两遍。",
+      "prompt": "把雪写成花，先取哪一笔？",
+      "music": {
+        "base": "jiangshanxue",
+        "cards": {
+          "cao": "jiangshanxue",
+          "xue": "jiangshanxue",
+          "li": "jiangshanxue",
+          "lun": "jiangshanxue",
+          "ma": "jiangshanxue",
+          "deng": "jiangshanxue",
+          "feng": "jiangshanxue",
+          "yin": "jiangshanxue"
+        }
+      },
+      "lines": [
+        "北风卷地白草折",
+        "忽如一夜春风来"
+      ],
+      "cards": [
+        {
+          "id": "cao",
+          "name": "草",
+          "text": "白草折了，根还抓着沙。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "xue",
+          "name": "雪",
+          "text": "胡天八月，雪来得早。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "li",
+          "name": "梨",
+          "text": "一夜春风，千树梨花。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "lun",
+          "name": "轮",
+          "text": "轮台东门，送君一去。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "ma",
+          "name": "马",
+          "text": "雪上空留马行处。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "deng",
+          "name": "灯",
+          "text": "灯下读诗，纸上有寒气。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "feng",
+          "name": "风",
+          "text": "北风卷地，诗却回暖。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "yin",
+          "name": "饮",
+          "text": "中军置酒，饮归客。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "高适",
+          "say": "岑参这小子，把冷写成暖。"
+        },
+        {
+          "who": "老卒",
+          "say": "那边真有这么冷？"
+        },
+        {
+          "who": "高适",
+          "say": "比这更冷，也真有梨花。"
+        },
+        {
+          "who": "高适",
+          "say": "雪上空留马行处。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_baixue",
+        "soul": "梨花诗魂",
+        "stats": {
+          "shiming": 8
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：灯花爆了一声，诗里的雪又下了一遍。"
+    },
+    {
+      "id": "gs_r_houchusai",
+      "name": "河阳大旗 · 后出塞",
+      "type": "以诗测祸",
+      "place": "youzhou",
+      "art": "assets/paintings/ink-mountain.svg",
+      "entry": "读杜",
+      "scene": "杜甫自洛阳寄来《出塞》数章。朝进东门，暮上河阳，落日照大旗，马鸣风萧萧。",
+      "prompt": "将骄益愁思。先读哪一句？",
+      "music": {
+        "base": "ruji",
+        "cards": {
+          "men": "ruji",
+          "qiao": "ruji",
+          "qi": "ruji",
+          "ma": "ruji",
+          "jiang": "ruji",
+          "zi": "ruji",
+          "chou": "ruji",
+          "bi": "ruji"
+        }
+      },
+      "lines": [
+        "落日照大旗",
+        "马鸣风萧萧"
+      ],
+      "cards": [
+        {
+          "id": "men",
+          "name": "门",
+          "text": "东门营，朝进暮出。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "qiao",
+          "name": "桥",
+          "text": "河阳桥上，人马不绝。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "qi",
+          "name": "旗",
+          "text": "大旗被落日烧红。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "ma",
+          "name": "马",
+          "text": "马鸣在风里，声很长。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "jiang",
+          "name": "将",
+          "text": "将骄，士卒便愁。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "zi",
+          "name": "子",
+          "text": "我本良家子，出师多门。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "chou",
+          "name": "愁",
+          "text": "愁思不是怕死，是看不见归处。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "bi",
+          "name": "笔",
+          "text": "杜甫的笔，比探报先到。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "高适",
+          "say": "子美没来过幽州。"
+        },
+        {
+          "who": "老卒",
+          "say": "他怎么写得像守过？"
+        },
+        {
+          "who": "高适",
+          "say": "因为他看的是人。"
+        },
+        {
+          "who": "高适",
+          "say": "将骄益愁思。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_houchusai",
+        "soul": "大旗诗魂",
+        "stats": {
+          "shiming": 8
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：大旗还在落日里，风声比上次更紧。"
+    },
+    {
+      "id": "gs_r_geshu",
+      "name": "鄯州幕府 · 哥舒歌",
+      "type": "以谣观将",
+      "place": "shanzhou",
+      "art": "assets/paintings/ink-city.svg",
+      "entry": "夜巡",
+      "scene": "鄯州幕府，北斗高悬。哥舒翰夜带刀巡营，士卒低声传唱一首陇右民谣。",
+      "prompt": "二十字的民谣，先记哪一句？",
+      "music": {
+        "base": "rongyao",
+        "cards": {
+          "dou": "rongyao",
+          "dao": "rongyao",
+          "mu": "rongyao",
+          "yao": "rongyao",
+          "ying": "rongyao",
+          "shi": "rongyao",
+          "ming": "rongyao",
+          "gao": "rongyao"
+        }
+      },
+      "lines": [
+        "北斗七星高",
+        "哥舒夜带刀"
+      ],
+      "cards": [
+        {
+          "id": "dou",
+          "name": "斗",
+          "text": "北斗七星，照在刀上。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "dao",
+          "name": "刀",
+          "text": "夜带刀，不是做样子。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "mu",
+          "name": "牧",
+          "text": "窥牧马，不敢过临洮。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "yao",
+          "name": "谣",
+          "text": "民谣比军令走得远。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "ying",
+          "name": "营",
+          "text": "营门灯火，彻夜不熄。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "shi",
+          "name": "士",
+          "text": "士卒唱到「临洮」，声齐。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "ming",
+          "name": "名",
+          "text": "名将的名，是边民给的。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "gao",
+          "name": "高",
+          "text": "高适在幕后，记的是民谣。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "哥舒翰",
+          "say": "掌书记，这歌也记？"
+        },
+        {
+          "who": "高适",
+          "say": "比捷报该记。"
+        },
+        {
+          "who": "哥舒翰",
+          "say": "为何？"
+        },
+        {
+          "who": "高适",
+          "say": "捷报入朝，歌谣入人。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_geshuge",
+        "soul": "临洮诗魂",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：夜巡的刀光仍在，士卒换了一批，歌没换。"
+    },
+    {
+      "id": "gs_r_renri",
+      "name": "蜀州人日 · 人日寄杜二拾遗",
+      "type": "以诗代书",
+      "place": "shuzhou",
+      "art": "assets/paintings/ink-bamboo.svg",
+      "entry": "寄诗",
+      "scene": "蜀州官廨，人日清晨。柳条弄色，梅花满枝。高适写信给成都草堂，只写成了一首诗。",
+      "prompt": "今年人日空相忆。先寄哪一句？",
+      "music": {
+        "base": "zaomeng",
+        "cards": {
+          "liu": "zaomeng",
+          "mei": "zaomeng",
+          "tang": "zaomeng",
+          "you": "zaomeng",
+          "xiang": "zaomeng",
+          "bi": "zaomeng",
+          "ri": "zaomeng",
+          "he": "zaomeng"
+        }
+      },
+      "lines": [
+        "人日题诗寄草堂",
+        "遥怜故人思故乡"
+      ],
+      "cards": [
+        {
+          "id": "liu",
+          "name": "柳",
+          "text": "柳条弄色，不忍看。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "mei",
+          "name": "梅",
+          "text": "梅花满枝，空断肠。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "tang",
+          "name": "堂",
+          "text": "草堂在成都，诗比人先到。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "you",
+          "name": "忧",
+          "text": "心怀百忧，复千虑。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "xiang",
+          "name": "乡",
+          "text": "思故乡的人，不止一个。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "bi",
+          "name": "笔",
+          "text": "笔停了，又写一句。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "ri",
+          "name": "日",
+          "text": "人日一年一次。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "he",
+          "name": "何",
+          "text": "明年人日知何处。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "高适",
+          "say": "子美，蜀中可好？"
+        },
+        {
+          "who": "杜甫（远）",
+          "say": "草堂无事，只是想你。"
+        },
+        {
+          "who": "高适",
+          "say": "那就把今年写下。"
+        },
+        {
+          "who": "高适",
+          "say": "明年人日知何处。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_renri",
+        "soul": "人日诗魂",
+        "stats": {
+          "shiming": 6
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：梅枝依旧，信封上的字淡了。"
+    },
+    {
+      "id": "gs_r_zhuichou",
+      "name": "草堂追酬 · 追酬故高蜀州人日见寄",
+      "type": "隔世相和",
+      "place": "shuzhou",
+      "art": "assets/paintings/ink-bamboo.svg",
+      "entry": "检帙",
+      "scene": "数年后，成都草堂。杜甫重检旧帙，忽见高适人日之诗。纸已发黄，墨迹犹新。",
+      "prompt": "迸泪幽吟事如昨。先接哪一句？",
+      "music": {
+        "base": "cangshang",
+        "cards": {
+          "zhi": "cangshang",
+          "lei": "cangshang",
+          "yin": "cangshang",
+          "zuo": "cangshang",
+          "zhi2": "cangshang",
+          "he": "cangshang",
+          "deng": "cangshang",
+          "feng": "cangshang"
+        }
+      },
+      "lines": [
+        "自蒙蜀州人日作",
+        "不意清诗久零落"
+      ],
+      "cards": [
+        {
+          "id": "zhi",
+          "name": "纸",
+          "text": "纸黄了，字还清楚。",
+          "color": "#c9a84f",
+          "sound": "moon"
+        },
+        {
+          "id": "lei",
+          "name": "泪",
+          "text": "眼忽开，泪先迸。",
+          "color": "#8a7e6d",
+          "sound": "chime"
+        },
+        {
+          "id": "yin",
+          "name": "吟",
+          "text": "幽吟低回，像对面有人。",
+          "color": "#b66a3d",
+          "sound": "wine"
+        },
+        {
+          "id": "zuo",
+          "name": "昨",
+          "text": "事如昨，人已昨。",
+          "color": "#ba8291",
+          "sound": "pluck"
+        },
+        {
+          "id": "zhi2",
+          "name": "帙",
+          "text": "散帙一翻，旧友俱在。",
+          "color": "#a8b5b4",
+          "sound": "goose"
+        },
+        {
+          "id": "he",
+          "name": "和",
+          "text": "这一和，隔着生死。",
+          "color": "#527f78",
+          "sound": "boat"
+        },
+        {
+          "id": "deng",
+          "name": "灯",
+          "text": "草堂灯小，照得字大。",
+          "color": "#9c8f7a",
+          "sound": "sword"
+        },
+        {
+          "id": "feng",
+          "name": "风",
+          "text": "风过竹坞，无人应门。",
+          "color": "#6c7a5d",
+          "sound": "paper"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "杜甫",
+          "say": "高达夫，你的诗还在。"
+        },
+        {
+          "who": "杜甫",
+          "say": "我的和诗，你却收不到。"
+        },
+        {
+          "who": "杜甫",
+          "say": "也要写。"
+        },
+        {
+          "who": "杜甫",
+          "say": "迸泪幽吟事如昨。"
+        }
+      ],
+      "reward": {
+        "poem": "gs_zhuichou",
+        "soul": "草堂诗魂",
+        "stats": {
+          "shiming": 8
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：旧帙摊开在那页，杜甫没有合上。"
     }
   ]
 }

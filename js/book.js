@@ -283,11 +283,14 @@
 
     /* 末页把本地未走完的诗境与支线一并列出，主线一处不落 */
     if (pg.next === '#end') {
-      Data.sidequestsOfPlace(ch.place).forEach(function (sq) {
-        if (!shownSq[sq.id]) addSqChoice(sq);
-      });
-      Data.realmsOfPlace(ch.place).forEach(function (rn) {
-        if (!shownRealm[rn.id]) addRealmChoice(rn);
+      var endPlaces = ch.places || [ch.place];
+      endPlaces.forEach(function (pid) {
+        Data.sidequestsOfPlace(pid).forEach(function (sq) {
+          if (!shownSq[sq.id]) addSqChoice(sq);
+        });
+        Data.realmsOfPlace(pid).forEach(function (rn) {
+          if (!shownRealm[rn.id]) addRealmChoice(rn);
+        });
       });
     }
 

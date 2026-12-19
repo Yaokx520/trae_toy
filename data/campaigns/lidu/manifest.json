@@ -3,12 +3,20 @@
   "name": "李杜篇",
   "title": "杜少陵与李太白的奇妙历险记",
   "kicker": "一卷 · 盛唐行迹图",
-  "coverTitle": { "leadA": "杜少陵", "join": "与", "leadB": "李太白", "tail": "的奇妙历险记" },
+  "coverTitle": {
+    "leadA": "杜少陵",
+    "join": "与",
+    "leadB": "李太白",
+    "tail": "的奇妙历险记"
+  },
   "coverSub": "风是暖的，裹着桂子、酒曲和墨卷的气息。你翻开书，两个人还没醒。",
   "coverFoot": "诗篇为公版原文 · 人物与美术原创 · 传说标注「相传」",
   "startChapter": "v1c1",
   "startWho": "libai",
-  "protagonists": ["libai", "dufu"],
+  "protagonists": [
+    "libai",
+    "dufu"
+  ],
   "storageKey": "duli.v1",
   "tocTip": "卷一 · 少年游　卷二 · 盛唐游　卷三 · 乱世行　卷四 · 山河回响　终章 · 诗卷长存",
   "mapTitle": "盛唐行迹图",
@@ -18,8 +26,21 @@
     "width": 1600,
     "height": 983
   },
-  "endingOrder": ["E01", "E05", "E02", "E03", "E04", "E06"],
-  "volumes": ["volume1", "volume2", "volume3", "volume4", "finale"],
+  "endingOrder": [
+    "E01",
+    "E05",
+    "E02",
+    "E03",
+    "E04",
+    "E06"
+  ],
+  "volumes": [
+    "volume1",
+    "volume2",
+    "volume3",
+    "volume4",
+    "finale"
+  ],
   "files": {
     "volume1": "data/chapters/volume1.json",
     "volume2": "data/chapters/volume2.json",
@@ -41,5 +62,6 @@
     "dungeons": "data/dungeons/dungeons.json",
     "realms": "data/poetic-realms/realms.json",
     "dialogues": "data/dialogues/dialogues.json"
-  }
+  },
+  "coverQuote": "千金散尽还复来"
 }
