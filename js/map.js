@@ -136,13 +136,17 @@
   function renderSide(p) {
     var side = U.$('#mapSide');
     if (!p) {
-      side.innerHTML = '<h3>土地公 · 阿土</h3>' +
-        '<p class="ms-sub">拄杖，背罗盘，爱喝一口，怕李白劝酒。</p>' +
-        '<p>「啪——嚏！」白胡子老头从土里冒出来，先是一张舆图拍在你面前，' +
-        '「图上朱印，点一个，老朽就从那地方钻出来给你讲。印色淡的，得自己走过去。」</p>' +
+      var guide = (Data.campaign && Data.campaign.map && Data.campaign.map.guide) || {
+        name: '土地公 · 阿土',
+        sub: '拄杖，背罗盘，爱喝一口，怕李白劝酒。',
+        intro: '「图上朱印，点一个，老朽就从那地方钻出来给你讲。印色淡的，得自己走过去。」'
+      };
+      side.innerHTML = '<h3>' + U.esc(guide.name) + '</h3>' +
+        '<p class="ms-sub">' + U.esc(guide.sub) + '</p>' +
+        '<p>' + U.esc(guide.intro) + '</p>' +
         '<p class="hint">已行 ' + State.get().places.length + ' / ' + Data.places.length + ' 处。点图上朱印，听古今地名。</p>' +
         '<div class="ms-actions">' +
-        '  <button class="btn ghost small" id="sideGame">舆图考校</button>' +
+        (Data.names.length ? '  <button class="btn ghost small" id="sideGame">舆图考校</button>' : '') +
         '  <button class="btn ghost small" id="sideTalk">唠两句</button>' +
         '</div>';
       var g = U.$('#sideGame');
@@ -170,7 +174,7 @@
         return '<button class="btn ghost small" data-sq="' + s.id + '">支线 · ' + U.esc(s.name) + '</button>';
       }).join('') : '') +
       '<button class="btn ghost small" data-go="' + p.id + '">走到这里</button>' +
-      '<button class="btn ghost small" data-games="1">考校舆图</button>' +
+      (Data.names.length ? '<button class="btn ghost small" data-games="1">考校舆图</button>' : '') +
       '</div>' +
       '<p class="hint" style="margin-top:10px">' + (visited ? '此处已行，印色为实。' : '此处尚未走到，印色为淡。') + '</p>';
 
@@ -221,9 +225,15 @@
   }
 
   M.render = function () {
+    var cfg = Data.campaign && Data.campaign.map;
+    if (cfg) {
+      PLATE = { w: cfg.width || PLATE.w, h: cfg.height || PLATE.h, src: cfg.src || PLATE.src };
+      if (cfg.pins) PINS = cfg.pins;
+      if (cfg.labels) MAP_LABEL = cfg.labels;
+    }
     var box = U.$('#mapSvgBox');
     box.innerHTML = '<div class="map-plate">' +
-      '<img src="' + PLATE.src + '" alt="唐代疆域与李杜行迹图" draggable="false">' +
+      '<img src="' + PLATE.src + '" alt="唐代疆域与行迹图" draggable="false">' +
       Data.places.map(dotHtml).join('') +
       '</div>';
     U.$$('.map-dot', box).forEach(function (b) {
@@ -249,7 +259,9 @@
       if (State.get().pageId) global.App.screen('game');
       else global.App.toToc();
     });
-    U.$('#mapGameBtn').addEventListener('click', function () { global.Games.pick(); });
+    var gameBtn = U.$('#mapGameBtn');
+    gameBtn.hidden = !Data.names.length;
+    gameBtn.addEventListener('click', function () { global.Games.pick(); });
   };
 
   global.MapView = M;

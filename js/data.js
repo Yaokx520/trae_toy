@@ -1,31 +1,9 @@
-/* data.js — 载入并索引全部 JSON 数据 */
+/* data.js — 按篇读取 manifest，载入并索引当前篇 JSON 数据 */
 (function (global) {
   'use strict';
 
-  var FILES = {
-    volume1: 'data/chapters/volume1.json',
-    volume2: 'data/chapters/volume2.json',
-    volume3: 'data/chapters/volume3.json',
-    volume4: 'data/chapters/volume4.json',
-    finale: 'data/chapters/finale.json',
-    branches: 'data/branches/branches.json',
-    endings: 'data/endings/endings.json',
-    poems: 'data/poems/poems.json',
-    places: 'data/places/places.json',
-    names: 'data/places/names.json',
-    geo: 'data/places/geo.json',
-    people: 'data/people/people.json',
-    portraits: 'data/people/portraits.json',
-    fenghua: 'data/fengwu/fenghua.json',
-    souls: 'data/souls/souls.json',
-    anecdotes: 'data/fengwu/anecdotes.json',
-    sidequests: 'data/sidequests/sidequests.json',
-    dungeons: 'data/dungeons/dungeons.json',
-    realms: 'data/poetic-realms/realms.json',
-    dialogues: 'data/dialogues/dialogues.json'
-  };
-
   var D = {
+    campaign: null,
     chapters: [],
     chapterOrder: [],
     chapterById: {},
@@ -60,71 +38,79 @@
     });
   }
 
-  D.load = function () {
-    var keys = Object.keys(FILES);
-    return Promise.all(keys.map(function (k) {
-      return getJSON(FILES[k]).then(function (json) { return { k: k, json: json }; });
-    })).then(function (list) {
-      var raw = {};
-      list.forEach(function (item) { raw[item.k] = item.json; });
+  D.load = function (campaignId) {
+    var id = campaignId || 'lidu';
+    return getJSON('data/campaigns/' + id + '/manifest.json').then(function (manifest) {
+      D.campaign = manifest;
+      var volumes = manifest.volumes || [];
+      var files = manifest.files || {};
+      var keys = volumes.concat(Object.keys(files).filter(function (k) {
+        return volumes.indexOf(k) < 0;
+      }));
+      return Promise.all(keys.map(function (k) {
+        return getJSON(files[k]).then(function (json) { return { k: k, json: json }; });
+      })).then(function (list) {
+        var raw = {};
+        list.forEach(function (item) { raw[item.k] = item.json; });
 
-      ['volume1', 'volume2', 'volume3', 'volume4', 'finale'].forEach(function (v) {
-        (raw[v].chapters || []).forEach(function (ch) {
-          D.chapters.push(ch);
-          D.chapterOrder.push(ch.id);
-          D.chapterById[ch.id] = ch;
-          (ch.pages || []).forEach(function (pg, i) {
-            D.pageIndex[pg.id] = { chapter: ch, page: pg, index: i };
+        volumes.forEach(function (v) {
+          (((raw[v] || {}).chapters) || []).forEach(function (ch) {
+            D.chapters.push(ch);
+            D.chapterOrder.push(ch.id);
+            D.chapterById[ch.id] = ch;
+            (ch.pages || []).forEach(function (pg, i) {
+              D.pageIndex[pg.id] = { chapter: ch, page: pg, index: i };
+            });
           });
         });
+
+        D.branches = (raw.branches || {}).branches || [];
+        D.branches.forEach(function (b) { D.branchById[b.id] = b; });
+
+        D.endings = (raw.endings || {}).endings || [];
+        D.endings.forEach(function (e) { idx.ending[e.id] = e; });
+
+        D.poems = (raw.poems || {}).poems || [];
+        D.poems.forEach(function (p) { idx.poem[p.id] = p; });
+
+        D.places = (raw.places || {}).places || [];
+        D.places.forEach(function (p) { idx.place[p.id] = p; });
+
+        D.names = (raw.names || {}).names || [];
+        D.geo = raw.geo || {};
+
+        D.people = (raw.people || {}).people || [];
+        D.people.forEach(function (p) { idx.person[p.id] = p; });
+
+        D.portraits = (raw.portraits && raw.portraits.characters) || {};
+        D.portraitChapters = (raw.portraits && raw.portraits.chapters) || {};
+
+        D.fenghua = (raw.fenghua || {}).cards || [];
+        D.fenghua.forEach(function (c) { idx.fenghua[c.id] = c; });
+
+        D.souls = (raw.souls && raw.souls.souls) || [];
+        D.souls.forEach(function (s) { idx.soul[s.name] = s; });
+
+        D.anecdotes = (raw.anecdotes || {}).anecdotes || [];
+
+        D.sidequests = (raw.sidequests || {}).sidequests || [];
+        D.sidequests.forEach(function (s) { idx.sidequest[s.id] = s; });
+        D.items = (raw.sidequests || {}).items || [];
+        D.items.forEach(function (item) {
+          idx.item[item.name] = item;
+          (item.aliases || []).forEach(function (alias) { idx.item[alias] = item; });
+        });
+
+        D.dungeons = (raw.dungeons || {}).dungeons || [];
+        D.dungeons.forEach(function (d) { idx.dungeon[d.id] = d; });
+
+        D.realms = (raw.realms || {}).realms || [];
+        D.realms.forEach(function (r) { idx.realm[r.id] = r; });
+
+        D.dialogues = (raw.dialogues && raw.dialogues.dialogues) || [];
+
+        return D;
       });
-
-      D.branches = raw.branches.branches || [];
-      D.branches.forEach(function (b) { D.branchById[b.id] = b; });
-
-      D.endings = raw.endings.endings || [];
-      D.endings.forEach(function (e) { idx.ending[e.id] = e; });
-
-      D.poems = raw.poems.poems || [];
-      D.poems.forEach(function (p) { idx.poem[p.id] = p; });
-
-      D.places = raw.places.places || [];
-      D.places.forEach(function (p) { idx.place[p.id] = p; });
-
-      D.names = raw.names.names || [];
-      D.geo = raw.geo || {};
-
-      D.people = raw.people.people || [];
-      D.people.forEach(function (p) { idx.person[p.id] = p; });
-
-      D.portraits = (raw.portraits && raw.portraits.characters) || {};
-      D.portraitChapters = (raw.portraits && raw.portraits.chapters) || {};
-
-      D.fenghua = raw.fenghua.cards || [];
-      D.fenghua.forEach(function (c) { idx.fenghua[c.id] = c; });
-
-      D.souls = (raw.souls && raw.souls.souls) || [];
-      D.souls.forEach(function (s) { idx.soul[s.name] = s; });
-
-      D.anecdotes = raw.anecdotes.anecdotes || [];
-
-      D.sidequests = raw.sidequests.sidequests || [];
-      D.sidequests.forEach(function (s) { idx.sidequest[s.id] = s; });
-      D.items = raw.sidequests.items || [];
-      D.items.forEach(function (item) {
-        idx.item[item.name] = item;
-        (item.aliases || []).forEach(function (alias) { idx.item[alias] = item; });
-      });
-
-      D.dungeons = raw.dungeons.dungeons || [];
-      D.dungeons.forEach(function (d) { idx.dungeon[d.id] = d; });
-
-      D.realms = raw.realms.realms || [];
-      D.realms.forEach(function (r) { idx.realm[r.id] = r; });
-
-      D.dialogues = (raw.dialogues && raw.dialogues.dialogues) || [];
-
-      return D;
     });
   };
 
@@ -133,15 +119,29 @@
   D.place = function (id) { return idx.place[id] || null; };
   D.poem = function (id) { return idx.poem[id] || null; };
   D.person = function (id) { return idx.person[id] || null; };
+  D.protagonists = function () {
+    return (D.campaign && D.campaign.protagonists) || ['libai', 'dufu'];
+  };
+  D.personName = function (id) {
+    var p = D.person(id);
+    return p ? p.name : id;
+  };
+  D.startChapter = function () {
+    return (D.campaign && D.campaign.startChapter) || 'v1c1';
+  };
+  D.startWho = function () {
+    return (D.campaign && D.campaign.startWho) || D.protagonists()[0];
+  };
   /* 本章主角：决定左侧立绘人物 */
   D.chapterProtagonist = function (chapterId) {
     var rule = D.portraitChapters[chapterId] || {};
-    return rule.protagonist === 'dufu' ? 'dufu' : 'libai';
+    return D.protagonists().indexOf(rule.protagonist) >= 0 ? rule.protagonist : D.startWho();
   };
   D.portraitForChapter = function (chapterId, who) {
     var rule = D.portraitChapters[chapterId];
     if (!rule) return null;
-    var personId = rule[who] ? who : (rule[D.chapterProtagonist(chapterId)] ? D.chapterProtagonist(chapterId) : 'libai');
+    var protagonist = D.chapterProtagonist(chapterId);
+    var personId = rule[who] ? who : (rule[protagonist] ? protagonist : D.startWho());
     if (!rule[personId]) return null;
     var character = D.portraits[personId];
     if (!character) return null;

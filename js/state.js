@@ -2,7 +2,9 @@
 (function (global) {
   'use strict';
 
-  var KEY = 'duli.v1';
+  function storageKey() {
+    return (global.Data && Data.campaign && Data.campaign.storageKey) || 'duli.v1';
+  }
   var S = {};
 
   /* 宏观三项：体魄 / 财力 / 诗名 */
@@ -12,13 +14,21 @@
   var STAT_ALIAS = { qian: 'qian', ti: 'ti', shiming: 'shiming', minxin: 'shiming', jianwen: 'shiming', haoqi: 'ti' };
 
   S.newState = function () {
+    var campaign = global.Data && Data.campaign;
+    var startChapter = campaign ? campaign.startChapter : 'v1c1';
+    var chapter = campaign && Data.chapter(startChapter);
+    var firstPage = chapter && chapter.pages && chapter.pages[0];
+    var protagonists = (campaign && campaign.protagonists) || ['libai', 'dufu'];
+    var favor = {};
+    protagonists.forEach(function (id) { favor[id] = 0; });
     return {
       version: 1,
-      chapterId: 'v1c1',
-      pageId: 'v1c1p1',
-      who: 'libai',
+      campaign: campaign ? campaign.id : 'lidu',
+      chapterId: startChapter,
+      pageId: firstPage ? firstPage.id : startChapter + 'p1',
+      who: (campaign && campaign.startWho) || protagonists[0],
       stats: JSON.parse(JSON.stringify(DEFAULT_STATS)),
-      favor: { libai: 0, dufu: 0 },
+      favor: favor,
       flags: {},
       poems: [],
       people: [],
@@ -46,7 +56,7 @@
 
   function readRaw(slot) {
     try {
-      var raw = localStorage.getItem(KEY + '.slot' + slot);
+      var raw = localStorage.getItem(storageKey() + '.slot' + slot);
       return raw ? JSON.parse(raw) : null;
     } catch (e) { return null; }
   }
@@ -74,7 +84,7 @@
 
   S.save = function (slot) {
     try {
-      localStorage.setItem(KEY + '.slot' + slot, JSON.stringify({ time: Date.now(), state: S.get() }));
+      localStorage.setItem(storageKey() + '.slot' + slot, JSON.stringify({ time: Date.now(), state: S.get() }));
       S.setSettings({ lastSlot: slot });
       return true;
     } catch (e) {
@@ -92,7 +102,7 @@
   };
 
   S.clearSlot = function (slot) {
-    localStorage.removeItem(KEY + '.slot' + slot);
+    localStorage.removeItem(storageKey() + '.slot' + slot);
   };
 
   S.lastSlot = function () {
@@ -103,14 +113,14 @@
   /* ── 设置 ── */
   S.settings = function () {
     try {
-      var raw = localStorage.getItem(KEY + '.settings');
+      var raw = localStorage.getItem(storageKey() + '.settings');
       return raw ? JSON.parse(raw) : { audio: true, ambient: false, theme: 'day', lastSlot: 0 };
     } catch (e) { return { audio: true, ambient: false, theme: 'day', lastSlot: 0 }; }
   };
   S.setSettings = function (patch) {
     var s = S.settings();
     Object.keys(patch).forEach(function (k) { s[k] = patch[k]; });
-    try { localStorage.setItem(KEY + '.settings', JSON.stringify(s)); } catch (e) {}
+    try { localStorage.setItem(storageKey() + '.settings', JSON.stringify(s)); } catch (e) {}
     return s;
   };
 
@@ -151,7 +161,7 @@
     if (effect.favor) {
       Object.keys(effect.favor).forEach(function (who) {
         st.favor[who] = (st.favor[who] || 0) + effect.favor[who];
-        notes.push((who === 'libai' ? '李白' : '杜甫') + '好感 ' + (effect.favor[who] > 0 ? '+' : '') + effect.favor[who]);
+        notes.push(Data.personName(who) + '好感 ' + (effect.favor[who] > 0 ? '+' : '') + effect.favor[who]);
       });
     }
     if (effect.flags) effect.flags.forEach(function (f) { st.flags[f] = true; });
@@ -262,7 +272,9 @@
       if (!hit) return false;
     }
     if (typeof cond.favor === 'number') {
-      if ((st.favor.libai + st.favor.dufu) / 2 < cond.favor) return false;
+      var protagonists = Data.protagonists();
+      var totalFavor = protagonists.reduce(function (sum, id) { return sum + (st.favor[id] || 0); }, 0);
+      if (totalFavor / protagonists.length < cond.favor) return false;
     }
     if (typeof cond.dungeons === 'number') {
       var dn = Object.keys(st.dungeons).filter(function (k) { return st.dungeons[k].done; }).length;
@@ -288,15 +300,15 @@
     return false;
   };
 
-  /* 终章结算：盛世长歌为最高线，其余依终章题字分流，曲终人散兜底 */
+  /* 终章结算：结局顺序由当前篇 manifest 决定 */
   S.resolveEnding = function () {
-    var order = ['E01', 'E05', 'E02', 'E03', 'E04', 'E06'];
+    var order = (Data.campaign && Data.campaign.endingOrder) || Data.endings.map(function (e) { return e.id; });
     var st = S.get();
     for (var i = 0; i < order.length; i++) {
       var e = Data.ending(order[i]);
       if (e && meets(e.cond, st)) return e;
     }
-    return Data.ending('E06') || Data.endings[0];
+    return Data.endings[Data.endings.length - 1] || null;
   };
 
   S.snapshot = function () {

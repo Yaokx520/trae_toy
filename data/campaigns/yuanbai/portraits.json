@@ -1,0 +1,30 @@
+{
+  "characters": {
+    "yuanzhen": {
+      "name": "元稹",
+      "default": "young",
+      "companionText": "京华同榜 · 千里唱和",
+      "encounter": { "place": "changan" },
+      "variants": [
+        { "id": "young", "label": "京华", "scene": "青年校书郎", "src": "assets/campaigns/yuanzhen-young.jpg", "place": "changan" }
+      ]
+    },
+    "baijuyi": {
+      "name": "白居易",
+      "default": "young",
+      "companionText": "由京华至杭州 · 诗与民生",
+      "encounter": { "place": "changan" },
+      "variants": [
+        { "id": "young", "label": "京华", "scene": "青年校书郎", "src": "assets/campaigns/baijuyi-young.jpg", "place": "changan" },
+        { "id": "jiangzhou", "label": "江州", "scene": "迁客与诗", "src": "assets/campaigns/baijuyi-young.jpg", "place": "jiangzhou" },
+        { "id": "hangzhou", "label": "杭州", "scene": "湖山刺史", "src": "assets/campaigns/baijuyi-young.jpg", "place": "hangzhou" },
+        { "id": "elder", "label": "晚岁", "scene": "雪满人间（意象）", "src": "assets/campaigns/baijuyi-elder.jpg", "place": "hangzhou" }
+      ]
+    }
+  },
+  "chapters": {
+    "yb1c1": { "protagonist": "baijuyi", "yuanzhen": "young", "baijuyi": "young" },
+    "yb1c2": { "protagonist": "baijuyi", "yuanzhen": "young", "baijuyi": "jiangzhou" },
+    "yb1c3": { "protagonist": "baijuyi", "yuanzhen": "young", "baijuyi": "hangzhou" }
+  }
+}

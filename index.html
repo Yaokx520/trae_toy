@@ -7,14 +7,16 @@
 <title>杜少陵与李太白的奇妙历险记</title>
 <link rel="icon" href="assets/ui/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/XingjiSealMap.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=17">
-<link rel="stylesheet" href="css/ink.css?v=17">
+<link rel="stylesheet" href="css/app.css?v=18">
+<link rel="stylesheet" href="css/ink.css?v=18">
 </head>
 <body data-screen="cover">
 
 <!-- ── 封面 ── -->
 <section class="screen cover-screen" id="coverScreen">
   <div class="cover-ink" aria-hidden="true"></div>
+  <img class="cover-campaign-art" id="coverCampaignArt" alt="杭州白堤冬雪：断桥残雪，少年元稹与白居易在左，白发白居易在右" loading="eager" hidden>
+  <p class="cover-quote" id="coverQuote" hidden>我寄人间雪满头</p>
   <img class="cover-jojo left" src="assets/characters/libai-jojo.jpg" alt="李白 JOJO 立：仰天大笑，手掌前伸，腰悬长剑，手提酒葫芦" loading="eager">
   <img class="cover-jojo right" src="assets/characters/dufu-jojo.jpg" alt="杜甫 JOJO 立：举臂问天，怀抱诗卷，衣袂翻卷" loading="eager">
   <button class="icon-btn cover-music" id="coverMusic" title="静音 · 月下三兄贵进行曲" aria-label="静音，开场曲：月下三兄贵进行曲" aria-pressed="false">🎵</button>
@@ -29,9 +31,29 @@
       <button class="btn primary big" id="startBtn">展 卷</button>
       <button class="btn ghost big" id="continueBtn" hidden>续 读</button>
       <button class="btn ghost big" id="creditBtn">版权与考据</button>
+      <button class="btn ghost big" id="libraryBtn">藏书楼 · 选篇</button>
     </div>
-    <p class="cover-foot">诗篇为公版原文 · 人物与美术原创 · 传说标注「相传」</p>
+    <p class="cover-foot" id="coverFoot">诗篇为公版原文 · 人物与美术原创 · 传说标注「相传」</p>
   </div>
+</section>
+
+<!-- ── 藏书楼：选篇 ── -->
+<section class="screen library-screen" id="libraryScreen" hidden>
+  <header class="library-head">
+    <div><p class="origin-kicker">藏 书 楼</p><h2>择一卷，入一生</h2></div>
+    <button class="btn ghost small" id="libraryBackBtn">返回当前篇</button>
+  </header>
+  <div class="library-grid">
+    <button class="library-card lidu" type="button" data-campaign="lidu">
+      <span class="library-art"><img src="assets/characters/libai-jojo.jpg" alt="李白"><img src="assets/characters/dufu-jojo.jpg" alt="杜甫"></span>
+      <span class="library-copy"><b>李杜篇</b><strong>杜少陵与李太白的奇妙历险记</strong><small>四卷加终章 · 盛唐行迹 · 诗境与支线</small><em>进入此卷 →</em></span>
+    </button>
+    <button class="library-card yuanbai" type="button" data-campaign="yuanbai">
+      <span class="library-art"><img src="assets/campaigns/yuanbai-hangzhou-snow.jpg" alt="杭州白堤冬雪与断桥残雪"></span>
+      <span class="library-copy"><b>元白篇 · 三章样章</b><strong>元微之与白乐天的千里唱和记</strong><small>京华同年 · 江州夜雨 · 杭州冬雪</small><i>我寄人间雪满头</i><em>进入此卷 →</em></span>
+    </button>
+  </div>
+  <p class="library-note">两篇各自展卷、各自书签；诗章、人物与结局互不相混。</p>
 </section>
 
 <!-- ── 定籍：初始属性 ── -->
@@ -48,8 +70,9 @@
 <!-- ── 目录 ── -->
 <section class="screen toc-screen" id="tocScreen" hidden>
   <header class="toc-head">
-    <h2>目 录</h2>
+    <h2 id="tocTitle">目 录</h2>
     <div class="toc-head-actions">
+      <button class="btn ghost small" id="tocLibraryBtn">选 篇</button>
       <button class="btn ghost small" id="tocBackBtn">返 回</button>
       <button class="btn ghost small" id="tocMapBtn">舆 图</button>
     </div>
@@ -142,7 +165,7 @@
 <!-- ── 舆图 ── -->
 <section class="screen map-screen" id="mapScreen" hidden>
   <header class="map-head">
-    <h2>盛唐行迹图</h2>
+    <h2 id="mapTitle">盛唐行迹图</h2>
     <div class="map-head-actions">
       <button class="btn ghost small" id="mapBackBtn">回书页</button>
       <button class="btn ghost small" id="mapGameBtn">舆图考校</button>
@@ -152,7 +175,7 @@
     <div class="map-svg-box" id="mapSvgBox"></div>
     <aside class="map-side" id="mapSide"></aside>
   </div>
-  <p class="map-tip">点朱印听土地公讲古；印色淡者为尚未走到，印色实者为已行之处；印下诗中可入诗境，支线亦在行迹之中。</p>
+  <p class="map-tip" id="mapTip">点朱印听土地公讲古；印色淡者为尚未走到，印色实者为已行之处；印下诗中可入诗境，支线亦在行迹之中。</p>
   <p class="map-source">地图来自DeanChensj的jiangshan-map项目，具体链接为<a href="https://map.cj-online.uk/?year=701&amp;person=libai" target="_blank" rel="noopener noreferrer">https://map.cj-online.uk/?year=701&amp;person=libai</a></p>
   <p class="map-source">印章篆体：<a href="assets/fonts/JFZSKSealScript-OFL.txt" target="_blank" rel="noopener noreferrer">敬峰中山王篆</a>（SIL Open Font License 1.1）</p>
 </section>
@@ -166,17 +189,17 @@
 <div class="toast-root" id="toastRoot"></div>
 <div class="book-loading" id="bootScreen"><span class="seal-spin"></span><p>正在展卷…</p></div>
 
-<script src="js/ui.js?v=17"></script>
-<script src="js/audio.js?v=17"></script>
-<script src="js/feedback.js?v=17"></script>
-<script src="js/data.js?v=17"></script>
-<script src="js/state.js?v=17"></script>
-<script src="js/dialogue.js?v=17"></script>
-<script src="js/realm.js?v=17"></script>
-<script src="js/book.js?v=17"></script>
-<script src="js/map.js?v=17"></script>
-<script src="js/games.js?v=17"></script>
-<script src="js/tools.js?v=17"></script>
-<script src="js/main.js?v=17"></script>
+<script src="js/ui.js?v=18"></script>
+<script src="js/audio.js?v=18"></script>
+<script src="js/feedback.js?v=18"></script>
+<script src="js/data.js?v=18"></script>
+<script src="js/state.js?v=18"></script>
+<script src="js/dialogue.js?v=18"></script>
+<script src="js/realm.js?v=18"></script>
+<script src="js/book.js?v=18"></script>
+<script src="js/map.js?v=18"></script>
+<script src="js/games.js?v=18"></script>
+<script src="js/tools.js?v=18"></script>
+<script src="js/main.js?v=18"></script>
 </body>
 </html>

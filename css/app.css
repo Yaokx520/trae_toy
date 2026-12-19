@@ -133,6 +133,77 @@ a { color: var(--cinnabar); }
 }
 @keyframes coverBreathe { from { transform: scale(1); opacity: .9; } to { transform: scale(1.06); opacity: 1; } }
 .cover-inner { position: relative; z-index: 1; text-align: center; max-width: 760px; }
+.cover-campaign-art {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; object-fit: cover;
+}
+.cover-screen.has-art .cover-ink {
+  background: linear-gradient(180deg, rgba(243, 233, 214, .08), rgba(232, 228, 216, .02) 45%, rgba(35, 43, 46, .28));
+  filter: none; animation: none;
+}
+.cover-screen.has-art .cover-inner { z-index: 2; max-width: 880px; }
+.cover-screen.has-art .cover-title { text-shadow: 0 2px 20px rgba(247, 243, 232, .92); }
+.cover-screen.has-art .cover-sub,
+.cover-screen.has-art .cover-foot {
+  display: inline-block; padding: 6px 14px; border-radius: var(--r);
+  background: rgba(246, 242, 231, .76); backdrop-filter: blur(6px);
+}
+.cover-screen.has-art .cover-actions .btn {
+  background: rgba(246, 242, 231, .88); backdrop-filter: blur(6px);
+}
+.cover-screen.has-art .cover-actions .btn.primary { background: rgba(36, 31, 26, .9); }
+.cover-quote {
+  position: absolute; z-index: 1; top: 5%; left: 50%; transform: translateX(-50%);
+  margin: 0; white-space: nowrap; pointer-events: none;
+  font-family: var(--font-kai); font-size: clamp(38px, 7vw, 96px);
+  letter-spacing: .16em; color: rgba(54, 69, 72, .12);
+}
+
+/* ── 藏书楼：篇章入口 ── */
+.library-screen {
+  padding: clamp(20px, 4vw, 46px);
+  overflow: auto;
+  background: radial-gradient(1100px 560px at 50% 0%, color-mix(in srgb, var(--paper) 75%, #fff 25%), var(--paper-2));
+}
+.library-head {
+  width: min(1120px, 100%); margin: 0 auto 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.library-head h2 { font-size: clamp(23px, 3vw, 34px); letter-spacing: .12em; }
+.library-head .origin-kicker { margin-bottom: 6px; }
+.library-grid {
+  width: min(1120px, 100%); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+}
+.library-card {
+  display: flex; flex-direction: column; padding: 0; overflow: hidden;
+  text-align: left; color: var(--ink);
+  border: 1px solid var(--rule); border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--paper) 88%, #fff 12%);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.library-card:hover { transform: translateY(-4px); border-color: var(--cinnabar); box-shadow: var(--shadow); }
+.library-card.current { border-color: var(--cinnabar); box-shadow: 0 0 0 2px var(--cinnabar-soft), var(--shadow-sm); }
+.library-card.current .library-copy b::after { content: ' · 当前'; font-size: 11px; color: var(--cinnabar); }
+.library-art { display: flex; height: 290px; overflow: hidden; background: #E5E2D8; }
+.library-art img { width: 100%; height: 100%; object-fit: cover; }
+.library-card.lidu .library-art { justify-content: center; background: #E8DBC0; }
+.library-card.lidu .library-art img { width: 50%; object-position: 50% 22%; }
+.library-copy { display: flex; flex-direction: column; gap: 7px; padding: 20px 22px 22px; }
+.library-copy b { color: var(--cinnabar); font-size: 13px; letter-spacing: .12em; }
+.library-copy strong { font-size: 19px; line-height: 1.5; }
+.library-copy small { color: var(--ink-3); font-size: 12.5px; letter-spacing: .04em; }
+.library-copy i { font-family: var(--font-kai); font-style: normal; color: var(--indigo); font-size: 17px; }
+.library-copy em { margin-top: 8px; font-style: normal; color: var(--cinnabar); font-size: 13px; letter-spacing: .08em; }
+.library-note { text-align: center; color: var(--ink-3); font-size: 12px; letter-spacing: .08em; margin-top: 22px; }
+@media (max-width: 760px) {
+  .library-grid { grid-template-columns: 1fr; }
+  .library-art { height: 220px; }
+  .library-head { align-items: flex-start; }
+  .cover-quote { font-size: 34px; top: 8%; }
+  .cover-screen.has-art .cover-campaign-art { object-position: 50% 50%; }
+}
 /* 封面两侧 JOJO 立：做成小幅立轴，边缘即画框 */
 .cover-jojo {
   position: absolute; bottom: clamp(14px, 4vh, 42px); z-index: 0;

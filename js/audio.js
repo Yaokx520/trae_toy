@@ -147,7 +147,8 @@
   }
 
   /* ── 封面开场曲：三首轮播，独立播放器，不与诗境抢声道 ── */
-  var INTRO_TRACKS = ['intro_yuexia', 'intro_killer', 'intro_baitian'];
+  var DEFAULT_INTRO_TRACKS = ['intro_yuexia', 'intro_killer', 'intro_baitian'];
+  var INTRO_TRACKS = DEFAULT_INTRO_TRACKS.slice();
   var introPlayer = null, introIndex = 0, introActive = false, introGestureBound = false;
 
   function introTrack() { return MUSIC_TRACKS[INTRO_TRACKS[introIndex]] || MUSIC_TRACKS.intro_yuexia; }
@@ -247,6 +248,16 @@
     stopIntro: function () {
       introActive = false;
       if (introPlayer) introPlayer.pause();
+    },
+    setIntroTracks: function (keys) {
+      var next = (keys && keys.length ? keys : DEFAULT_INTRO_TRACKS).filter(function (k) { return MUSIC_TRACKS[k]; });
+      if (!next.length) next = DEFAULT_INTRO_TRACKS.slice();
+      INTRO_TRACKS = next;
+      introIndex = 0;
+      if (introPlayer) {
+        introPlayer.pause();
+        introPlayer.removeAttribute('src');
+      }
     },
     get introTitle() { return introTrack().title; },
     get musicMuted() { return musicMuted; },

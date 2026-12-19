@@ -1,0 +1,42 @@
+{
+  "id": "yuanbai",
+  "name": "元白篇",
+  "title": "元微之与白乐天的千里唱和记",
+  "kicker": "新篇 · 千里唱和图",
+  "coverTitle": { "leadA": "元微之", "join": "与", "leadB": "白乐天", "tail": "的千里唱和记" },
+  "coverSub": "从京华同年到江南一雪。两个人隔着千里写诗，也隔着一生回头。",
+  "coverQuote": "我寄人间雪满头",
+  "coverImage": "assets/campaigns/yuanbai-hangzhou-snow.jpg",
+  "coverFoot": "三章样章 · 杭州冬雪特辑 · 诗篇为公版原文 · 人物与美术原创",
+  "startChapter": "yb1c1",
+  "startWho": "baijuyi",
+  "protagonists": ["yuanzhen", "baijuyi"],
+  "storageKey": "yuanbai.v1",
+  "tocTip": "卷一 · 千里唱和（样章）　第一章 · 京华同年　第二章 · 江州夜雨　第三章 · 杭州冬雪",
+  "mapTitle": "元白行迹图",
+  "mapTip": "点朱印听守卷人讲古；印色淡者为尚未走到，印色实者为已行之处。样章暂列长安、江州、杭州三地。",
+  "introTracks": ["chuntingxue", "ruji", "zaomeng"],
+  "endingOrder": ["YB_SAMPLE"],
+  "map": {
+    "src": "assets/map/tang-map-yuanbai.jpg",
+    "width": 1906,
+    "height": 1256,
+    "pins": { "changan": [1142, 598], "jiangzhou": [1380, 788], "hangzhou": [1520, 784] },
+    "labels": { "changan": "长安", "jiangzhou": "江州", "hangzhou": "杭州" },
+    "guide": {
+      "name": "守卷人 · 阿土",
+      "sub": "拄杖，背罗盘，替两座书架看门。",
+      "intro": "「这一架是元白。诗从长安写起，写到江州，再写到杭州的雪。图上朱印，点一个，老朽就讲一处。」"
+    }
+  },
+  "creditHtml": "<p>元白篇以元稹、白居易的科第、贬谪、唱和与杭州任所为线索；人物对白与情节为原创戏说，史实尽量落在批注，跨时空画面明确标为意象。</p><p>封面《杭州冬雪》为水墨风格原创美术（含 AI 辅助绘制）：白堤、断桥残雪，左端为少年元稹与白居易，右端为晚年白居易。封面题句「我寄人间雪满头」出自白居易《梦微之》，并非杭州时期作品。</p><p>本版为三章节选样章，不代表完整元白生平。</p>",
+  "volumes": ["sample"],
+  "files": {
+    "sample": "data/campaigns/yuanbai/chapters/sample.json",
+    "endings": "data/campaigns/yuanbai/endings.json",
+    "poems": "data/campaigns/yuanbai/poems.json",
+    "places": "data/campaigns/yuanbai/places.json",
+    "people": "data/campaigns/yuanbai/people.json",
+    "portraits": "data/campaigns/yuanbai/portraits.json"
+  }
+}

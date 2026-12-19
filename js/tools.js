@@ -275,7 +275,7 @@
   /* ── 结局图鉴 ── */
   T.endings = function () {
     var list = State.endingStatus();
-    var body = '<p class="hint">六种收束。条件不剧透关键选择，只给方向。</p>' +
+    var body = '<p class="hint">' + Data.endings.length + ' 种收束。条件不剧透关键选择，只给方向。</p>' +
       list.map(function (x) {
         var e = x.ending;
         return '<div class="ending-item' + (x.unlocked ? '' : ' locked') + '">' +
@@ -545,7 +545,7 @@
     var st = State.get();
     var limit = rate >= 90 ? 5 : rate >= 75 ? 4 : rate >= 55 ? 3 : rate >= 35 ? 2 : rate >= 15 ? 1 : 0;
     if (!limit) return [];
-    var available = st.people.filter(function (id) { return id !== 'libai' && id !== 'dufu' && Data.portraits[id]; });
+    var available = st.people.filter(function (id) { return Data.protagonists().indexOf(id) < 0 && Data.portraits[id]; });
     if (st.items.indexOf('小雪球随行') >= 0 && available.indexOf('xiaoxueqiu') < 0) available.push('xiaoxueqiu');
     if (st.items.indexOf('汤圆随行') >= 0 && available.indexOf('tangyuan') < 0) available.push('tangyuan');
     if (st.sidequests.luoxiao && st.sidequests.luoxiao.done && available.indexOf('luoxiaohei') < 0) available.push('luoxiaohei');

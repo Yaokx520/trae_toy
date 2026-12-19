@@ -88,9 +88,9 @@
       el.whoBtnImg.src = por.variant.src;
       el.whoBtnImg.alt = por.character.name;
     }
-    el.whoBtn.title = '本章主角：' + (Data.chapterProtagonist(ch.id) === 'dufu' ? '杜甫' : '李白') +
-      '　当前视角：' + (st.who === 'dufu' ? '杜甫' : '李白') + '（点击切换）';
-    el.whoBtn.setAttribute('aria-label', '切换视角，当前' + (st.who === 'dufu' ? '杜甫' : '李白'));
+    el.whoBtn.title = '本章主角：' + Data.personName(Data.chapterProtagonist(ch.id)) +
+      '　当前视角：' + Data.personName(st.who) + '（点击切换）';
+    el.whoBtn.setAttribute('aria-label', '切换视角，当前' + Data.personName(st.who));
   };
 
   /* ── 正文段落 ── */
@@ -130,10 +130,12 @@
   }
 
   function renderArt(ch, pg) {
-    var portrait = Data.portraitForChapter(ch.id, State.get().who);
+    var portrait = pg && pg.artImage ? null : Data.portraitForChapter(ch.id, State.get().who);
     var key = artKey(ch, pg);
     var pl = Data.place(ch.place);
-    if (portrait) {
+    if (pg && pg.artImage) {
+      el.artFrame.innerHTML = '<img class="portrait-img campaign-art" src="' + U.esc(pg.artImage) + '" alt="' + U.esc(pg.caption || '篇章特辑插画') + '">';
+    } else if (portrait) {
       el.artFrame.innerHTML =
         '<img class="portrait-img" src="' + portrait.variant.src + '" alt="' +
         U.esc(portrait.character.name + ' · ' + portrait.variant.scene + '，' + portrait.character.companionText) + '">';

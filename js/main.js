@@ -11,6 +11,7 @@
     screens.game = U.$('#gameScreen');
     screens.map = U.$('#mapScreen');
     screens.origin = U.$('#originScreen');
+    screens.library = U.$('#libraryScreen');
   }
 
   App.screen = function (name) {
@@ -23,6 +24,55 @@
       var mp = U.$('#marginPanel');
       if (mp) mp.classList.remove('open');
     }
+  };
+
+  function campaignFromLocation() {
+    var id = '';
+    try { id = new URLSearchParams(global.location.search).get('campaign') || ''; } catch (e) {}
+    if (/^[a-z][a-z0-9-]*$/.test(id)) return id;
+    try { id = localStorage.getItem('xingji.library.last') || ''; } catch (e) {}
+    return /^[a-z][a-z0-9-]*$/.test(id) ? id : 'lidu';
+  }
+
+  function applyCampaign() {
+    var c = Data.campaign;
+    document.body.dataset.campaign = c.id;
+    document.title = c.title;
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = c.coverSub;
+    U.$('.cover-kicker').textContent = c.kicker;
+    var t = c.coverTitle;
+    U.$('.cover-title').innerHTML = '<span>' + U.esc(t.leadA) + '</span><em>' + U.esc(t.join) + '</em><span>' + U.esc(t.leadB) + '</span><strong>' + U.esc(t.tail) + '</strong>';
+    U.$('.cover-sub').textContent = c.coverSub;
+    U.$('#coverFoot').textContent = c.coverFoot;
+    var art = U.$('#coverCampaignArt');
+    art.hidden = !c.coverImage;
+    if (c.coverImage) art.src = c.coverImage;
+    U.$('#coverScreen').classList.toggle('has-art', !!c.coverImage);
+    U.$$('.cover-jojo').forEach(function (img) { img.hidden = !!c.coverImage; });
+    var quote = U.$('#coverQuote');
+    quote.hidden = !c.coverQuote;
+    quote.textContent = c.coverQuote || '';
+    U.$('#tocTitle').textContent = '目 录 · ' + c.name;
+    U.$('.toc-tip').textContent = c.tocTip || '';
+    U.$('#mapTitle').textContent = c.mapTitle || '行迹图';
+    U.$('#mapTip').textContent = c.mapTip || '';
+    Audio.setIntroTracks(c.introTracks);
+    syncCoverMusic();
+  }
+
+  App.toLibrary = function () {
+    U.$$('.library-card').forEach(function (card) {
+      card.classList.toggle('current', card.dataset.campaign === Data.campaign.id);
+    });
+    App.screen('library');
+    Audio.startIntro();
+  };
+
+  App.switchCampaign = function (id) {
+    if (id === Data.campaign.id) { App.toCover(); return; }
+    try { localStorage.setItem('xingji.library.last', id); } catch (e) {}
+    global.location.href = global.location.pathname + '?campaign=' + encodeURIComponent(id);
   };
 
   function syncCoverMusic() {
@@ -125,8 +175,9 @@
     State.migrateStats(st);
     State.set(st);
     State.save(0);
-    App.toGame('v1c1');
-    U.toast('开始：长安元年，碎叶的雪');
+    var first = Data.chapter(Data.startChapter());
+    App.toGame(Data.startChapter());
+    U.toast('开始：' + (first ? [first.era, first.title].filter(Boolean).join('，') : Data.campaign.name));
   }
 
   App.toCover = function () {
@@ -217,7 +268,7 @@
       Audio.resume();
       Audio.play('page');
       if (State.hasSlot(State.lastSlot()) || State.hasSlot(0)) {
-        U.confirm({ title: '开新卷', desc: '从定籍重新开始，当前进度会被覆盖（书签保留）。', okText: '开新卷' })
+        U.confirm({ title: '开新卷', desc: '从定籍重新开始，当前篇进度会被覆盖（书签保留）。', okText: '开新卷' })
           .then(function (ok) { if (ok) App.startOrigin(); });
       } else {
         App.startOrigin();
@@ -234,16 +285,27 @@
     });
 
     U.$('#creditBtn').addEventListener('click', function () {
+      var liduCredit = '<p>本作诗篇均取自公版《全唐诗》通行本；人物、对话、情节为原创戏说，' +
+        '历史事实尽量落在批注、土地公与人物闲谈中，有争议处标「一说」，传说标「相传」。</p>' +
+        '<p>人物立绘与水墨美术为本作定制（含 AI 辅助绘制），不直接嵌入影视剧照或现成游戏素材。</p>' +
+        '<p>支线中，《西游记》《水浒传》《红楼梦》取公版原著人物与情节；' +
+        '「未来漫游者小灵」为原创转译，不使用原作角色名与具体情节；' +
+        '「灵兽会馆」篇中，无涯、风栖、汤圆、灵囊为原创设定；罗小黑按用户提供的参考风格重绘。</p>' +
+        '<p class="hint">音效由 WebAudio 实时合成；诗境音乐来自用户提供的曲目，公开发布前请确认使用授权。</p>';
       U.modal({
-        title: '版权与考据',
-        body: '<p>本作诗篇均取自公版《全唐诗》通行本；人物、对话、情节为原创戏说，' +
-          '历史事实尽量落在批注、土地公与人物闲谈中，有争议处标「一说」，传说标「相传」。</p>' +
-          '<p>人物立绘与水墨美术为本作定制（含 AI 辅助绘制），不直接嵌入影视剧照或现成游戏素材。</p>' +
-          '<p>支线中，《西游记》《水浒传》《红楼梦》取公版原著人物与情节；' +
-          '「未来漫游者小灵」为原创转译，不使用原作角色名与具体情节；' +
-          '「灵兽会馆」篇中，无涯、风栖、汤圆、灵囊为原创设定；罗小黑按用户提供的参考风格重绘。</p>' +
-          '<p class="hint">音效由 WebAudio 实时合成；诗境音乐来自用户提供的曲目，公开发布前请确认使用授权。</p>',
+        title: '版权与考据 · ' + Data.campaign.name,
+        body: Data.campaign.creditHtml || liduCredit,
         actions: [{ text: '知道了', kind: 'primary' }]
+      });
+    });
+
+    U.$('#libraryBtn').addEventListener('click', App.toLibrary);
+    U.$('#tocLibraryBtn').addEventListener('click', App.toLibrary);
+    U.$('#libraryBackBtn').addEventListener('click', App.toCover);
+    U.$$('.library-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        Audio.play('page');
+        App.switchCampaign(card.dataset.campaign);
       });
     });
 
@@ -268,10 +330,12 @@
 
     U.$('#whoBtn').addEventListener('click', function () {
       var st = State.get();
-      st.who = st.who === 'dufu' ? 'libai' : 'dufu';
+      var list = Data.protagonists();
+      var index = list.indexOf(st.who);
+      st.who = list[(index + 1) % list.length];
       Book.render(0);
       Book.updateStatus();
-      U.toast('视角：' + (st.who === 'dufu' ? '杜甫' : '李白'));
+      U.toast('视角：' + Data.personName(st.who));
       Audio.play('click');
     });
 
@@ -305,8 +369,10 @@
     if (App._booted) return;
     App._booted = true;
     cache();
-    applySettings();
-    Data.load().then(function () {
+    Data.load(campaignFromLocation()).then(function () {
+      try { localStorage.setItem('xingji.library.last', Data.campaign.id); } catch (e) {}
+      applySettings();
+      applyCampaign();
       Book.init();
       Realm.init();
       MapView.init();
