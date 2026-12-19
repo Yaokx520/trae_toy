@@ -73,6 +73,9 @@
     renjian: { title: '人间惊鸿宴', src: 'assets/music/人间惊鸿宴.mp3' },
     zaomeng: { title: '载梦行舟', src: 'assets/music/载梦行舟.mp3' },
     chuntingxue: { title: '春庭雪', src: 'assets/music/春庭雪.mp3' },
+    meijianxue: { title: '眉间雪', src: 'assets/music/眉间雪.mp3' },
+    jiangshanxue: { title: '江山雪', src: 'assets/music/江山雪.mp3' },
+    rongyao: { title: '荣耀向我俯首', src: 'assets/music/荣耀向我俯首.mp3' },
     intro_yuexia: { title: '月下三兄贵进行曲', src: 'assets/music/月下三兄贵进行曲.mp3' },
     intro_killer: { title: 'killer吉良吉影', src: 'assets/music/killer吉良吉影.mp3' },
     intro_baitian: { title: '白金之星进行曲', src: 'assets/music/白金之星进行曲.mp3' }

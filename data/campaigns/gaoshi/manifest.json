@@ -9,6 +9,8 @@
   "coverFoot": "六章样卷 · 高适主线 · 岑参 王昌龄 王之涣 李颀 杜甫 边塞诗与趣事",
   "startChapter": "gs1c1",
   "startWho": "gaoshi",
+  "introTracks": ["jianxiao", "renjian", "jiangshanxue"],
+  "endingMusic": "rongyao",
   "protagonists": ["gaoshi"],
   "storageKey": "gaoshi.v1",
   "tocTip": "渔阳卷 · 高适主线　一 · 宋州少年　二 · 东都交游　三 · 旗亭画壁　四 · 燕歌行　五 · 哥舒幕府　六 · 潼关与蜀州",

@@ -415,6 +415,10 @@ a { color: var(--cinnabar); }
 }
 .art-frame svg, .art-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .art-frame img.portrait-img { object-fit: contain; background: #F5EDDC; }
+.art-frame.has-portrait { background: #E9DDC4; }
+.art-frame.has-portrait img.portrait-img {
+  box-shadow: 0 0 0 1px rgba(120, 98, 66, .22), 0 14px 30px rgba(70, 52, 30, .18);
+}
 .art-caption {
   margin-top: 10px; font-family: var(--font-kai); font-size: 13px;
   color: var(--ink-3); letter-spacing: .1em; line-height: 1.7; min-height: 2.6em;

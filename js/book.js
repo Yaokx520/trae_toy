@@ -131,6 +131,7 @@
 
   function renderArt(ch, pg) {
     var portrait = pg && pg.artImage ? null : Data.portraitForChapter(ch.id, State.get().who);
+    el.artFrame.classList.toggle('has-portrait', !!portrait);
     var key = artKey(ch, pg);
     var pl = Data.place(ch.place);
     if (pg && pg.artImage) {

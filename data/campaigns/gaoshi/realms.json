@@ -10,14 +10,14 @@
       "scene": "酒楼三层，灯影摇晃。伶人抱琵琶上楼，弦一响，满座都停了筷子。壁上已有两道淡淡的画痕。",
       "prompt": "歌女启唇，先唱谁的句子？壁上还空着一道。",
       "music": {
-        "base": "chuntingxue",
+        "base": "jiangshanxue",
         "cards": {
-          "yue": "jianxiao",
-          "guan": "tiandi",
+          "yue": "meijianxue",
+          "guan": "rongyao",
           "jiu": "renjian",
           "ge": "xingcha",
-          "xue": "shanhai",
-          "qi": "yihuayijian",
+          "xue": "jiangshanxue",
+          "qi": "jianxiao",
           "xian": "chuntingxue",
           "sai": "ruji"
         }
