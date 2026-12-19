@@ -57,6 +57,8 @@
     U.$('.toc-tip').textContent = c.tocTip || '';
     U.$('#mapTitle').textContent = c.mapTitle || '行迹图';
     U.$('#mapTip').textContent = c.mapTip || '';
+    var whoBtn = U.$('#whoBtn');
+    if (whoBtn) whoBtn.hidden = Data.protagonists().length < 2;
     Audio.setIntroTracks(c.introTracks);
     syncCoverMusic();
   }

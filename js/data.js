@@ -154,6 +154,10 @@
       var encounter = D.portraits[personId].encounter;
       if (encounter && encounter[kind] === id) global.State.collect('person', personId);
     });
+    D.people.forEach(function (p) {
+      var encounter = p.encounter;
+      if (encounter && encounter[kind] === id) global.State.collect('person', p.id);
+    });
   };
   D.portraitStatus = function (personId, variant) {
     if (!global.State.has('person', personId)) return { unlocked: false, reason: '尚未相识' };
