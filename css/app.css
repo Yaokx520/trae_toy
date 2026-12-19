@@ -161,7 +161,7 @@ a { color: var(--cinnabar); }
 .cover-screen:not(.has-art) .cover-quote {
   color: rgba(156, 59, 48, .5);
   text-shadow: 0 1px 0 rgba(255, 252, 244, .7);
-
+}
 /* ── 藏书楼：篇章入口 ── */
 .library-screen {
   padding: clamp(20px, 4vw, 46px);
@@ -380,8 +380,7 @@ a { color: var(--cinnabar); }
   flex: 1; min-height: 0;
   margin: calc(var(--bar-h) * 0) auto 0;
   padding: 14px clamp(10px, 3vw, 30px) calc(var(--tool-h) + 8px);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 0;
   max-width: 1240px; width: 100%;
   perspective: 2200px;
@@ -395,6 +394,7 @@ a { color: var(--cinnabar); }
 }
 .leaf {
   position: relative;
+  flex: 1 1 0; min-width: 0;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 40%),
     repeating-linear-gradient(0deg, transparent 0 27px, rgba(140, 118, 84, .045) 27px 28px),
@@ -566,14 +566,16 @@ a { color: var(--cinnabar); }
 .map-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .map-head h2 { font-size: 20px; letter-spacing: .3em; }
 .map-head-actions { display: flex; gap: 8px; }
-.map-wrap { flex: 1; display: grid; grid-template-columns: 1fr 340px; gap: 18px; margin-top: 14px; min-height: 0; }
+.map-wrap { flex: 1; display: flex; gap: 18px; margin-top: 14px; min-height: 0; }
 .map-svg-box {
+  flex: 1 1 auto;
   border: 1px solid var(--rule); border-radius: var(--r);
   background: #EFE7D3;
   position: relative; overflow: auto; padding: 0; min-width: 0;
   -webkit-overflow-scrolling: touch;
 }
 .map-side {
+  flex: 0 0 340px;
   border: 1px solid var(--rule); border-radius: var(--r);
   background: color-mix(in srgb, var(--paper) 90%, #fff 10%);
   padding: 16px; overflow: auto; font-size: 13.5px; line-height: 1.85;
@@ -778,7 +780,7 @@ a { color: var(--cinnabar); }
 @media (max-width: 860px) {
   :root { --bar-h: 48px; --tool-h: 58px; }
   body { font-size: 14.5px; }
-  .book { grid-template-columns: 1fr; padding-left: 8px; padding-right: 8px; }
+  .book { flex-direction: column; padding-left: 8px; padding-right: 8px; }
   .book-spine { display: none; }
   .leaf-left { display: none; }
   .leaf-right { border-radius: var(--r); border-left: 1px solid var(--rule); }
@@ -793,7 +795,8 @@ a { color: var(--cinnabar); }
   .status-mid .stat:nth-child(n+4) { display: none; }
   .ch-title { font-size: 18px; }
   .story { font-size: 15px; }
-  .map-wrap { grid-template-columns: 1fr; }
+  .map-wrap { flex-direction: column; }
+  .map-side { flex: 0 0 auto; }
   .map-plate { min-width: 1200px; }
   .map-svg-box { overflow: auto; }
   .map-dot { width: 42px; height: 42px; touch-action: manipulation; }

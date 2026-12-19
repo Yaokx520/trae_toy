@@ -247,6 +247,18 @@
       });
     });
     renderSide(selected ? placeById(selected) : null);
+    /* 窄屏底图可横滚；自动把视野移到朱印所在区域，避免只看到底图角落 */
+    if (global.innerWidth <= 860 && global.requestAnimationFrame) {
+      global.requestAnimationFrame(function () {
+        var plate = box.querySelector('.map-plate');
+        var pts = Data.places.map(function (p) { return pinXY(p.id); }).filter(Boolean);
+        if (!plate || !pts.length) return;
+        var cx = pts.reduce(function (a, p) { return a + p[0]; }, 0) / pts.length / PLATE.w;
+        var cy = pts.reduce(function (a, p) { return a + p[1]; }, 0) / pts.length / PLATE.h;
+        box.scrollLeft = Math.max(0, cx * plate.scrollWidth - box.clientWidth / 2);
+        box.scrollTop = Math.max(0, cy * plate.scrollHeight - box.clientHeight / 2);
+      });
+    }
   };
 
   M.show = function () {

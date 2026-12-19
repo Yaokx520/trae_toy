@@ -44,7 +44,8 @@
     var t = c.coverTitle;
     U.$('.cover-title').innerHTML = '<span>' + U.esc(t.leadA) + '</span><em>' + U.esc(t.join) + '</em><span>' + U.esc(t.leadB) + '</span><strong>' + U.esc(t.tail) + '</strong>';
     U.$('.cover-sub').textContent = c.coverSub;
-    U.$('#coverFoot').textContent = c.coverFoot;
+    U.$('#coverFoot').textContent = c.coverFoot || '';
+    U.$('#coverFoot').hidden = !c.coverFoot;
     var art = U.$('#coverCampaignArt');
     art.hidden = !c.coverImage;
     if (c.coverImage) art.src = c.coverImage;

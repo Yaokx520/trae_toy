@@ -62,6 +62,5 @@
     "dungeons": "data/dungeons/dungeons.json",
     "realms": "data/poetic-realms/realms.json",
     "dialogues": "data/dialogues/dialogues.json"
-  },
-  "coverQuote": "千金散尽还复来"
+  }
 }
