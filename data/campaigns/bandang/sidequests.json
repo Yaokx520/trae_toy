@@ -163,7 +163,7 @@
       "sound": "pluck",
       "flag": "bd_sq_guoziyi_done",
       "rewards": [
-        "泾阳免胄"
+        "回纥之盟"
       ],
       "chapters": [
         {
@@ -331,16 +331,16 @@
       "description": "一截旧木刻出轮守更次，木面磨得发亮，两端各留一道掌痕。"
     },
     {
-      "name": "泾阳免胄",
-      "icon": "sword",
+      "name": "回纥之盟",
+      "icon": "flag",
       "color": "#9b7845",
       "sidequest": "bd_sq_guoziyi",
       "stats": {
         "ti": 6
       },
       "source": "支线「泾阳单骑」",
-      "use": "体魄 +6：免胄入营，功成不居。",
-      "description": "幻境所留的胄饰，铭记765年泾阳之会，不属颜真卿行迹。"
+      "use": "体魄 +6：回纥之盟既成，守城之力更固。",
+      "description": "幻境所留的军旗，铭记765年泾阳之盟，不属颜真卿行迹。"
     },
     {
       "name": "睢阳粮簿",

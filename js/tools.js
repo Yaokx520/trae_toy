@@ -18,7 +18,7 @@
   function itemIcon(item) {
     item = item || {};
     if (item.image) return '<img class="item-photo" src="' + U.esc(item.image) + '" alt="' + U.esc(item.name || '行囊物品') + '" loading="lazy">';
-    return '<svg class="item-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ui/item-icons.svg#' + U.esc(item.icon || 'keepsake') + '"></use></svg>';
+    return '<svg class="item-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ui/item-icons.svg?v=2#' + U.esc(item.icon || 'keepsake') + '"></use></svg>';
   }
 
   function openItem(name) {
