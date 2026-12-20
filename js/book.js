@@ -264,7 +264,7 @@
       shownSq[sq.id] = true;
       var done = State.get().flags[sq.flag];
       var sb = U.el('button', 'choice', '<span class="c-idx">支</span><span class="c-text">' +
-        (done ? '再入幻境 · ' : '支线 · ') + U.esc(sq.name) + '</span>' +
+        (done ? (sq.dungeon ? '再入副本 · ' : '回看幻境 · ') : '支线 · ') + U.esc(sq.name) + '</span>' +
         '<span class="c-cond">幻境</span>');
       sb.type = 'button';
       sb.addEventListener('click', function () { global.Tools.openSidequest(sq.id); });
@@ -285,7 +285,7 @@
     if (pg.next === '#end') {
       var endPlaces = ch.places || [ch.place];
       endPlaces.forEach(function (pid) {
-        Data.sidequestsOfPlace(pid).forEach(function (sq) {
+        Data.sidequestsOfPlace(pid, ch.id).forEach(function (sq) {
           if (!shownSq[sq.id]) addSqChoice(sq);
         });
         Data.realmsOfPlace(pid).forEach(function (rn) {

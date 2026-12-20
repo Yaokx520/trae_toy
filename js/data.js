@@ -184,8 +184,10 @@
   D.realmsOfPlace = function (placeId) {
     return D.realms.filter(function (r) { return r.place === placeId; });
   };
-  D.sidequestsOfPlace = function (placeId) {
-    return D.sidequests.filter(function (s) { return s.trigger === placeId; });
+  D.sidequestsOfPlace = function (placeId, chapterId) {
+    return D.sidequests.filter(function (s) {
+      return s.trigger === placeId && (!chapterId || !s.chapter || s.chapter === chapterId);
+    });
   };
   D.chapterIndex = function (id) { return D.chapterOrder.indexOf(id); };
   D.nextChapter = function (id) {

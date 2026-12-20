@@ -1,4 +1,358 @@
 {
-  "sidequests": [],
-  "items": []
+  "sidequests": [
+    {
+      "id": "bd_sq_changshan",
+      "name": "常山父子书",
+      "trigger": "changshan",
+      "chapter": "bd2c1",
+      "triggerText": "常山幻境以史事为骨、以未传家书为文学补白；信中之语不冒充原文。",
+      "art": "assets/scenes/bandang/changshan.jpg",
+      "color": "#8c5a44",
+      "sound": "pluck",
+      "flag": "bd_sq_changshan_done",
+      "rewards": [
+        "常山父子札"
+      ],
+      "chapters": [
+        {
+          "title": "常山起兵",
+          "text": "天宝十四载（755年），颜杲卿在常山起兵拒叛。幻境补写父子同署家书的一幕，起兵则依史事。",
+          "choices": [
+            {
+              "text": "先署常山官民之名",
+              "reply": "颜杲卿把郡中公牍压在信下：先安一城，再报一家。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "请季明校核传檄日期",
+              "reply": "颜季明逐字复看，未让急迫误了传令。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "诸郡传令",
+          "text": "颜季明往来传令，联络响应；途中的父子问答为文学补写，不添史无其名的新盟约。",
+          "choices": [
+            {
+              "text": "把回执按郡分置",
+              "reply": "每一份回执各归其处，军令不再混杂。",
+              "effect": {
+                "qian": 2
+              }
+            },
+            {
+              "text": "抄一份要语随身携带",
+              "reply": "颜季明收好副本，继续赶赴下一处。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "死难与记忆",
+          "text": "城陷之后，颜杲卿、颜季明先后死难。幻境不现刑戮，只让家书停在落款；颜真卿后来作《祭侄文稿》，使这段家族记忆长留。",
+          "choices": [
+            {
+              "text": "在家书后补记二人姓名",
+              "reply": "墨迹止在姓名，不添一句渲染。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "收起信笺，与祭文记忆并置",
+              "reply": "一家之痛与一郡之义，都由后人郑重记住。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd_sq_nanlei",
+      "name": "同守一堞",
+      "trigger": "suiyang",
+      "chapter": "bd2c2",
+      "triggerText": "睢阳幻境以更鼓串起轮守、求援与回城；对白为文学补写，二人守志依史，不添归降。",
+      "art": "assets/scenes/bandang/suiyang.jpg",
+      "color": "#6f7884",
+      "sound": "pluck",
+      "flag": "bd_sq_nanlei_done",
+      "rewards": [
+        "同堞更筹"
+      ],
+      "chapters": [
+        {
+          "title": "带伤轮守",
+          "text": "雷万春带伤守堞，南霁云依更次与他轮替。伤状不作细描，只记两人都不肯空下城防。",
+          "choices": [
+            {
+              "text": "接过上半夜更筹",
+              "reply": "南霁云按住更筹：你先歇一阵，城上由我照看。",
+              "effect": {
+                "ti": 2
+              }
+            },
+            {
+              "text": "把巡城路线重新分清",
+              "reply": "雷万春点头，两人各认一段，交接不再误时。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "突围求援",
+          "text": "南霁云率骑突围，到临淮向贺兰进明请兵。对方设宴而无意出兵；幻境只补写几句辞宴之语。",
+          "choices": [
+            {
+              "text": "请撤宴席，先发援兵",
+              "reply": "南霁云辞宴不受，所请仍是睢阳急援。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "拒绝独留，带随骑折返",
+              "reply": "求援不得，他也不取一身富贵，转身向睢阳。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "回城同守",
+          "text": "南霁云突围入城，与雷万春等继续同守。幻境不另造援军，也不把二人的坚守改写成投降。",
+          "choices": [
+            {
+              "text": "交还更筹，照旧轮守",
+              "reply": "更筹从一人手里递到另一人手里，城堞仍有人守。",
+              "effect": {
+                "ti": 3
+              }
+            },
+            {
+              "text": "说明外援未至，共定守备",
+              "reply": "城中据实再作安排，无人以空话邀功。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd_sq_guoziyi",
+      "name": "泾阳单骑",
+      "trigger": "fengxiang",
+      "chapter": "bd2c3",
+      "triggerText": "凤翔幻境忽然翻到765年永泰元年泾阳：此事属郭子仪，绝非颜真卿亲历；阵前问答为文学补写。",
+      "art": "assets/scenes/bandang/hebei.jpg",
+      "color": "#9b7845",
+      "sound": "pluck",
+      "flag": "bd_sq_guoziyi_done",
+      "rewards": [
+        "泾阳免胄"
+      ],
+      "chapters": [
+        {
+          "title": "泾阳临危",
+          "text": "永泰元年（765年），郭子仪驻守泾阳，面对回纥、吐蕃联军，兵力悬殊。史事已标明时地，军帐中的答问则由幻境补写。",
+          "choices": [
+            {
+              "text": "先核城防与骑卒数目",
+              "reply": "郭子仪听毕，只问哪一处最需守备。",
+              "effect": {
+                "qian": 2
+              }
+            },
+            {
+              "text": "请领亲骑，准备出营",
+              "reply": "他没有夸言必胜，只把随身骑从减到最少。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "免胄见回纥",
+          "text": "郭子仪免胄单骑，赴回纥营中相见，以旧交、盟义与利害相劝。以下言辞依史意补写，并非逐字实录。",
+          "choices": [
+            {
+              "text": "先叙昔日并肩之盟",
+              "reply": "回纥诸酋认出郭子仪，戒备稍缓，愿听他说完。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "明陈受诱背盟之害",
+              "reply": "他把彼此利害说透，不以求怜换取退路。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "功成不居",
+          "text": "回纥转而与唐军合力，吐蕃退走。幻境把功劳归于将士与同盟，不将此事移作颜真卿经历。",
+          "choices": [
+            {
+              "text": "请先叙守城将士之功",
+              "reply": "捷报先列众人之劳，郭子仪不独占一笔。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "收束仪卫，仍回泾阳营中",
+              "reply": "营门如常开合，仿佛昨夜只有军令，没有传奇。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd_sq_xuyuan",
+      "name": "睢阳粮簿",
+      "trigger": "suiyang",
+      "chapter": "bd2c4",
+      "triggerText": "睢阳夜幻境以一册粮簿为引：簿中批语属文学补写，张巡、许远分工与韩愈辨诬依史文。",
+      "art": "assets/scenes/bandang/suiyang-night.jpg",
+      "color": "#526b66",
+      "sound": "pluck",
+      "flag": "bd_sq_xuyuan_done",
+      "rewards": [
+        "睢阳粮簿"
+      ],
+      "chapters": [
+        {
+          "title": "城中分工",
+          "text": "许远把军务调度多交张巡，自己筹应粮械，二人同心守城。幻境只补写交接簿册的一幕。",
+          "choices": [
+            {
+              "text": "请张巡核定军需先后",
+              "reply": "张巡按城防标出缓急，许远逐项应办。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "把粮械分册，逐日对勘",
+              "reply": "两册互相印证，谁也不以职分相争。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "粮簿绝境",
+          "text": "外援不至，粮簿上的余数日渐减少。幻境只写核数、减筹与求济，不铺陈饥荒细节。",
+          "choices": [
+            {
+              "text": "核清余数，先应最急之处",
+              "reply": "许远把每笔出入写清，再照城防缓急发放。",
+              "effect": {
+                "qian": 3
+              }
+            },
+            {
+              "text": "再遣求援，簿中如实记日",
+              "reply": "求援的日期添在页边，未到的援兵也不被虚写成希望。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "韩愈辨诬",
+          "text": "后来有人借分工与城陷诬许远。韩愈《张中丞传后叙》辨其让贤、分守与无援，明其并非畏死降敌；幻境账页不作史料。",
+          "choices": [
+            {
+              "text": "抄录韩文辨诬之意于簿后",
+              "reply": "辨诬归史文，账页归幻境，两者界限分明。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "保留许远与张巡共同守城的记载",
+              "reply": "同心守城的事实，不因后人的猜嫌而改写。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "name": "常山父子札",
+      "icon": "page",
+      "color": "#8c5a44",
+      "sidequest": "bd_sq_changshan",
+      "stats": {
+        "shiming": 5
+      },
+      "source": "支线「常山父子书」",
+      "use": "诗名 +5：常山一札，父子之名长存。",
+      "description": "未传家书的幻境摹本，落款清楚，正文不伪称史料。"
+    },
+    {
+      "name": "同堞更筹",
+      "icon": "wood",
+      "color": "#6f7884",
+      "sidequest": "bd_sq_nanlei",
+      "stats": {
+        "ti": 5
+      },
+      "source": "支线「同守一堞」",
+      "use": "体魄 +5：一堞同守，更筹相继。",
+      "description": "一截旧木刻出轮守更次，木面磨得发亮，两端各留一道掌痕。"
+    },
+    {
+      "name": "泾阳免胄",
+      "icon": "sword",
+      "color": "#9b7845",
+      "sidequest": "bd_sq_guoziyi",
+      "stats": {
+        "ti": 6
+      },
+      "source": "支线「泾阳单骑」",
+      "use": "体魄 +6：免胄入营，功成不居。",
+      "description": "幻境所留的胄饰，铭记765年泾阳之会，不属颜真卿行迹。"
+    },
+    {
+      "name": "睢阳粮簿",
+      "icon": "page",
+      "color": "#526b66",
+      "sidequest": "bd_sq_xuyuan",
+      "stats": {
+        "qian": 6
+      },
+      "source": "支线「睢阳粮簿」",
+      "use": "财力 +6：一簿有余数，一城有担当。",
+      "description": "纸页只记核数与日期，末页附韩愈辨诬之意，不将补写冒充史料。"
+    }
+  ]
 }

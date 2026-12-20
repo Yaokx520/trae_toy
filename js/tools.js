@@ -438,7 +438,7 @@
   /* ── 支线 ── */
   function sidequestReward(sq) {
     return { kicker: '支线完成 · 幻境纪念', title: '收得 · ' + sq.name,
-      subtitle: (Data.dungeon(sq.dungeon) || {}).name || '幻境副本已开启', verse: '三章走完，幻境收边，手中的物件替人记着。',
+      subtitle: (Data.dungeon(sq.dungeon) || {}).name || '三章幻境 · 纪念已收', verse: '三章走完，幻境收边，手中的物件替人记着。',
       text: '获得：' + (sq.rewards || []).join('、'), image: sq.art, accent: sq.color || '#9c3b30', sound: 'reward', glyph: '藏',
       filename: sq.name + '-幻境纪念', continueText: '收进诗囊' };
   }
@@ -446,7 +446,8 @@
     var opts = sidequestReward(sq);
     opts.onContinue = function () {
       U.modal({ title: '支线完成 · ' + sq.name,
-        body: '<p>三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。</p><p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p><p class="hint">副本「' + U.esc((Data.dungeon(sq.dungeon) || {}).name || '') + '」已开。</p>',
+        body: '<p>三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。</p><p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p>' +
+          (sq.dungeon ? '<p class="hint">副本「' + U.esc(Data.dungeon(sq.dungeon).name) + '」已开。</p>' : '<p class="hint">此段幻境已经完成，可收起纪念或导出纪念卡。</p>'),
         actions: [
           { text: '导出纪念卡', kind: 'ghost', onClick: function () { Feedback.download(opts).catch(function () {}); return false; } },
           { text: '回书页', kind: 'ghost' }
@@ -472,7 +473,12 @@
   T.openSidequest = function (id) {
     var sq = Data.sidequest(id); if (!sq) return;
     U.closeDrawer(); Data.encounterPeople('sidequest', id);
-    var q = State.sq(id); if (q.done) { T.openDungeon(sq.dungeon); return; }
+    var q = State.sq(id);
+    if (q.done) {
+      if (sq.dungeon) T.openDungeon(sq.dungeon);
+      else showSidequestCompletion(sq);
+      return;
+    }
     var lack = gateLack(sq);
     if (lack) {
       U.modal({ title: '火候未到 · ' + sq.name,
@@ -497,6 +503,7 @@
           (sq.rewards || []).forEach(function (r) { State.collect('item', r); });
         }
         State.save(State.lastSlot());
+        if (q.done && global.Book && Data.page(State.get().pageId)) Book.render(0);
         Feedback.show({ kicker: '关键选择 · ' + sq.name, title: c.text, subtitle: ch.title + ' · 第' + q.step + ' / ' + sq.chapters.length + ' 章',
           verse: ch.title, text: c.reply || '这一念落下，幻境随它改变。', image: sq.art, accent: c.color || sq.color || '#9c3b30',
           sound: c.sound || sq.sound || 'pluck', glyph: ch.title.slice(0, 1), filename: sq.name + '-' + ch.title + '-' + c.text,

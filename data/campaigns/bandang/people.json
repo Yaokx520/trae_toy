@@ -28,10 +28,21 @@
       "alias": "字昕，颜真卿从兄",
       "life": "692—756",
       "tag": "颜常山",
-      "encounter": { "place": "changshan" },
+      "encounter": { "place": "changshan", "sidequest": "bd_sq_changshan" },
       "brief": "常山太守，与颜真卿相约起兵。常山城陷后被押至洛阳，骂贼不屈而死。《正气歌》的「颜常山舌」所指正是他，而非颜真卿。",
-      "relations": [{"to": "yanzhenqing", "text": "从兄弟，平原与常山相呼应"}, {"to": "wentianxiang", "text": "后世正气歌中的前贤"}],
+      "relations": [{"to": "yanzhenqing", "text": "从兄弟，平原与常山相呼应"}, {"to": "yanjiming", "text": "父子，常山同难"}, {"to": "wentianxiang", "text": "后世正气歌中的前贤"}],
       "quote": "为颜常山舌"
+    },
+    {
+      "id": "yanjiming",
+      "name": "颜季明",
+      "alias": "颜杲卿之子",
+      "life": "？—756",
+      "tag": "颜季明",
+      "encounter": { "sidequest": "bd_sq_changshan" },
+      "brief": "颜杲卿之子，常山起兵时承担传令联络。城陷后死难，颜真卿后来在《祭侄文稿》中写下「父陷子死，巢倾卵覆」。支线中的家书与问答为文学补写。",
+      "relations": [{"to": "yangaoqing", "text": "父子，同守常山"}, {"to": "yanzhenqing", "text": "从叔，祭侄文稿作者"}],
+      "quote": "常山传令，姓名长留祭文"
     },
     {
       "id": "xuyuan",
@@ -39,7 +50,7 @@
       "alias": "睢阳太守",
       "life": "709—757",
       "tag": "许睢阳",
-      "encounter": { "place": "suiyang" },
+      "encounter": { "place": "suiyang", "sidequest": "bd_sq_xuyuan" },
       "brief": "睢阳太守，与张巡共同守城。后世关于分工、降死与名节颇有议论，韩愈《张中丞传后叙》曾为二人辨诬。城陷后被押往洛阳，亦遇害。",
       "relations": [{"to": "zhangxun", "text": "同城共守，不应彼此掩没"}],
       "quote": "一城之事，非一人之名"
@@ -50,7 +61,7 @@
       "alias": "魏州顿丘人",
       "life": "？—757",
       "tag": "南八",
-      "encounter": { "place": "suiyang" },
+      "encounter": { "place": "suiyang", "sidequest": "bd_sq_nanlei" },
       "brief": "张巡部将，勇烈而重义。睢阳被围时突围求援，因贺兰进明不肯出兵而返城，最终与张巡等一同死难。",
       "relations": [{"to": "zhangxun", "text": "部将，冒围求援"}],
       "quote": "救兵不至，仍归孤城"
@@ -61,7 +72,7 @@
       "alias": "张巡部将",
       "life": "？—757",
       "tag": "雷将军",
-      "encounter": { "place": "yongqiu" },
+      "encounter": { "place": "yongqiu", "sidequest": "bd_sq_nanlei" },
       "brief": "张巡麾下勇将，从雍丘至睢阳皆有守城事迹。史传中的雷万春并非只有勇猛，也承担着孤城长久坚守的一部分。",
       "relations": [{"to": "zhangxun", "text": "部将，与守雍丘、睢阳"}],
       "quote": "城上每一更，都要有人守"
@@ -109,6 +120,17 @@
       "brief": "建中年间叛乱，颜真卿奉命宣慰时被其拘禁。威逼、劝诱与所谓高位都不能使颜真卿改变立场，最终将其杀害。",
       "relations": [{"to": "yanzhenqing", "text": "宣慰对象与拘禁者"}],
       "quote": "强权可以囚人，不能代人作答"
+    },
+    {
+      "id": "guoziyi",
+      "name": "郭子仪",
+      "alias": "华州郑人，封汾阳郡王",
+      "life": "697—781",
+      "tag": "郭汾阳",
+      "encounter": { "sidequest": "bd_sq_guoziyi" },
+      "brief": "唐代中兴名将，参与平定安史之乱。永泰元年（765）泾阳被围时免胄见回纥，陈说盟义与利害，使回纥转与唐军合力。支线以幻境呈现，不写成颜真卿亲历。",
+      "relations": [{"to": "yanzhenqing", "text": "同世重臣，一文一武，各守其责"}],
+      "quote": "功成而不独居其名"
     },
     {
       "id": "wentianxiang",

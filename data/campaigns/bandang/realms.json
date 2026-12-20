@@ -216,6 +216,87 @@
       "reward": { "poem": "bd_zhengqi", "soul": "正气诗魂", "stats": { "shiming": 10 } },
       "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
       "echo": "二次入：狱灯仍小，纸上的前贤却已经排成很长的路。"
+    },
+    {
+      "id": "bd_r_zhangxunmiao",
+      "name": "真源回望 · 张巡庙",
+      "type": "诗人暗线 · 后世辨名",
+      "place": "qinghe",
+      "art": "assets/scenes/bandang/hebei.jpg",
+      "entry": "读碑",
+      "scene": "真源县门的晨光尚未散尽，书页忽然翻到后世祠前。胡仲弓面对残碑与庭松，重读唐书中的张巡；此时县衙里的读书人尚不知道，自己的名字会怎样被后人辨认。",
+      "prompt": "碑记残缺之后，哪一物仍能替一个人作证？",
+      "music": { "base": "cangshang" },
+      "lines": ["一身肯作偷生计，千古长留不死名", "祠前碑记无寻处，赖有唐书为发明"],
+      "cards": [
+        { "id": "shen", "name": "身", "text": "不肯以偷生为计，首先是不肯背弃平日的自己。", "color": "#9c3b30", "sound": "pluck" },
+        { "id": "song", "name": "松", "text": "庭松如闻战时声，后世的静也有历史的重量。", "color": "#6c7a5d", "sound": "chime" },
+        { "id": "bei", "name": "碑", "text": "碑会残，事实不能随残缺任人改写。", "color": "#8a7e6d", "sound": "paper" },
+        { "id": "shi", "name": "史", "text": "认真修史，是对死者迟来却必要的回答。", "color": "#527f78", "sound": "paper" }
+      ],
+      "dialogue": [
+        { "who": "胡仲弓", "say": "祠前碑字已浅，好在史里还找得到他。" },
+        { "who": "你", "say": "若只记睢阳，可会漏掉清河与真源？" },
+        { "who": "胡仲弓", "say": "所以读人也该从来路读起。未临战时的不低头，同样要紧。" },
+        { "who": "诗魂", "say": "暗线记：这是宋人后世咏张巡，前照早年，不是张巡在真源预见睢阳。" }
+      ],
+      "reward": { "poem": "bd_zhangxunmiao", "soul": "庙松诗魂", "stats": { "shiming": 5 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：庭松仍响，残碑旁多了一册摊开的唐书。"
+    },
+    {
+      "id": "bd_r_pingan",
+      "name": "许州诗史 · 平安",
+      "type": "诗人暗线 · 后世直笔",
+      "place": "xuzhou",
+      "art": "assets/scenes/bandang/suiyang-night.jpg",
+      "entry": "辨直",
+      "scene": "许州馆舍的甲声渐远，诗页翻到宋末。文天祥以《平安》重数颜真卿从平原到白首陷贼的一生；卢杞之排、李希烈之困，都被后人的直笔重新放到日月之下。",
+      "prompt": "白首陷贼，哪一物最不能被囚禁？",
+      "music": { "base": "jiangshanxue" },
+      "lines": ["崎岖坎坷不得志，出入四朝老忠节", "当年幸脱安禄山，白首竟陷李希烈"],
+      "cards": [
+        { "id": "jie", "name": "节", "text": "四朝屡进屡退，所守却没有随官职迁走。", "color": "#9c3b30", "sound": "sword" },
+        { "id": "lao", "name": "老", "text": "白首不是免于选择的理由，反而使选择更清楚。", "color": "#8a7e6d", "sound": "pluck" },
+        { "id": "ri", "name": "日", "text": "日月之下，排挤与威逼终须接受后来者的辨认。", "color": "#c9a84f", "sound": "moon" },
+        { "id": "bi", "name": "笔", "text": "后人的笔直书前人的直，使事实不被权门遮住。", "color": "#527f78", "sound": "paper" }
+      ],
+      "dialogue": [
+        { "who": "文天祥", "say": "莫只写他怎样死，还要写谁把他推到刀前。" },
+        { "who": "你", "say": "所以诗里既写李希烈，也不放过卢杞。" },
+        { "who": "文天祥", "say": "忠节若只归死者，活人的责任便被轻轻放过了。" },
+        { "who": "诗魂", "say": "暗线记：《平安》为后世咏颜之作，本章借其辨明许州之困，不作为现场唱和。" }
+      ],
+      "reward": { "poem": "bd_pingan", "soul": "平安诗魂", "stats": { "shiming": 6 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：门外甲影仍在，诗页上的日月却比灯更亮。"
+    },
+    {
+      "id": "bd_r_lugongci",
+      "name": "蔡州霜柏 · 寄题蔡州鲁公祠堂",
+      "type": "后世咏叹 · 以柏写节",
+      "place": "caizhou",
+      "art": "assets/scenes/bandang/pingyuan.jpg",
+      "entry": "谒祠",
+      "scene": "龙兴寺的旧事沉入史册，后世鲁公祠堂前霜色初落。洪朋寄题一首长诗，不写神灵显赫，只写岁寒之后仍立着的松柏，以及遗迹中仿佛可辨的呼吸。",
+      "prompt": "岁寒之后，哪一物最像鲁公留在人间的气息？",
+      "music": { "base": "tiandi" },
+      "lines": ["鲁公岩壑姿，劲气不可及", "岁寒万物尽，松柏当霜立"],
+      "cards": [
+        { "id": "bo", "name": "柏", "text": "不借春夏自夸，霜降时才见根深。", "color": "#527f78", "sound": "pluck" },
+        { "id": "shuang", "name": "霜", "text": "霜不是勋章，只是使人无法假装考验不存在。", "color": "#8a7e6d", "sound": "chime" },
+        { "id": "ci", "name": "祠", "text": "祠堂收留纪念，也提醒来者不要把纪念变成空谈。", "color": "#b66a3d", "sound": "paper" },
+        { "id": "qing", "name": "青", "text": "丹青若有呼吸，是因为画外的人生真曾不屈。", "color": "#c9a84f", "sound": "moon" }
+      ],
+      "dialogue": [
+        { "who": "洪朋", "say": "岁寒之后，万物都低下头，松柏却不必学它们。" },
+        { "who": "你", "say": "可他留在世上的，不只是一棵松柏的影子。" },
+        { "who": "洪朋", "say": "是。还有窜斥相袭时不改的话，蔡州临难时不乱的身。" },
+        { "who": "诗魂", "say": "后世诗境记：祠堂与寄题均在颜公身后，诗只负责辨认，不替他补写遗言。" }
+      ],
+      "reward": { "poem": "bd_lugongci", "soul": "霜柏诗魂", "stats": { "shiming": 8 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：霜柏未改，祠堂石阶上的落叶又被扫净了一层。"
     }
   ]
 }
