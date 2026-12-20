@@ -19,9 +19,9 @@
     "baijuyi"
   ],
   "storageKey": "yuanbai.v1",
-  "tocTip": "卷一 京华同年　卷二 仙游寺夜话　卷三 符离旧草　卷四 渭村守孝　卷五 江州夜雨　卷六 忠州种花　卷七 杭州冬雪　卷八 汉水诗筒　卷九 人间雪满",
+  "tocTip": "卷一 青年：京华同年 · 仙游寺夜话 · 符离旧草｜卷二 壮年：渭村守孝 · 江州夜雨 · 忠州种花 · 杭州冬雪｜卷三 老年：汉水诗筒 · 人间雪满",
   "mapTitle": "元白行迹图",
-  "mapTip": "点朱印听守卷人讲古；印色淡者为尚未走到，印色实者为已行之处。本卷列长安、盩厔、宿州、渭南、江州、忠州、杭州、襄阳、洛阳九地。",
+  "mapTip": "点朱印听守卷人讲古；印色淡者为尚未走到，印色实者为已行之处。本卷列长安、盩厔、宿州、渭南、江州、忠州、杭州、襄阳、洛阳九地。本卷另有十处诗境、三条支线，随章回末页开启。",
   "introTracks": [
     "cangshang"
   ],
@@ -99,6 +99,7 @@
     "places": "data/campaigns/yuanbai/places.json",
     "people": "data/campaigns/yuanbai/people.json",
     "portraits": "data/campaigns/yuanbai/portraits.json",
-    "realms": "data/campaigns/yuanbai/realms.json"
+    "realms": "data/campaigns/yuanbai/realms.json",
+    "sidequests": "data/campaigns/yuanbai/sidequests.json"
   }
 }

@@ -5,7 +5,7 @@
       "name": "长安郊原 · 赋得古原草送别",
       "type": "即景成诗",
       "place": "changan",
-      "art": "assets/paintings/ink-mountain.svg",
+      "art": "assets/scenes/yuanbai/yb_guyuan.jpg",
       "entry": "踏青",
       "scene": "长安城南，春原无际。古道被新草掩了一半，远处城郭淡淡。少年白居易勒马，把一纸诗稿递给同行者。",
       "prompt": "野火烧过，春风又起。先取哪一物入诗？",
@@ -113,123 +113,11 @@
       "echo": "二次入：原上草色如初，有人把你的诗稿压在石下，怕风再吹走。"
     },
     {
-      "id": "yb_r_changhen",
-      "name": "马嵬雨铃 · 长恨歌",
-      "type": "以事入诗",
-      "place": "changan",
-      "art": "assets/paintings/ink-city.svg",
-      "entry": "听雨",
-      "scene": "仙游寺夜话，窗外雨声不绝。陈鸿说起马嵬，王质夫添酒。白居易执笔，纸上先落下「汉皇」二字。",
-      "prompt": "霓裳未歇，鼙鼓将至。先写哪一段？",
-      "music": {
-        "base": "cangshang",
-        "cards": {
-          "chang": "cangshang",
-          "gu": "cangshang",
-          "ling": "cangshang",
-          "ni": "cangshang",
-          "tai": "cangshang",
-          "yue": "cangshang",
-          "han": "cangshang",
-          "bi": "cangshang"
-        }
-      },
-      "lines": [
-        "渔阳鼙鼓动地来",
-        "惊破霓裳羽衣曲"
-      ],
-      "cards": [
-        {
-          "id": "chang",
-          "name": "裳",
-          "text": "霓裳一曲，舞到一半。",
-          "color": "#c9a84f",
-          "sound": "moon"
-        },
-        {
-          "id": "gu",
-          "name": "鼓",
-          "text": "鼙鼓从渔阳来，声比雨急。",
-          "color": "#8a7e6d",
-          "sound": "chime"
-        },
-        {
-          "id": "ling",
-          "name": "铃",
-          "text": "栈道雨铃，一声一声。",
-          "color": "#b66a3d",
-          "sound": "wine"
-        },
-        {
-          "id": "ni",
-          "name": "泥",
-          "text": "马嵬坡下的泥，掩了钗钿。",
-          "color": "#ba8291",
-          "sound": "pluck"
-        },
-        {
-          "id": "tai",
-          "name": "台",
-          "text": "长生殿的台阶，夜里无人。",
-          "color": "#a8b5b4",
-          "sound": "goose"
-        },
-        {
-          "id": "yue",
-          "name": "月",
-          "text": "七月七日的月，照过两个人。",
-          "color": "#527f78",
-          "sound": "boat"
-        },
-        {
-          "id": "han",
-          "name": "恨",
-          "text": "天长地久，也有尽时。",
-          "color": "#9c8f7a",
-          "sound": "sword"
-        },
-        {
-          "id": "bi",
-          "name": "笔",
-          "text": "笔停了，雨还没停。",
-          "color": "#6c7a5d",
-          "sound": "chime"
-        }
-      ],
-      "dialogue": [
-        {
-          "who": "陈鸿",
-          "say": "这一段，该有人记下来。"
-        },
-        {
-          "who": "王质夫",
-          "say": "记史太硬，不如作诗。"
-        },
-        {
-          "who": "白居易",
-          "say": "诗也写不尽。"
-        },
-        {
-          "who": "白居易",
-          "say": "写到「此恨绵绵」便住。"
-        }
-      ],
-      "reward": {
-        "poem": "yb_changhen",
-        "soul": "长恨诗魂",
-        "stats": {
-          "shiming": 8
-        }
-      },
-      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
-      "echo": "二次入：雨声如旧，纸上「长恨」二字已干。"
-    },
-    {
       "id": "yb_r_lisi",
       "name": "沧海巫山 · 离思",
       "type": "以情入境",
       "place": "changan",
-      "art": "assets/paintings/ink-river.svg",
+      "art": "assets/scenes/yuanbai/yb_lisi.jpg",
       "entry": "临水",
       "scene": "韦丛走后，元稹常在水边久坐。江面开阔，远处山影如黛，渡口的花开了又谢。",
       "prompt": "见过沧海，别处的水便难了。取哪一象？",
@@ -337,123 +225,275 @@
       "echo": "二次入：花丛依旧，元稹没有回头。"
     },
     {
-      "id": "yb_r_qianbei",
-      "name": "旧衣泥酒 · 遣悲怀",
-      "type": "以物起兴",
-      "place": "changan",
-      "art": "assets/paintings/ink-city.svg",
-      "entry": "理箧",
-      "scene": "旧居小屋，箱箧半开。一件补过的衣裳，一支拔过的金钗，桌上是未动的粗饭。元稹一件件理过去。",
-      "prompt": "百事都已过去，百事都还在。先拈哪一件？",
+      "id": "yb_r_changhen",
+      "name": "仙游夜话 · 长恨歌",
+      "type": "以事入诗",
+      "place": "zhouzhi",
+      "art": "assets/scenes/yuanbai/yb_changhen.jpg",
+      "entry": "听雨",
+      "scene": "仙游寺夜话，窗外雨声不绝。陈鸿说起马嵬，王质夫添酒。白居易执笔，纸上先落下「汉皇」二字。",
+      "prompt": "霓裳未歇，鼙鼓将至。先写哪一段？",
       "music": {
         "base": "cangshang",
         "cards": {
-          "yi": "cangshang",
-          "qie": "cangshang",
-          "chai": "cangshang",
-          "jiu": "cangshang",
-          "fan": "cangshang",
-          "deng": "cangshang",
-          "ai": "cangshang",
-          "hui": "cangshang"
+          "chang": "cangshang",
+          "gu": "cangshang",
+          "ling": "cangshang",
+          "ni": "cangshang",
+          "tai": "cangshang",
+          "yue": "cangshang",
+          "han": "cangshang",
+          "bi": "cangshang"
         }
       },
       "lines": [
-        "顾我无衣搜荩箧",
-        "泥他沽酒拔金钗"
+        "渔阳鼙鼓动地来",
+        "惊破霓裳羽衣曲"
       ],
       "cards": [
         {
-          "id": "yi",
-          "name": "衣",
-          "text": "衣裳补过，针脚细密。",
+          "id": "chang",
+          "name": "裳",
+          "text": "霓裳一曲，舞到一半。",
           "color": "#c9a84f",
           "sound": "moon"
         },
         {
-          "id": "qie",
-          "name": "箧",
-          "text": "箱子翻遍，只为找他一件体面衣。",
+          "id": "gu",
+          "name": "鼓",
+          "text": "鼙鼓从渔阳来，声比雨急。",
           "color": "#8a7e6d",
           "sound": "chime"
         },
         {
-          "id": "chai",
-          "name": "钗",
-          "text": "金钗拔下，换了薄酒。",
+          "id": "ling",
+          "name": "铃",
+          "text": "栈道雨铃，一声一声。",
           "color": "#b66a3d",
           "sound": "wine"
         },
         {
-          "id": "jiu",
-          "name": "酒",
-          "text": "酒不烈，日子苦。",
+          "id": "ni",
+          "name": "泥",
+          "text": "马嵬坡下的泥，掩了钗钿。",
           "color": "#ba8291",
           "sound": "pluck"
         },
         {
-          "id": "fan",
-          "name": "饭",
-          "text": "粗饭冷了，还摆在原处。",
+          "id": "tai",
+          "name": "台",
+          "text": "长生殿的台阶，夜里无人。",
           "color": "#a8b5b4",
           "sound": "goose"
         },
         {
-          "id": "deng",
-          "name": "灯",
-          "text": "灯芯短，夜里缝衣。",
+          "id": "yue",
+          "name": "月",
+          "text": "七月七日的月，照过两个人。",
           "color": "#527f78",
           "sound": "boat"
         },
         {
-          "id": "ai",
-          "name": "哀",
-          "text": "贫贱夫妻，百事都哀。",
+          "id": "han",
+          "name": "恨",
+          "text": "天长地久，也有尽时。",
           "color": "#9c8f7a",
           "sound": "sword"
         },
         {
-          "id": "hui",
-          "name": "灰",
-          "text": "香灰冷了，无人再添。",
+          "id": "bi",
+          "name": "笔",
+          "text": "笔停了，雨还没停。",
           "color": "#6c7a5d",
           "sound": "chime"
         }
       ],
       "dialogue": [
         {
-          "who": "元稹",
-          "say": "她在时，我不觉得苦。"
+          "who": "陈鸿",
+          "say": "这一段，该有人记下来。"
         },
         {
-          "who": "元稹",
-          "say": "如今才知道，那是她替我挡了。"
+          "who": "王质夫",
+          "say": "记史太硬，不如作诗。"
         },
         {
-          "who": "诗魂",
-          "say": "写下来，便不算白过。"
+          "who": "白居易",
+          "say": "诗也写不尽。"
         },
         {
-          "who": "元稹",
-          "say": "诚知此恨人人有。"
+          "who": "白居易",
+          "say": "写到「此恨绵绵」便住。"
         }
       ],
       "reward": {
-        "poem": "yb_qianbei",
-        "soul": "旧箧诗魂",
+        "poem": "yb_changhen",
+        "soul": "长恨诗魂",
         "stats": {
-          "shiming": 6
+          "shiming": 8
         }
       },
       "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
-      "echo": "二次入：箱箧已合，桌上多了一双筷子。"
+      "echo": "二次入：雨声如旧，纸上「长恨」二字已干。"
+    },
+    {
+      "id": "yb_r_qianbie",
+      "name": "符离纸鸢 · 潜别离",
+      "type": "以别入诗",
+      "place": "suzhou",
+      "art": "assets/scenes/yuanbai/yb_qianbie.jpg",
+      "entry": "送旧",
+      "scene": "符离汴水渡头，柳色很深。邻女湘灵将要远嫁，纸鸢断线，落在对岸麦田。白居易站在渡头，没有哭。",
+      "prompt": "不得哭，不得语。先藏住哪一字？",
+      "music": {
+        "base": "cangshang",
+        "cards": {
+          "liu": "cangshang",
+          "yuan": "cangshang",
+          "du": "cangshang",
+          "lei": "cangshang"
+        }
+      },
+      "lines": [
+        "不得哭，潜别离；不得语，暗相思",
+        "两心之外无人知"
+      ],
+      "cards": [
+        {
+          "id": "liu",
+          "name": "柳",
+          "text": "柳条折了还会青，人却未必回来。",
+          "color": "#6c7a5d",
+          "sound": "pluck"
+        },
+        {
+          "id": "yuan",
+          "name": "鸢",
+          "text": "线断时，没人喊。",
+          "color": "#b66a3d",
+          "sound": "pluck"
+        },
+        {
+          "id": "du",
+          "name": "渡",
+          "text": "船一开，两岸都成了别处。",
+          "color": "#527f78",
+          "sound": "pluck"
+        },
+        {
+          "id": "lei",
+          "name": "泪",
+          "text": "泪不能落，落在诗里。",
+          "color": "#8a7e6d",
+          "sound": "pluck"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "湘灵",
+          "say": "你别送。"
+        },
+        {
+          "who": "白居易",
+          "say": "我不送，只站一会儿。"
+        },
+        {
+          "who": "白居易",
+          "say": "这两句，谁也不给看。"
+        }
+      ],
+      "reward": {
+        "poem": "yb_qianbie",
+        "soul": "暗思诗魂",
+        "stats": {
+          "shiming": 5
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：渡头无人，纸鸢还挂在柳梢。"
+    },
+    {
+      "id": "yb_r_guanmai",
+      "name": "渭村五月 · 观刈麦",
+      "type": "即事名篇",
+      "place": "weinan",
+      "art": "assets/scenes/yuanbai/yb_guanmai.jpg",
+      "entry": "看麦",
+      "scene": "渭村五月，田家少闲月。白居易沿田埂走过，看农人刈麦，看孩童拾穗，日头落在背上。",
+      "prompt": "足蒸暑土气，背灼炎天光。先写哪一处辛苦？",
+      "music": {
+        "base": "zaomeng",
+        "cards": {
+          "mai": "zaomeng",
+          "sui": "zaomeng",
+          "tu": "zaomeng",
+          "kui": "zaomeng"
+        }
+      },
+      "lines": [
+        "田家少闲月，五月人倍忙",
+        "念此私自愧，尽日不能忘"
+      ],
+      "cards": [
+        {
+          "id": "mai",
+          "name": "麦",
+          "text": "麦浪很亮，腰却直不起来。",
+          "color": "#c9a84f",
+          "sound": "pluck"
+        },
+        {
+          "id": "sui",
+          "name": "穗",
+          "text": "拾穗的人，筐总是浅的。",
+          "color": "#b66a3d",
+          "sound": "pluck"
+        },
+        {
+          "id": "tu",
+          "name": "土",
+          "text": "暑气从脚底往上蒸。",
+          "color": "#8a7e6d",
+          "sound": "pluck"
+        },
+        {
+          "id": "kui",
+          "name": "愧",
+          "text": "不事农桑，却岁晏有余粮。",
+          "color": "#9c3b30",
+          "sound": "pluck"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "邻翁",
+          "say": "使君也来看麦？"
+        },
+        {
+          "who": "白居易",
+          "say": "来看你们，也看我自己。"
+        },
+        {
+          "who": "白居易",
+          "say": "这一句惭愧，不能删。"
+        }
+      ],
+      "reward": {
+        "poem": "yb_guanmai",
+        "soul": "民瘼诗魂",
+        "stats": {
+          "shiming": 5
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：麦已收过，田埂上仍有一行很深的脚印。"
     },
     {
       "id": "yb_r_pipa",
       "name": "浔阳江头 · 琵琶行",
       "type": "以声相认",
       "place": "jiangzhou",
-      "art": "assets/paintings/ink-river.svg",
+      "art": "assets/scenes/yuanbai/yb_pipa.jpg",
       "entry": "夜送",
       "scene": "浔阳江头，夜送客。枫叶荻花，秋声满岸。邻舟忽有琵琶声，京城旧腔，拨得人心一沉。",
       "prompt": "千呼万唤，半面琵琶。先听哪一声？",
@@ -561,123 +601,87 @@
       "echo": "二次入：邻舟还在，琵琶女只弹了半曲便停，等你把旧句续上。"
     },
     {
-      "id": "yb_r_wen",
-      "name": "通州夜雨 · 闻乐天授江州司马",
-      "type": "千里同听",
-      "place": "jiangzhou",
-      "art": "assets/paintings/ink-river.svg",
-      "entry": "听雨",
-      "scene": "通州贬所，病榻残灯。信使冒雨而来，只说了一句：白二十二贬江州。元稹撑身坐起，窗外雨声大作。",
-      "prompt": "病中惊坐，唯有灯与雨。先取哪一物？",
+      "id": "yb_r_zhongtao",
+      "name": "东坡花信 · 种桃杏",
+      "type": "以花自宽",
+      "place": "zhongzhou",
+      "art": "assets/scenes/yuanbai/yb_zhongtao.jpg",
+      "entry": "种花",
+      "scene": "忠州东坡，土薄，不宜谷。白居易荷锄开垄，种桃杏，也种一点归来的指望。",
+      "prompt": "无论海角与天涯，先种哪一株？",
       "music": {
-        "base": "cangshang",
+        "base": "zaomeng",
         "cards": {
-          "deng": "cangshang",
-          "bing": "cangshang",
-          "yu": "cangshang",
-          "xin": "cangshang",
-          "chuang": "cangshang",
-          "ye": "cangshang",
-          "bi": "cangshang",
-          "meng": "cangshang"
+          "tao": "zaomeng",
+          "xing": "zaomeng",
+          "po": "zaomeng",
+          "xin": "zaomeng"
         }
       },
       "lines": [
-        "残灯无焰影幢幢",
-        "垂死病中惊坐起"
+        "忠州且作三年计，种杏栽桃拟待花",
+        "无论海角与天涯，大抵心安即是家"
       ],
       "cards": [
         {
-          "id": "deng",
-          "name": "灯",
-          "text": "残灯无焰，影子乱晃。",
-          "color": "#c9a84f",
-          "sound": "moon"
-        },
-        {
-          "id": "bing",
-          "name": "病",
-          "text": "病到垂死，还是被惊醒。",
-          "color": "#8a7e6d",
-          "sound": "chime"
-        },
-        {
-          "id": "yu",
-          "name": "雨",
-          "text": "暗风吹雨，打进寒窗。",
-          "color": "#b66a3d",
-          "sound": "wine"
-        },
-        {
-          "id": "xin",
-          "name": "信",
-          "text": "一封贬书，两行旧名。",
+          "id": "tao",
+          "name": "桃",
+          "text": "桃先开花，像先到的信。",
           "color": "#ba8291",
           "sound": "pluck"
         },
         {
-          "id": "chuang",
-          "name": "窗",
-          "text": "窗纸破了，风先进来。",
-          "color": "#a8b5b4",
-          "sound": "goose"
+          "id": "xing",
+          "name": "杏",
+          "text": "杏核很硬，土里却软。",
+          "color": "#b66a3d",
+          "sound": "pluck"
         },
         {
-          "id": "ye",
-          "name": "夜",
-          "text": "夜很深，没有可以说话的人。",
+          "id": "po",
+          "name": "坡",
+          "text": "坡地瘦，花不嫌。",
+          "color": "#8a7e6d",
+          "sound": "pluck"
+        },
+        {
+          "id": "xin",
+          "name": "信",
+          "text": "信从通州来，带一点药香。",
           "color": "#527f78",
-          "sound": "boat"
-        },
-        {
-          "id": "bi",
-          "name": "笔",
-          "text": "提笔只写得四句。",
-          "color": "#9c8f7a",
-          "sound": "sword"
-        },
-        {
-          "id": "meng",
-          "name": "梦",
-          "text": "梦里他还在长安。",
-          "color": "#6c7a5d",
-          "sound": "chime"
+          "sound": "pluck"
         }
       ],
       "dialogue": [
         {
-          "who": "元稹",
-          "say": "九江？他那样的人，也贬？"
+          "who": "州吏",
+          "say": "使君，花有何用？"
         },
         {
-          "who": "信使",
-          "say": "诏已下了。"
+          "who": "白居易",
+          "say": "让人肯上来看一眼。"
         },
         {
-          "who": "元稹",
-          "say": "替我研墨。"
-        },
-        {
-          "who": "元稹",
-          "say": "暗风吹雨入寒窗。"
+          "who": "白居易",
+          "say": "花开那日，替我给微之留一枝。"
         }
       ],
       "reward": {
-        "poem": "yb_wenjiangzhou",
-        "soul": "残灯诗魂",
+        "poem": "yb_zhongtao",
+        "soul": "心安诗魂",
         "stats": {
-          "shiming": 8
+          "shiming": 5
         }
       },
       "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
-      "echo": "二次入：残灯如旧，案上多了一封寄往江州的信。"
+      "echo": "二次入：桃杏已成行，石阶被看花人踩得发亮。"
     },
     {
       "id": "yb_r_qiantang",
       "name": "白沙堤上 · 钱塘湖春行",
       "type": "即景成诗",
       "place": "hangzhou",
-      "art": "assets/paintings/ink-river.svg",
+      "art": "assets/scenes/yuanbai/yb_qiantang.jpg",
       "entry": "行春",
       "scene": "孤山寺北，春水初平。早莺争树，新燕啄泥。白居易沿湖徐行，走到白沙堤，仍嫌路短。",
       "prompt": "春色太多，先写哪一处？",
@@ -785,11 +789,87 @@
       "echo": "二次入：莺燕依旧，堤上有人认出了刺史。"
     },
     {
+      "id": "yb_r_zhoudu",
+      "name": "汉水灯残 · 舟中读元九诗",
+      "type": "以诗为信",
+      "place": "xiangyang",
+      "art": "assets/scenes/yuanbai/yb_zhoudu.jpg",
+      "entry": "夜读",
+      "scene": "汉水夜航，船过襄阳。白居易把元稹的诗卷在灯前展开，灯芯结了花，天还没亮。",
+      "prompt": "诗尽灯残，逆风打船。先记哪一刻？",
+      "music": {
+        "base": "cangshang",
+        "cards": {
+          "deng": "cangshang",
+          "juan": "cangshang",
+          "lang": "cangshang",
+          "zuo": "cangshang"
+        }
+      },
+      "lines": [
+        "把君诗卷灯前读，诗尽灯残天未明",
+        "眼痛灭灯犹暗坐，逆风吹浪打船声"
+      ],
+      "cards": [
+        {
+          "id": "deng",
+          "name": "灯",
+          "text": "灯残了，字还在。",
+          "color": "#c9a84f",
+          "sound": "pluck"
+        },
+        {
+          "id": "juan",
+          "name": "卷",
+          "text": "纸角有他押过的痕。",
+          "color": "#8a7e6d",
+          "sound": "pluck"
+        },
+        {
+          "id": "lang",
+          "name": "浪",
+          "text": "逆风吹浪，船像被人推回。",
+          "color": "#527f78",
+          "sound": "pluck"
+        },
+        {
+          "id": "zuo",
+          "name": "坐",
+          "text": "灭了灯，还要再坐一会儿。",
+          "color": "#6c7a5d",
+          "sound": "pluck"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "白居易",
+          "say": "微之的字，越看越瘦。"
+        },
+        {
+          "who": "船工",
+          "say": "先生，该歇了。"
+        },
+        {
+          "who": "白居易",
+          "say": "再读一页，就一页。"
+        }
+      ],
+      "reward": {
+        "poem": "yb_zhoudu",
+        "soul": "灯残诗魂",
+        "stats": {
+          "shiming": 5
+        }
+      },
+      "failText": "只捉住一字，余句散入风里，境就淡了。不扣分，改日再来。",
+      "echo": "二次入：舱中灯已熄，诗卷却像还摊在膝上。"
+    },
+    {
       "id": "yb_r_meng",
       "name": "人间雪满 · 梦微之",
       "type": "以梦续旧",
-      "place": "hangzhou",
-      "art": "assets/paintings/ink-snow.svg",
+      "place": "luoyang",
+      "art": "assets/campaigns/yuanbai-hangzhou-snow.jpg",
       "entry": "入梦",
       "scene": "夜来携手同游，醒来泪湿衣巾。漳浦老身三度病，咸阳宿草八回秋。窗外是雪，梦中是长安。",
       "prompt": "君埋泉下，我寄人间。先接哪一句？",

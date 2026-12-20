@@ -1,0 +1,211 @@
+{
+  "sidequests": [
+    {
+      "id": "yb_sq_shitong",
+      "name": "诗筒不歇",
+      "trigger": "changan",
+      "triggerText": "贞元坊寓所，驿卒抱来一只旧竹筒。",
+      "art": "assets/scenes/yuanbai/yb_guyuan.jpg",
+      "color": "#9c3b30",
+      "sound": "pluck",
+      "flag": "yb_sq_shitong_done",
+      "rewards": [
+        "竹诗筒"
+      ],
+      "chapters": [
+        {
+          "title": "裂筒",
+          "text": "竹筒裂了一道缝，里面还有元稹没寄出的半首诗。",
+          "choices": [
+            {
+              "text": "补上竹篾，再寄回去",
+              "reply": "你把裂缝缠好，顺手也塞进两句。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "只读不答",
+              "reply": "读到半夜，还是提笔回了。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "驿路",
+          "text": "驿卒问：两位大人一年要寄多少回？",
+          "choices": [
+            {
+              "text": "数给他听",
+              "reply": "数到一半，两人都笑了。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "让他也念一句",
+              "reply": "驿卒念得磕绊，却记住了。",
+              "effect": {
+                "ti": 1,
+                "shiming": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yb_sq_zhiyuan",
+      "name": "断线纸鸢",
+      "trigger": "suzhou",
+      "triggerText": "符离巷口，孩子们的纸鸢挂在老槐上。",
+      "art": "assets/scenes/yuanbai/yb_qianbie.jpg",
+      "color": "#b66a3d",
+      "sound": "pluck",
+      "flag": "yb_sq_zhiyuan_done",
+      "rewards": [
+        "断线纸鸢"
+      ],
+      "chapters": [
+        {
+          "title": "上树",
+          "text": "树不高，枝却脆。孩子们都不敢上去。",
+          "choices": [
+            {
+              "text": "亲自上树取鸢",
+              "reply": "纸鸢下来了，袖口挂破一线。",
+              "effect": {
+                "ti": 2
+              }
+            },
+            {
+              "text": "扶梯让孩子自己取",
+              "reply": "孩子取下来，先向你道谢。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "重放",
+          "text": "纸鸢补好，线却只剩一段。",
+          "choices": [
+            {
+              "text": "放低到河滩上放",
+              "reply": "纸鸢飞不高，孩子仍很开心。",
+              "effect": {
+                "ti": 1,
+                "shiming": 1
+              }
+            },
+            {
+              "text": "把线留给他们",
+              "reply": "你说，线短也能放。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yb_sq_bianji",
+      "name": "香山编集",
+      "trigger": "luoyang",
+      "triggerText": "香山寺僧来请：白公，集子该编第几函了？",
+      "art": "assets/campaigns/yuanbai-hangzhou-snow.jpg",
+      "color": "#527f78",
+      "sound": "pluck",
+      "flag": "yb_sq_bianji_done",
+      "rewards": [
+        "香山集页"
+      ],
+      "chapters": [
+        {
+          "title": "旧稿",
+          "text": "旧稿里有元稹的批语，墨色比正文淡。",
+          "choices": [
+            {
+              "text": "照原样收入",
+              "reply": "批语也收，像是他还在旁边。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "另抄一册清稿",
+              "reply": "清稿整齐，你却把原稿留在手边。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "藏寺",
+          "text": "寺僧问藏于何处，才不怕水火。",
+          "choices": [
+            {
+              "text": "分藏两处寺院",
+              "reply": "一部在东林，一部在圣善。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "再送一卷给寺中少年",
+              "reply": "少年接过，先念了一句。",
+              "effect": {
+                "ti": 1,
+                "shiming": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "name": "竹诗筒",
+      "icon": "scroll",
+      "color": "#9c3b30",
+      "sidequest": "yb_sq_shitong",
+      "stats": {
+        "shiming": 3
+      },
+      "source": "支线「诗筒不歇」",
+      "use": "诗名 +3：诗筒虽旧，驿路常新。",
+      "description": "筒身缠过新篾，里面仍有墨香。"
+    },
+    {
+      "name": "断线纸鸢",
+      "icon": "kite",
+      "color": "#b66a3d",
+      "sidequest": "yb_sq_zhiyuan",
+      "stats": {
+        "ti": 2,
+        "shiming": 1
+      },
+      "source": "支线「断线纸鸢」",
+      "use": "体魄 +2、诗名 +1：线短也能放。",
+      "description": "纸面补过一角，骨架还很轻。"
+    },
+    {
+      "name": "香山集页",
+      "icon": "page",
+      "color": "#527f78",
+      "sidequest": "yb_sq_bianji",
+      "stats": {
+        "shiming": 5
+      },
+      "source": "支线「香山编集」",
+      "use": "诗名 +5：集页分藏，诗不随水火。",
+      "description": "页边有淡淡的批语，不署名也认得。"
+    }
+  ]
+}

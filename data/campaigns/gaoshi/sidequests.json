@@ -1,0 +1,344 @@
+{
+  "sidequests": [
+    {
+      "id": "gs_sq_qin",
+      "name": "董琴师的一曲",
+      "trigger": "songzhou",
+      "triggerText": "宋州酒肆，董庭兰临行，琴弦却断了一根。",
+      "art": "assets/scenes/gaoshi/gs_dongda.jpg",
+      "color": "#b66a3d",
+      "sound": "pluck",
+      "flag": "gs_sq_qin_done",
+      "rewards": [
+        "琴囊旧弦"
+      ],
+      "chapters": [
+        {
+          "title": "续弦",
+          "text": "城中无好弦，只有猎弓上的旧弦。",
+          "choices": [
+            {
+              "text": "以弓弦暂续",
+              "reply": "声硬了些，却更能压雪。",
+              "effect": {
+                "ti": 2
+              }
+            },
+            {
+              "text": "寻遍乐工借弦",
+              "reply": "借来一根旧丝弦，琴音缓了。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "听曲",
+          "text": "一曲将终，董庭兰问：此去何处有知音？",
+          "choices": [
+            {
+              "text": "答以天下",
+              "reply": "你说，天下谁人不识君。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "答以前路",
+              "reply": "前路若无知音，就回来再弹。",
+              "effect": {
+                "ti": 1,
+                "shiming": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gs_sq_fenghuo",
+      "name": "烽燧传讯",
+      "trigger": "jibei",
+      "triggerText": "蓟北烽燧，夜里有三堆火该点，守卒却只剩两人。",
+      "art": "assets/scenes/gaoshi/gs_jimen.jpg",
+      "color": "#9c3b30",
+      "sound": "pluck",
+      "flag": "gs_sq_fenghuo_done",
+      "rewards": [
+        "烽燧木券"
+      ],
+      "chapters": [
+        {
+          "title": "分火",
+          "text": "三燧相隔十里，风雪正大。",
+          "choices": [
+            {
+              "text": "自请守最远一燧",
+              "reply": "你走了半夜，火按时起了。",
+              "effect": {
+                "ti": 3
+              }
+            },
+            {
+              "text": "调度骑兵分赴",
+              "reply": "骑兵踏雪而去，火光连成一线。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "验讯",
+          "text": "天亮后军吏问：可曾见敌？",
+          "choices": [
+            {
+              "text": "如实答未见",
+              "reply": "未见就是未见，烽燧不为邀功。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "把风雪也记入牒",
+              "reply": "牒上多了一行：雪深二尺。",
+              "effect": {
+                "ti": 1,
+                "qian": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gs_sq_machang",
+      "name": "凉州马价",
+      "trigger": "liangzhou",
+      "triggerText": "凉州市上，军吏与胡商争马价，谁也不肯让。",
+      "art": "assets/scenes/gaoshi/gs_baixue.jpg",
+      "color": "#c9a84f",
+      "sound": "pluck",
+      "flag": "gs_sq_machang_done",
+      "rewards": [
+        "夜光杯"
+      ],
+      "chapters": [
+        {
+          "title": "相马",
+          "text": "一匹枣骝马站在雪中，牙口与蹄筋都要细看。",
+          "choices": [
+            {
+              "text": "亲自相马定价",
+              "reply": "你报了一个两边都沉默的价。",
+              "effect": {
+                "qian": 4
+              }
+            },
+            {
+              "text": "请老卒评说",
+              "reply": "老卒只说一句：能走长路。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "夜饮",
+          "text": "胡商以葡萄酒谢你，琵琶声起。",
+          "choices": [
+            {
+              "text": "以诗答之",
+              "reply": "你借《凉州词》答了一杯。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "以酒答之",
+              "reply": "酒入喉，明日还要赶路。",
+              "effect": {
+                "ti": 1,
+                "qian": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gs_sq_jundie",
+      "name": "幕府急牒",
+      "trigger": "shanzhou",
+      "triggerText": "鄯州幕府，一夜三道急牒，哥舒翰等着用印。",
+      "art": "assets/scenes/gaoshi/gs_geshu.jpg",
+      "color": "#527f78",
+      "sound": "pluck",
+      "flag": "gs_sq_jundie_done",
+      "rewards": [
+        "掌书记印"
+      ],
+      "chapters": [
+        {
+          "title": "定序",
+          "text": "军粮、调防、捷报，哪一道先发？",
+          "choices": [
+            {
+              "text": "先发军粮",
+              "reply": "粮不到，捷报也是空的。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "先发调防",
+              "reply": "调防迟一刻，关隘就多一分险。",
+              "effect": {
+                "ti": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "删字",
+          "text": "捷报里有四句颂语，占去半页。",
+          "choices": [
+            {
+              "text": "删去颂语",
+              "reply": "只留日期、人数与伤亡。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "留一句",
+              "reply": "留一句给将军，其余全删。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gs_sq_shitong",
+      "name": "草堂诗筒",
+      "trigger": "shuzhou",
+      "triggerText": "蜀州人日，诗筒要送成都草堂，驿卒却病了。",
+      "art": "assets/scenes/gaoshi/gs_renri.jpg",
+      "color": "#ba8291",
+      "sound": "pluck",
+      "flag": "gs_sq_shitong_done",
+      "rewards": [
+        "人日诗笺"
+      ],
+      "chapters": [
+        {
+          "title": "择路",
+          "text": "水路平稳，陆路更快。",
+          "choices": [
+            {
+              "text": "走陆路",
+              "reply": "梅枝到草堂时，花还未落。",
+              "effect": {
+                "ti": 2
+              }
+            },
+            {
+              "text": "走水路",
+              "reply": "诗筒不湿，杜甫接到时天刚亮。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "附物",
+          "text": "诗外还能附什么？",
+          "choices": [
+            {
+              "text": "附一枝梅",
+              "reply": "杜甫回信说，草堂的梅也开了。",
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "附一包彭州茶",
+              "reply": "茶比梅耐放，适合久坐的人。",
+              "effect": {
+                "qian": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "name": "琴囊旧弦",
+      "icon": "string",
+      "color": "#b66a3d",
+      "sidequest": "gs_sq_qin",
+      "stats": {
+        "shiming": 3
+      },
+      "source": "支线「董琴师的一曲」",
+      "use": "诗名 +3：一曲既出，天下渐知。",
+      "description": "旧弦盘在琴囊里，仍有余声。"
+    },
+    {
+      "name": "烽燧木券",
+      "icon": "wood",
+      "color": "#9c3b30",
+      "sidequest": "gs_sq_fenghuo",
+      "stats": {
+        "ti": 4
+      },
+      "source": "支线「烽燧传讯」",
+      "use": "体魄 +4：雪夜三燧，火不后人。",
+      "description": "木券边角被火燎黑了一点。"
+    },
+    {
+      "name": "夜光杯",
+      "icon": "cup",
+      "color": "#c9a84f",
+      "sidequest": "gs_sq_machang",
+      "stats": {
+        "qian": 8
+      },
+      "source": "支线「凉州马价」",
+      "use": "财力 +8：葡萄酒尚温，马价已定。",
+      "description": "杯壁薄，灯下一照就透。"
+    },
+    {
+      "name": "掌书记印",
+      "icon": "seal",
+      "color": "#527f78",
+      "sidequest": "gs_sq_jundie",
+      "stats": {
+        "shiming": 4
+      },
+      "source": "支线「幕府急牒」",
+      "use": "诗名 +4：军书不饰，字自重。",
+      "description": "印面只有四字，磨得很平。"
+    },
+    {
+      "name": "人日诗笺",
+      "icon": "page",
+      "color": "#ba8291",
+      "sidequest": "gs_sq_shitong",
+      "stats": {
+        "shiming": 5
+      },
+      "source": "支线「草堂诗筒」",
+      "use": "诗名 +5：人日一笺，隔岁犹答。",
+      "description": "笺上沾了一点梅香。"
+    }
+  ]
+}

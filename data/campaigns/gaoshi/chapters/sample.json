@@ -3,7 +3,7 @@
     {
       "id": "gs1c1",
       "volume": "卷一",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volumeTitle": "青年 · 梁宋与旗亭",
       "no": "第一章",
       "title": "宋州少年",
       "era": "开元八年",
@@ -116,12 +116,13 @@
           },
           "next": "gs1c2p1"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_dongda.jpg"
     },
     {
       "id": "gs1c7",
-      "volume": "卷二",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷一",
+      "volumeTitle": "青年 · 梁宋与旗亭",
       "no": "第二章",
       "title": "淇上寓居",
       "era": "开元年间",
@@ -210,12 +211,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_qishang.jpg"
     },
     {
       "id": "gs1c8",
-      "volume": "卷三",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷一",
+      "volumeTitle": "青年 · 梁宋与旗亭",
       "no": "第三章",
       "title": "梁园怀古",
       "era": "开元末年",
@@ -307,12 +309,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_liangyuan.jpg"
     },
     {
       "id": "gs1c9",
-      "volume": "卷四",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷一",
+      "volumeTitle": "青年 · 梁宋与旗亭",
       "no": "第四章",
       "title": "东平留赠",
       "era": "天宝初年",
@@ -393,12 +396,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_dongping.jpg"
     },
     {
       "id": "gs1c2",
-      "volume": "卷五",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷一",
+      "volumeTitle": "青年 · 梁宋与旗亭",
       "no": "第五章",
       "title": "东都交游",
       "era": "天宝四载",
@@ -512,12 +516,13 @@
           },
           "next": "gs1c3p1"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_congjun.jpg"
     },
     {
       "id": "gs1c3",
-      "volume": "卷六",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷一",
+      "volumeTitle": "青年 · 梁宋与旗亭",
       "no": "第六章",
       "title": "旗亭画壁",
       "era": "开元中",
@@ -625,12 +630,13 @@
           "realm": "gs_qiting",
           "next": "gs1c4p1"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_qiting.jpg"
     },
     {
       "id": "gs1c4",
-      "volume": "卷七",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 蓟门与陇右",
       "no": "第七章",
       "title": "燕歌行",
       "era": "开元二十六年",
@@ -727,12 +733,13 @@
           },
           "next": "gs1c5p1"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_yange.jpg"
     },
     {
       "id": "gs1c10",
-      "volume": "卷八",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 蓟门与陇右",
       "no": "第八章",
       "title": "蓟北烟尘",
       "era": "天宝九载",
@@ -820,12 +827,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_jimen.jpg"
     },
     {
       "id": "gs1c11",
-      "volume": "卷九",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 蓟门与陇右",
       "no": "第九章",
       "title": "凉州夜集",
       "era": "天宝十一载",
@@ -910,12 +918,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_baixue.jpg"
     },
     {
       "id": "gs1c5",
-      "volume": "卷十",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 蓟门与陇右",
       "no": "第十章",
       "title": "哥舒幕府",
       "era": "天宝八载",
@@ -1035,14 +1044,15 @@
           },
           "next": "gs1c6p1"
         }
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_geshu.jpg"
     },
     {
       "id": "gs1c6",
-      "volume": "卷十一",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 蓟门与陇右",
       "no": "第十一章",
-      "title": "潼关与蜀州",
+      "title": "潼关江淮",
       "era": "至德元载",
       "date": "756年",
       "place": "huashan",
@@ -1159,14 +1169,14 @@
       ],
       "places": [
         "huashan",
-        "jianghuai",
-        "shuzhou"
-      ]
+        "jianghuai"
+      ],
+      "image": "assets/scenes/gaoshi/gs_tongguan.jpg"
     },
     {
       "id": "gs1c12",
-      "volume": "卷十二",
-      "volumeTitle": "渔阳鞞鼓动地来",
+      "volume": "卷三",
+      "volumeTitle": "老年 · 彭蜀春早",
       "no": "第十二章",
       "title": "彭蜀春早",
       "era": "上元二年",
@@ -1252,7 +1262,8 @@
       "places": [
         "pengzhou",
         "shuzhou"
-      ]
+      ],
+      "image": "assets/scenes/gaoshi/gs_renri.jpg"
     }
   ]
 }

@@ -142,7 +142,7 @@
         U.esc(portrait.character.name + ' · ' + portrait.variant.scene + '，' + portrait.character.companionText) + '">';
     } else {
       el.artFrame.innerHTML =
-        '<img src="' + ART[key] + '" alt="水墨插画" onerror="this.style.display=\'none\'">';
+        '<img src="' + (ch.image || ART[key]) + '" alt="水墨诗境原图" onerror="this.style.display=\'none\'">';
     }
     var cap = (pg && pg.caption) || (pl ? pl.poem : '') || '';
     var placeName = pl ? (pl.tang + ' · ' + pl.modern) : '';

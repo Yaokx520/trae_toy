@@ -24,9 +24,9 @@
     "gaoshi"
   ],
   "storageKey": "gaoshi.v1",
-  "tocTip": "一 宋州少年　二 淇上寓居　三 梁园怀古　四 东平留赠　五 东都交游　六 旗亭画壁　七 燕歌行　八 蓟北烟尘　九 凉州夜集　十 哥舒幕府　十一 潼关江淮　十二 彭蜀春早",
+  "tocTip": "卷一 青年：宋州 · 淇上 · 梁园 · 东平 · 东都 · 旗亭｜卷二 壮年：燕歌行 · 蓟北 · 凉州 · 哥舒幕府 · 潼关江淮｜卷三 老年：彭蜀春早",
   "mapTitle": "渔阳行迹图",
-  "mapTip": "点朱印听老卒讲边事；印色淡者为尚未走到，印色实者为已行之处。本卷列宋州、淇上、梁园、东平、洛阳、幽州、蓟北、凉州、鄯州、华山、江淮、彭州、蜀州十三地。",
+  "mapTip": "点朱印听老卒讲边事；印色淡者为尚未走到，印色实者为已行之处。本卷列宋州、淇上、梁园、东平、洛阳、幽州、蓟北、凉州、鄯州、华山、江淮、彭州、蜀州十三地。本卷另有十二处诗境、五条支线，随章回末页开启。",
   "endingOrder": [
     "GS_SAMPLE"
   ],
@@ -120,6 +120,7 @@
     "places": "data/campaigns/gaoshi/places.json",
     "people": "data/campaigns/gaoshi/people.json",
     "portraits": "data/campaigns/gaoshi/portraits.json",
-    "realms": "data/campaigns/gaoshi/realms.json"
+    "realms": "data/campaigns/gaoshi/realms.json",
+    "sidequests": "data/campaigns/gaoshi/sidequests.json"
   }
 }

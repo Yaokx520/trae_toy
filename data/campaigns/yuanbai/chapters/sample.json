@@ -3,7 +3,7 @@
     {
       "id": "yb1c1",
       "volume": "卷一",
-      "volumeTitle": "千里唱和",
+      "volumeTitle": "青年 · 京华与旧草",
       "no": "第一章",
       "title": "京华同年",
       "era": "贞元十九年",
@@ -116,12 +116,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/yuanbai/yb_guyuan.jpg"
     },
     {
       "id": "yb1c4",
-      "volume": "卷二",
-      "volumeTitle": "千里唱和",
+      "volume": "卷一",
+      "volumeTitle": "青年 · 京华与旧草",
       "no": "第二章",
       "title": "仙游寺夜话",
       "era": "元和元年",
@@ -213,12 +214,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/yuanbai/yb_changhen.jpg"
     },
     {
       "id": "yb1c5",
-      "volume": "卷三",
-      "volumeTitle": "千里唱和",
+      "volume": "卷一",
+      "volumeTitle": "青年 · 京华与旧草",
       "no": "第三章",
       "title": "符离旧草",
       "era": "贞元年间",
@@ -302,12 +304,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/yuanbai/yb_qianbie.jpg"
     },
     {
       "id": "yb1c6",
-      "volume": "卷四",
-      "volumeTitle": "千里唱和",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 江峡与湖山",
       "no": "第四章",
       "title": "渭村守孝",
       "era": "元和六年",
@@ -395,12 +398,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/yuanbai/yb_guanmai.jpg"
     },
     {
       "id": "yb1c2",
-      "volume": "卷五",
-      "volumeTitle": "千里唱和",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 江峡与湖山",
       "no": "第五章",
       "title": "江州夜雨",
       "era": "元和十一年",
@@ -503,12 +507,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/yuanbai/yb_pipa.jpg"
     },
     {
       "id": "yb1c7",
-      "volume": "卷六",
-      "volumeTitle": "千里唱和",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 江峡与湖山",
       "no": "第六章",
       "title": "忠州种花",
       "era": "元和十四年",
@@ -595,12 +600,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/yuanbai/yb_zhongtao.jpg"
     },
     {
       "id": "yb1c3",
-      "volume": "卷七",
-      "volumeTitle": "千里唱和",
+      "volume": "卷二",
+      "volumeTitle": "壮年 · 江峡与湖山",
       "no": "第七章",
       "title": "杭州冬雪",
       "era": "长庆三年",
@@ -705,12 +711,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/campaigns/yuanbai-hangzhou-snow.jpg"
     },
     {
       "id": "yb1c8",
-      "volume": "卷八",
-      "volumeTitle": "千里唱和",
+      "volume": "卷三",
+      "volumeTitle": "老年 · 人间雪满",
       "no": "第八章",
       "title": "汉水诗筒",
       "era": "大和五年",
@@ -797,12 +804,13 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/scenes/yuanbai/yb_zhoudu.jpg"
     },
     {
       "id": "yb1c9",
-      "volume": "卷九",
-      "volumeTitle": "千里唱和",
+      "volume": "卷三",
+      "volumeTitle": "老年 · 人间雪满",
       "no": "第九章",
       "title": "人间雪满",
       "era": "开成四年",
@@ -888,7 +896,8 @@
           },
           "next": "#end"
         }
-      ]
+      ],
+      "image": "assets/campaigns/yuanbai-hangzhou-snow.jpg"
     }
   ]
 }
