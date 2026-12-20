@@ -114,7 +114,7 @@
             "geo": "宋城城南的驿路向东南通淮泗，向北渡汴水可入河北，是行人送别之地。",
             "gushi": "《别董大》作于睢阳（宋州）一带，共二首。末句原为宽慰友人，后世常借以自况。"
           },
-          "next": "gs1c2p1"
+          "next": "#end"
         }
       ],
       "image": "assets/scenes/gaoshi/gs_dongda.jpg"
@@ -514,7 +514,7 @@
             "geo": "平原郡在今山东德州一带；蓟门在幽州，两路一东一北，自此分别。",
             "gushi": "高适与颜真卿早年是否当面订交无确证。本章以「东都旧识」处理，不作史实断言。"
           },
-          "next": "gs1c3p1"
+          "next": "#end"
         }
       ],
       "image": "assets/scenes/gaoshi/gs_congjun.jpg"
@@ -628,7 +628,7 @@
             "gushi": "李颀与高适、王昌龄皆有交游记载；四人同席属文学化处理，非史实。"
           },
           "realm": "gs_qiting",
-          "next": "gs1c4p1"
+          "next": "#end"
         }
       ],
       "image": "assets/scenes/gaoshi/gs_qiting.jpg"
@@ -731,7 +731,7 @@
             "geo": "《后出塞》所写为幽州、渔阳一带的边军，正是后来安禄山起兵之地。",
             "gushi": "杜甫《前出塞》作于天宝年间，《后出塞》约作于天宝十四载前后，均非亲历边塞所作。"
           },
-          "next": "gs1c5p1"
+          "next": "#end"
         }
       ],
       "image": "assets/scenes/gaoshi/gs_yange.jpg"
@@ -1042,7 +1042,7 @@
             "geo": "鄯州海拔高，冬季严寒，驻军以帐篷与土堡为主。",
             "gushi": "《塞上听吹笛》作于哥舒翰幕中。本章以「写了半首又划掉」作叙事处理，非实况。"
           },
-          "next": "gs1c6p1"
+          "next": "#end"
         }
       ],
       "image": "assets/scenes/gaoshi/gs_geshu.jpg"
