@@ -231,7 +231,7 @@
     if (!ch || !pg) { U.toast('书页散佚，回到目录看看', 'err'); return; }
 
     var idx = (ch.pages || []).indexOf(pg);
-    el.chVol.textContent = ch.volume + ' · ' + ch.volumeTitle;
+    el.chVol.textContent = ch.volume + ' · ' + ch.volumeTitle + (ch.line ? ' · ' + ch.line : '');
     el.chTitle.textContent = ch.title;
     var pl = Data.place(ch.place);
     el.chMeta.textContent = [ch.era, ch.date, pl ? pl.tang : ''].filter(Boolean).join(' · ');

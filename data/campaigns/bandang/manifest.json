@@ -1,0 +1,78 @@
+{
+  "id": "bandang",
+  "name": "板荡篇",
+  "title": "颜真卿与张巡的板荡行记",
+  "kicker": "第四篇 · 双人行迹图",
+  "coverTitle": {
+    "leadA": "颜真卿",
+    "join": "与",
+    "leadB": "张巡",
+    "tail": "的板荡行记"
+  },
+  "coverQuote": "疾风知劲草，板荡识忠臣",
+  "coverSub": "一人在河北举旗，一人在睢阳守城。诗不必写忠字，忠字却在每一笔、每一战中。",
+  "coverImage": "assets/campaigns/bandang-cover.jpg",
+  "coverFoot": "河北线 · 睢阳线 · 诗人暗线｜史实落在批注，文学时序另有标明",
+  "startChapter": "bd1c1",
+  "startWho": "yanzhenqing",
+  "introTracks": ["cangshang", "jianxiao", "jiangshanxue"],
+  "endingMusic": "tiandi",
+  "protagonists": ["yanzhenqing", "zhangxun"],
+  "storageKey": "bandang.v1",
+  "tocTip": "卷一 风疾：平原未雨 · 清河与真源 · 十七郡同起 · 雍丘夜守｜卷二 板荡：常山悲歌 · 孤城合围 · 渡河与归朝 · 睢阳落日｜卷三 劲草：许州不屈 · 蔡州尽节 · 人间正气",
+  "mapTitle": "板荡行迹图",
+  "mapTip": "朱印分两线：河北线自平原、常山而渡河，睢阳线自清河、真源而雍丘、睢阳；诗人暗线另至梓州与大都。本卷十三处地点、十一正章、八处诗境，并设独立书签。",
+  "endingOrder": ["BD_MAIN"],
+  "map": {
+    "src": "assets/map/anshi-map.jpg",
+    "width": 1600,
+    "height": 983,
+    "pins": {
+      "changan": [850, 430],
+      "pingyuan": [1180, 350],
+      "qinghe": [1180, 300],
+      "zhenyuan": [1130, 490],
+      "changshan": [1140, 280],
+      "luoyang": [1069, 412],
+      "yongqiu": [1140, 455],
+      "suiyang": [1170, 500],
+      "fengxiang": [850, 410],
+      "zizhou": [880, 610],
+      "xuzhou": [1090, 500],
+      "caizhou": [1110, 545],
+      "dadu": [1240, 190]
+    },
+    "labels": {
+      "changan": "长安",
+      "pingyuan": "平原",
+      "qinghe": "清河",
+      "zhenyuan": "真源",
+      "changshan": "常山",
+      "luoyang": "洛阳",
+      "yongqiu": "雍丘",
+      "suiyang": "睢阳",
+      "fengxiang": "凤翔",
+      "zizhou": "梓州",
+      "xuzhou": "许州",
+      "caizhou": "蔡州",
+      "dadu": "大都"
+    },
+    "guide": {
+      "name": "守卷人 · 墨苇",
+      "sub": "收过断简，也听过城头笛声，如今替两条故事线看守朱印。",
+      "intro": "「这一卷有两条路。河北的雪落在颜氏书卷上，睢阳的月照在张巡城头。你循朱印走，不要把诗只当作赞语，也看看写诗的人怎样活、怎样死。」"
+    }
+  },
+  "creditHtml": "<p>板荡篇以颜真卿、张巡的生平为双明线：河北线写平原备乱、颜氏兄弟起兵、渡河归朝与蔡州尽节；睢阳线写清河、真源、雍丘与睢阳。两线交替而非互作见证，跨时空的诗篇均标为「诗人暗线」。</p><p>张巡存诗少，本卷取通行归于其名的《守睢阳作》《闻笛》，另以李世民《赐萧瑀》、李白《扶风豪士歌》、杜甫《春望》《闻官军收河南河北》、韦应物《睢阳感怀》、文天祥《正气歌》补足诗境。节选与文学时序均在诗囊和批注说明。</p><p>篇名题词从习见引语「疾风知劲草，板荡识忠臣」；《赐萧瑀》通行原文作「板荡识诚臣」。《正气歌》的「颜常山」指颜杲卿，不是颜真卿。睢阳极端饥荒不作猎奇渲染，人物对白、诗魂与部分场面为原创文学表达。</p><p>封面、人物立绘与场景为本篇定制水墨美术（含 AI 辅助绘制）；音乐沿用项目现有曲目，公开发布前请确认使用授权。</p>",
+  "volumes": ["sample"],
+  "files": {
+    "sample": "data/campaigns/bandang/chapters/sample.json",
+    "endings": "data/campaigns/bandang/endings.json",
+    "poems": "data/campaigns/bandang/poems.json",
+    "places": "data/campaigns/bandang/places.json",
+    "people": "data/campaigns/bandang/people.json",
+    "portraits": "data/campaigns/bandang/portraits.json",
+    "realms": "data/campaigns/bandang/realms.json",
+    "sidequests": "data/campaigns/bandang/sidequests.json"
+  }
+}

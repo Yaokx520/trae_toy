@@ -233,7 +233,7 @@
             st.visited.some(function (pid) { return pid.indexOf(ch.id) === 0; });
           var pl = Data.place(ch.place);
           return '<button class="toc-item' + (seen ? '' : ' locked') + '" data-ch="' + ch.id + '">' +
-            '<span class="ti-no">' + U.esc(ch.no || '') + (seen ? '' : ' · 未至') + '</span>' +
+            '<span class="ti-no">' + U.esc((ch.no || '') + (ch.line ? ' · ' + ch.line : '')) + (seen ? '' : ' · 未至') + '</span>' +
             '<span class="ti-title">' + U.esc(ch.title) + '</span>' +
             '<span class="ti-meta">' + U.esc([ch.era, ch.date, pl ? pl.tang : ''].filter(Boolean).join(' · ')) + '</span>' +
             (ch.id === State.get().chapterId ? '<span class="ti-badge">当前</span>' : '') +

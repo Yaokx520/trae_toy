@@ -1,0 +1,221 @@
+{
+  "realms": [
+    {
+      "id": "bd_r_cixiaoyu",
+      "name": "平原夜读 · 赐萧瑀",
+      "type": "以前诗照今人",
+      "place": "pingyuan",
+      "art": "assets/scenes/bandang/pingyuan.jpg",
+      "entry": "夜读",
+      "scene": "平原官署，白日修城的人已经散去。颜真卿案头放着旧抄的《赐萧瑀》，窗外北风压过新补的城堞，灯焰斜而不灭。",
+      "prompt": "疾风尚未至，先取哪一字放进自己的心里？",
+      "music": { "base": "jiangshanxue" },
+      "lines": ["疾风知劲草，板荡识诚臣", "勇夫安识义，智者必怀仁"],
+      "cards": [
+        { "id": "feng", "name": "风", "text": "风只检验草根，不替人作选择。", "color": "#527f78", "sound": "pluck" },
+        { "id": "cao", "name": "草", "text": "会弯，不等于会断。", "color": "#6c7a5d", "sound": "chime" },
+        { "id": "yi", "name": "义", "text": "勇力之外，还有不可让渡的是非。", "color": "#9c3b30", "sound": "sword" },
+        { "id": "ren", "name": "仁", "text": "守城最终所守，仍是城里的人。", "color": "#c9a84f", "sound": "paper" }
+      ],
+      "dialogue": [
+        { "who": "书吏", "say": "使君今日修城，夜里还读前朝诗？" },
+        { "who": "颜真卿", "say": "城要趁无事先修，心也是。" },
+        { "who": "你", "say": "你把「风」引入此景。旧纸微微震动，灯焰重新站直。" },
+        { "who": "颜真卿", "say": "莫只读后两句。仁者若不知疼惜人，忠也会变冷。" }
+      ],
+      "reward": { "poem": "bd_cixiaoyu", "soul": "劲草诗魂", "stats": { "shiming": 5, "ti": 2 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：灯还亮着，城砖上的霜比昨夜更重，旧诗却没有变。"
+    },
+    {
+      "id": "bd_r_chunwang",
+      "name": "长安春草 · 春望",
+      "type": "诗人暗线 · 以城伤情",
+      "place": "pingyuan",
+      "art": "assets/scenes/bandang/hebei.jpg",
+      "entry": "望远",
+      "scene": "河北的烽烟淡成一道墨痕，书页另一端的时序却来到至德二载。杜甫独立长安春草间，衣袖洗得发白，手里没有捷报，只有一封难以抵达的家书。",
+      "prompt": "国破之后，哪一物最先把春天带回眼里？",
+      "music": { "base": "cangshang" },
+      "lines": ["国破山河在，城春草木深", "烽火连三月，家书抵万金"],
+      "cards": [
+        { "id": "hua", "name": "花", "text": "花开如常，看花的人已不能如常。", "color": "#ba8291", "sound": "chime" },
+        { "id": "niao", "name": "鸟", "text": "一声鸟鸣，也会惊动久别的心。", "color": "#8a7e6d", "sound": "goose" },
+        { "id": "shu", "name": "书", "text": "烽火中的家书，比万钱更重。", "color": "#c9a84f", "sound": "paper" },
+        { "id": "zan", "name": "簪", "text": "白发稀疏，连簪也快要承不住。", "color": "#527f78", "sound": "pluck" }
+      ],
+      "dialogue": [
+        { "who": "杜甫", "say": "草不知道城已破，它只管生。" },
+        { "who": "你", "say": "可你知道，所以春色也成了伤情。" },
+        { "who": "杜甫", "say": "先莫说大节。今日若有一封家书，便够我再撑些时日。" },
+        { "who": "诗魂", "say": "暗线记：此诗作于757年长安，是河北战事的旁照，不是颜真卿的亲历。" }
+      ],
+      "reward": { "poem": "bd_chunwang", "soul": "春望诗魂", "stats": { "shiming": 5 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：春草仍深，远处有人收到家书，不敢当场拆开。"
+    },
+    {
+      "id": "bd_r_wendi",
+      "name": "雍丘更楼 · 闻笛",
+      "type": "以声写守",
+      "place": "yongqiu",
+      "art": "assets/scenes/bandang/yongqiu.jpg",
+      "entry": "听笛",
+      "scene": "雍丘更楼，敌骑的尘影贴在城外。张巡巡完最后一处垛口，忽然听见一缕横笛，乐声越过高墙，不属于任何一边的号令。",
+      "prompt": "敌骑附城，哪一物使守城者仍知天地不只有战阵？",
+      "music": { "base": "jiangshanxue" },
+      "lines": ["不辨风尘色，安知天地心", "旦夕更楼上，遥闻横笛音"],
+      "cards": [
+        { "id": "yue", "name": "月", "text": "边月照城，也照城外无家可归的人。", "color": "#c9a84f", "sound": "moon" },
+        { "id": "yun", "name": "云", "text": "阵云再深，也遮不尽天色。", "color": "#8a7e6d", "sound": "chime" },
+        { "id": "geng", "name": "更", "text": "更声报时，证明这一夜仍有人守。", "color": "#b66a3d", "sound": "pluck" },
+        { "id": "di", "name": "笛", "text": "不是号令，却使紧绷的心听见远处。", "color": "#527f78", "sound": "pluck" }
+      ],
+      "dialogue": [
+        { "who": "老卒", "say": "使君，城下又有尘起。" },
+        { "who": "张巡", "say": "看清再报。风也会扬尘，莫让兄弟空惊。" },
+        { "who": "老卒", "say": "这笛声倒是从敌后传来的。" },
+        { "who": "张巡", "say": "吹笛的人也有家。记下这一句，明日还要守城。" }
+      ],
+      "reward": { "poem": "bd_wendi", "soul": "横笛诗魂", "stats": { "shiming": 6 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：更楼笛声如旧，巡城的脚步比上次更轻。"
+    },
+    {
+      "id": "bd_r_fufeng",
+      "name": "洛阳胡沙 · 扶风豪士歌",
+      "type": "诗人暗线 · 以民为本",
+      "place": "luoyang",
+      "art": "assets/scenes/bandang/changshan.jpg",
+      "entry": "入城",
+      "scene": "常山的消息被送到洛阳时，诗页转向同一年另一双眼睛。李白远看胡沙压城，天津桥畔没有豪杰的题名，只有寻找亲人的百姓与被风翻动的空衣。",
+      "prompt": "胡沙三月，先替城中人留住哪一物？",
+      "music": { "base": "cangshang" },
+      "lines": ["洛阳三月飞胡沙", "洛阳城中人怨嗟"],
+      "cards": [
+        { "id": "sha", "name": "沙", "text": "沙落进锅碗，也落进无人收殓的名字。", "color": "#9c8f7a", "sound": "pluck" },
+        { "id": "qiao", "name": "桥", "text": "天津桥仍连着两岸，过桥的人却少了。", "color": "#527f78", "sound": "boat" },
+        { "id": "liu", "name": "柳", "text": "三月柳色仍青，城中已无人有心折赠。", "color": "#6c7a5d", "sound": "chime" },
+        { "id": "sheng", "name": "声", "text": "诗先记下怨嗟，不让后来者只听见凯旋。", "color": "#9c3b30", "sound": "paper" }
+      ],
+      "dialogue": [
+        { "who": "城中人", "say": "先生，你写谁？写将军吗？" },
+        { "who": "李白", "say": "先写你。写这城里等不到春的人。" },
+        { "who": "你", "say": "常山的忠烈与此处的百姓，不是两段互不相干的史事。" },
+        { "who": "诗魂", "say": "暗线记：李白写洛阳乱象，并非颜杲卿之死的现场记录。" }
+      ],
+      "reward": { "poem": "bd_fufeng", "soul": "胡沙诗魂", "stats": { "shiming": 5 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：胡沙未散，有人把失散者的名字一一写在桥柱后。"
+    },
+    {
+      "id": "bd_r_shousuiyang",
+      "name": "睢阳春战 · 守睢阳作",
+      "type": "以孤城入诗",
+      "place": "suiyang",
+      "art": "assets/scenes/bandang/suiyang.jpg",
+      "entry": "登陴",
+      "scene": "睢阳春日，城外合围如月晕，城内分阵如残局。张巡裹着旧伤登上城垣，许远持兵册逐段核对，南霁云从另一头带回求援无果的消息。",
+      "prompt": "孤城日渐危，哪一物仍能立在城头？",
+      "music": { "base": "jianxiao" },
+      "lines": ["接战春来苦，孤城日渐危", "忠信应难敌，坚贞谅不移"],
+      "cards": [
+        { "id": "wei", "name": "围", "text": "合围如月晕，城中的路却一天比一天窄。", "color": "#8a7e6d", "sound": "sword" },
+        { "id": "zhen", "name": "阵", "text": "鱼丽之阵不是图上的名目，是每一垛都有人。", "color": "#527f78", "sound": "sword" },
+        { "id": "chuang", "name": "疮", "text": "旧伤未合，诗不把它写成轻易的胜利。", "color": "#9c3b30", "sound": "pluck" },
+        { "id": "xin", "name": "信", "text": "忠信之外，还有一封送不出去的告急文书。", "color": "#c9a84f", "sound": "paper" }
+      ],
+      "dialogue": [
+        { "who": "许远", "say": "西城墙今日又空出七个垛口。" },
+        { "who": "张巡", "say": "先调人补上。能走的轮守，不能走的报粮。" },
+        { "who": "南霁云", "say": "临淮仍不肯发兵。我还可再去。" },
+        { "who": "张巡", "say": "记下来。不是记我们的勇，是记援兵为何不至。" },
+        { "who": "你", "say": "诗里的坚贞，不是不知道危，而是知道以后仍不躲开。" }
+      ],
+      "reward": { "poem": "bd_shousuiyang", "soul": "孤城诗魂", "stats": { "shiming": 8, "ti": 3 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：城砖仍冷，兵册上的名字被重新点过一遍。"
+    },
+    {
+      "id": "bd_r_wenhebei",
+      "name": "梓州闻捷 · 闻官军收河南河北",
+      "type": "诗人暗线 · 以喜写归",
+      "place": "zizhou",
+      "art": "assets/scenes/bandang/zizhou.jpg",
+      "entry": "闻捷",
+      "scene": "书页越过数年，落在梓州一间临江草堂。杜甫正在收拾旧诗，门外忽然传来收蓟北的消息。他先没有笑，只是泪落在衣上，随后连诗卷也卷不整齐。",
+      "prompt": "忽闻收蓟北，哪一物先被狂喜卷起？",
+      "music": { "base": "tiandi" },
+      "lines": ["剑外忽传收蓟北，初闻涕泪满衣裳", "即从巴峡穿巫峡，便下襄阳向洛阳"],
+      "cards": [
+        { "id": "lei", "name": "泪", "text": "第一声不是欢呼，是多年忧患忽然松动。", "color": "#527f78", "sound": "chime" },
+        { "id": "juan", "name": "卷", "text": "漫卷诗书，卷起的也是漂泊的日子。", "color": "#c9a84f", "sound": "paper" },
+        { "id": "jiu", "name": "酒", "text": "白日放歌，不是忘忧，是终于敢暂释忧。", "color": "#b66a3d", "sound": "wine" },
+        { "id": "chuan", "name": "船", "text": "巴峡、巫峡、襄阳、洛阳，一条路瞬间有了方向。", "color": "#6c7a5d", "sound": "boat" }
+      ],
+      "dialogue": [
+        { "who": "杜甫", "say": "再说一遍，蓟北如何？" },
+        { "who": "报信人", "say": "收了。河南河北，都有官军的捷报。" },
+        { "who": "杜甫", "say": "拿酒来。再把地图拿来——不，不必拿了，我记得回去的路。" },
+        { "who": "诗魂", "say": "暗线记：这是763年梓州的杜甫，不是颜真卿本人听见捷报。" }
+      ],
+      "reward": { "poem": "bd_wenhebei", "soul": "还乡诗魂", "stats": { "shiming": 6 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：江水向东，门槛上的旧地图被风翻到洛阳一页。"
+    },
+    {
+      "id": "bd_r_suiyangganhuai",
+      "name": "故城春草 · 睢阳感怀",
+      "type": "后世咏叹 · 以史辨义",
+      "place": "suiyang",
+      "art": "assets/scenes/bandang/suiyang-night.jpg",
+      "entry": "怀古",
+      "scene": "后世春草覆上睢阳旧垣。韦应物在残碑前停步，城中已无闻笛的更楼，只有梁宋水道仍在原处，把当年的坚守与代价一起送到后人面前。",
+      "prompt": "后世重来，先替孤城辨明哪一层？",
+      "music": { "base": "cangshang" },
+      "lines": ["坚壁梁宋间，远筹吴楚利", "甘从锋刃毙，莫夺坚贞志"],
+      "cards": [
+        { "id": "cheng", "name": "城", "text": "一城之守，牵系梁宋与更远的江淮。", "color": "#8a7e6d", "sound": "pluck" },
+        { "id": "zhi", "name": "智", "text": "忠烈不是无谋，诗中先写济世深智。", "color": "#527f78", "sound": "paper" },
+        { "id": "yuan", "name": "援", "text": "后世称勇之前，不该忘救兵终不至。", "color": "#b66a3d", "sound": "sword" },
+        { "id": "zhi2", "name": "志", "text": "锋刃能夺命，不能替人改写所守。", "color": "#9c3b30", "sound": "chime" }
+      ],
+      "dialogue": [
+        { "who": "韦应物", "say": "若只说一个忠字，反而轻了。" },
+        { "who": "你", "say": "还要问这座城替谁挡住了兵锋，也要问谁没有来救。" },
+        { "who": "韦应物", "say": "是。读史若只挑壮烈处读，便又辜负城中人一次。" },
+        { "who": "诗魂", "say": "后世咏叹不是现场，但它能让被简略的名字重新有了分量。" }
+      ],
+      "reward": { "poem": "bd_suiyangganhuai", "soul": "梁宋诗魂", "stats": { "shiming": 7 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：残碑旁的草又高了一寸，有人拂去碑座上的尘。"
+    },
+    {
+      "id": "bd_r_zhengqi",
+      "name": "大都狱灯 · 正气歌",
+      "type": "诗人暗线 · 以身践诗",
+      "place": "dadu",
+      "art": "assets/scenes/bandang/zhengqi.jpg",
+      "entry": "续歌",
+      "scene": "元至元十九年，大都狱中一盏小灯。文天祥重读此前所作的《正气歌》，张巡与颜杲卿的名字在旧稿上相继显现；数百年前的城头与河北，由此成为他此刻仍在作出的选择。",
+      "prompt": "时穷节见，取哪一物续上这首长歌？",
+      "music": { "base": "tiandi" },
+      "lines": ["时穷节乃见，一一垂丹青", "为张睢阳齿，为颜常山舌"],
+      "cards": [
+        { "id": "yue", "name": "岳", "text": "正气在下为河岳，先使天地有了重量。", "color": "#6c7a5d", "sound": "chime" },
+        { "id": "xing", "name": "星", "text": "日星不因牢狱一扇小窗而失其光。", "color": "#c9a84f", "sound": "moon" },
+        { "id": "jian", "name": "简", "text": "太史之简先记事实，气节因此不是空名。", "color": "#527f78", "sound": "paper" },
+        { "id": "chi", "name": "齿", "text": "张睢阳齿之后，紧接颜常山舌；两人都在诗里重新开口。", "color": "#9c3b30", "sound": "sword" }
+      ],
+      "dialogue": [
+        { "who": "文天祥", "say": "古人远吗？灯芯剪短些，他们便在近处。" },
+        { "who": "你", "say": "张巡守过睢阳，颜杲卿守过常山。如今轮到你在大都作答。" },
+        { "who": "文天祥", "say": "不是替他们作传，是到此时才真正读懂。" },
+        { "who": "诗魂", "say": "颜常山指颜杲卿。颜真卿亦在唐代另以不屈尽节，但不可混作此句本义。" }
+      ],
+      "reward": { "poem": "bd_zhengqi", "soul": "正气诗魂", "stats": { "shiming": 10 } },
+      "failText": "诗无唯一解。此句已收入诗囊，改日可另取一象重来。",
+      "echo": "二次入：狱灯仍小，纸上的前贤却已经排成很长的路。"
+    }
+  ]
+}
