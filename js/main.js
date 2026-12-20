@@ -58,6 +58,12 @@
     U.$('.toc-tip').textContent = c.tocTip || '';
     U.$('#mapTitle').textContent = c.mapTitle || '行迹图';
     U.$('#mapTip').textContent = c.mapTip || '';
+    var mapSourceLink = U.$('#mapSourceLink');
+    if (mapSourceLink) {
+      var mapSourceUrl = (c.map && c.map.sourceUrl) || 'https://map.cj-online.uk/?year=701&person=libai';
+      mapSourceLink.href = mapSourceUrl;
+      mapSourceLink.textContent = mapSourceUrl;
+    }
     var whoBtn = U.$('#whoBtn');
     if (whoBtn) whoBtn.hidden = Data.protagonists().length < 2;
     Audio.setIntroTracks(c.introTracks);
@@ -197,8 +203,8 @@
 
   App.toMap = function () {
     App.mapFrom = (document.body.dataset.screen || 'cover');
-    MapView.render();
     App.screen('map');
+    MapView.render();
   };
 
   App.toGame = function (chapterId, pageId) {

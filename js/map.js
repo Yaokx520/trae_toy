@@ -247,8 +247,8 @@
       });
     });
     renderSide(selected ? placeById(selected) : null);
-    /* 窄屏底图可横滚；自动把视野移到朱印所在区域，避免只看到底图角落 */
-    if (global.innerWidth <= 860 && global.requestAnimationFrame) {
+    /* 窄屏或篇章指定时，自动把视野移到朱印所在区域，避免只看到底图角落 */
+    if (global.requestAnimationFrame && (global.innerWidth <= 860 || (cfg && cfg.autoCenter))) {
       global.requestAnimationFrame(function () {
         var plate = box.querySelector('.map-plate');
         var pts = Data.places.map(function (p) { return pinXY(p.id); }).filter(Boolean);
