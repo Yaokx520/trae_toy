@@ -253,6 +253,7 @@
     U.modal({
       title: f.name,
       body: '<div class="food-detail" data-state="' + state + '">' +
+        (f.image ? '<div class="food-detail-art"><img src="' + U.esc(f.image) + '" alt="' + U.esc(f.name) + '"></div>' : '') +
         '<p class="food-tags"><span class="food-state state-' + state + '">' + foodStateLabel(state) + '</span>' +
         '<span class="food-certainty cert-' + U.esc(f.certainty || '确证') + '">' + U.esc(f.certainty || '确证') + '</span>' +
         (f.gameReconstruction ? '<span class="food-recon">游戏化复原</span>' : '') +
@@ -288,6 +289,7 @@
           '<b>待访 · ' + U.esc(pl.hist || pl.name || '') + '</b><span>食货未录</span></div>';
       }
       return '<div class="mini-card food-card" data-food="' + f.id + '">' +
+        (f.image ? '<span class="food-card-art"><img src="' + U.esc(f.image) + '" alt="" loading="lazy"></span>' : '') +
         '<b>' + U.esc(f.name) + '</b><span>' + U.esc(pl.hist || '') + ' · <i class="food-state state-' + state + '">' + foodStateLabel(state) + '</i> · ' + U.esc(f.certainty || '') + '</span></div>';
     }
     function render(root) {
