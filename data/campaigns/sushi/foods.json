@@ -1050,6 +1050,47 @@
       "relatedQuest": "",
       "note": "诗可证扬州土物与寄赠之事；『秘醯醢』等加工细节为文学书写，苏轼与秦观是否同食、何时品尝不可考，故 diners 留空。秦观（少游）为苏门四学士之一。",
       "image": "assets/campaigns/sushi/foods/yangzhou_tuwu.jpg"
+    },
+    {
+      "id": "huangzhou_jiu",
+      "name": "黄州村酿",
+      "category": [
+        "wine",
+        "drink"
+      ],
+      "era": "元丰三年至七年",
+      "date": "1080-1084",
+      "place": "huangzhou",
+      "people": [
+        "sushi"
+      ],
+      "diners": [
+        "sushi",
+        "suzhe",
+        "ma_mengde"
+      ],
+      "ingredients": [
+        "当地稻米",
+        "村酒曲"
+      ],
+      "method": "民间家酿粗酒，瓦罐贮存，味薄而烈，取其易得。无官酒定额可领，自掏腰包换得一醉。",
+      "occasion": "与友人夜饮、中秋对月、渡江之前",
+      "source": {
+        "work": "苏轼黄州时期尺牍与诗文",
+        "quote": "「对酒不禁劝，看山不厌多。」「吾饮少而辄醉，醉则吟啸。」",
+        "locator": "黄州时期尺牍与《东坡志林》",
+        "evidenceType": "作者自记",
+        "edition": "《苏轼文集》孔凡礼点校本"
+      },
+      "certainty": "确证",
+      "unlock": {
+        "chapter": "v2c4",
+        "page": 3
+      },
+      "relatedPoem": "",
+      "gameReconstruction": false,
+      "note": "黄州无官俸酒券，多从村肆买来粗酒，或与友人对饮，或独酌至醉。此条记录贬所酒事，不专指某酒名。",
+      "image": "assets/campaigns/sushi/foods/huangzhou_jiu.jpg"
     }
   ]
 }
