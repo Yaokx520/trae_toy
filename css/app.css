@@ -1,5 +1,5 @@
 /* ==========================================================================
-   杜少陵与李太白的奇妙历险记 — 主样式
+   苏东坡的美食地图 · 择一卷入一生 — 主样式
    宣纸、墨、朱砂、石青；桌面双页，移动单页
    ========================================================================== */
 
@@ -191,8 +191,6 @@ a { color: var(--cinnabar); }
 .library-card.current .library-copy b::after { content: ' · 当前'; font-size: 11px; color: var(--cinnabar); }
 .library-art { display: flex; height: 290px; overflow: hidden; background: #E5E2D8; }
 .library-art img { width: 100%; height: 100%; object-fit: cover; }
-.library-card.lidu .library-art { justify-content: center; background: #E8DBC0; }
-.library-card.lidu .library-art img { width: 50%; object-position: 50% 22%; }
 .library-copy { display: flex; flex-direction: column; gap: 7px; padding: 20px 22px 22px; }
 .library-copy b { color: var(--cinnabar); font-size: 13px; letter-spacing: .12em; }
 .library-copy strong { font-size: 19px; line-height: 1.5; }
@@ -771,7 +769,7 @@ a { color: var(--cinnabar); }
   animation: sealTurn 1.6s ease-in-out infinite;
 }
 .seal-spin::after {
-  content: "杜"; position: absolute; inset: 0; display: grid; place-items: center;
+  content: "苏"; position: absolute; inset: 0; display: grid; place-items: center;
   color: var(--cinnabar); font-family: var(--font-kai); font-size: 22px;
 }
 @keyframes sealTurn { 0%, 100% { transform: rotate(0) } 50% { transform: rotate(90deg) } }
@@ -808,4 +806,324 @@ a { color: var(--cinnabar); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ==========================================================================
+   苏轼篇「换血」增补：篇目库筹备卡 / 路线层与缩放 / 食单图层 / 食货志
+   ========================================================================== */
+
+/* ── 篇目库：筹备中卡片（禁用点击，不产生路由与 404） ── */
+.library-card.planned {
+  cursor: not-allowed;
+  filter: saturate(.5);
+  background: color-mix(in srgb, var(--paper) 72%, #d8cfba 28%);
+}
+.library-card.planned:hover {
+  transform: none;
+  border-color: var(--rule);
+  box-shadow: none;
+}
+.library-card.planned .library-copy strong { color: var(--ink-3); }
+.library-art-blank {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(176, 138, 75, .18), transparent 62%),
+    repeating-linear-gradient(135deg, #ece2cc 0, #ece2cc 16px, #e7dcc4 16px, #e7dcc4 32px);
+}
+.library-art-blank i {
+  position: relative;
+  width: 72px; height: 72px;
+  border: 1.5px solid rgba(156, 59, 48, .38);
+  border-radius: 6px;
+  background: rgba(251, 243, 226, .5);
+}
+.library-art-blank i::after {
+  content: "待";
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--font-kai); font-size: 34px;
+  color: rgba(156, 59, 48, .55);
+}
+.planned-tag {
+  align-self: flex-start;
+  font-style: normal !important;
+  letter-spacing: .18em;
+  color: var(--ink-3) !important;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin-top: 8px !important;
+  background: rgba(255, 255, 255, .25);
+}
+.planned-blurb { color: var(--ink-3) !important; font-weight: 400 !important; font-size: 14px; }
+.library-loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--ink-3);
+  padding: 48px 0;
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+
+/* ── 舆图：路线层（实线有据 / 虚线示意） ── */
+.map-routes {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.map-route {
+  fill: none;
+  stroke: rgba(63, 95, 107, .55);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-route.dash {
+  stroke: rgba(156, 59, 48, .55);
+  stroke-dasharray: 10 8;
+  stroke-width: 2.1;
+}
+.map-route-legend {
+  position: absolute;
+  left: 12px; bottom: 10px;
+  z-index: 7;
+  margin: 0;
+  padding: 5px 12px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; letter-spacing: .06em;
+  color: var(--ink-2);
+  background: rgba(251, 243, 226, .9);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+.map-route-legend i {
+  display: inline-block;
+  width: 24px; height: 0;
+  border-top: 2.5px solid rgba(63, 95, 107, .7);
+  margin: 0 2px 0 8px;
+}
+.map-route-legend i.lg-dash {
+  border-top: 2.5px dashed rgba(156, 59, 48, .75);
+  margin-left: 4px;
+}
+
+/* ── 舆图：缩放控件（sticky 浮于滚动视口） ── */
+.map-zoom-ctl {
+  position: sticky;
+  top: 10px;
+  float: right;
+  z-index: 20;
+  display: inline-flex; align-items: center; gap: 2px;
+  margin: 10px 10px -46px 0;
+  padding: 3px;
+  background: rgba(251, 243, 226, .94);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(60, 30, 20, .2);
+  backdrop-filter: blur(2px);
+}
+.map-zoom-ctl button {
+  width: 30px; height: 30px;
+  border: 0; border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px; line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.map-zoom-ctl button:hover { background: var(--cinnabar-soft); color: var(--cinnabar); }
+.map-zoom-ctl #mapZoomFit { font-size: 13px; font-family: var(--font-kai); }
+#mapZoomVal {
+  min-width: 44px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 舆图：食单图层聚合标记 ── */
+.food-dot {
+  position: absolute;
+  z-index: 5;
+  transform: translate(14px, 16px);
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px 2px 3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--indigo, #3F5F6B);
+  background: rgba(251, 243, 226, .95);
+  box-shadow: 0 2px 8px rgba(40, 30, 16, .28);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.food-dot:hover { transform: translate(14px, 16px) scale(1.08); z-index: 8; }
+.food-dot.sel { box-shadow: 0 0 0 3px rgba(63, 95, 107, .25), 0 4px 12px rgba(40, 30, 16, .3); z-index: 8; }
+.food-dot-icon {
+  display: grid; place-items: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--indigo, #3F5F6B);
+  color: var(--paper);
+  font-family: var(--font-kai);
+  font-style: normal;
+  font-size: 12.5px;
+  line-height: 1;
+}
+.food-dot-count { font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.food-dot.recorded { border-color: var(--gold, #B08A4B); }
+.food-dot.recorded .food-dot-icon { background: var(--gold, #B08A4B); }
+.food-dot.all { border-color: var(--cinnabar); }
+.food-dot.all .food-dot-icon { background: var(--cinnabar); }
+.map-svg-box.food-on .map-dot { opacity: .82; }
+.map-svg-box.food-on .map-dot:hover,
+.map-svg-box.food-on .map-dot.sel { opacity: 1; }
+#mapFoodToggle.on, .map-head-actions .btn.on {
+  background: var(--indigo, #3F5F6B);
+  border-color: var(--indigo, #3F5F6B);
+  color: var(--paper);
+}
+
+/* ── 诗囊：体裁徽标 ── */
+.poem-type-badge {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--cinnabar);
+  border: 1px solid rgba(156, 59, 48, .35);
+  border-radius: 4px;
+  padding: 0 5px;
+  margin-right: 3px;
+  white-space: nowrap;
+}
+
+/* ── 食货志：筛选条 / 分段控件 / 卡片 ── */
+.food-filters {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+  margin-top: 12px;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--paper) 70%, #fff 30%);
+}
+.seg button {
+  appearance: none;
+  border: 0; border-right: 1px solid var(--rule-2, var(--rule));
+  background: transparent;
+  padding: 5px 14px;
+  font-family: inherit; font-size: 12.5px;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.seg button:last-child { border-right: 0; }
+.seg button:hover { color: var(--cinnabar); }
+.seg button.active { background: var(--ink); color: var(--paper); }
+.food-cat-select {
+  height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 70%, #fff 30%);
+  color: var(--ink-2);
+  padding: 0 12px;
+  font-family: inherit; font-size: 12.5px;
+  outline: none;
+  max-width: 100%;
+}
+.food-card b { font-family: var(--font-kai); font-size: 15px; }
+.food-card .food-state { font-style: normal; font-weight: 600; }
+
+/* ── 食货志：详情弹窗 ── */
+.food-detail h5 {
+  margin: 14px 0 5px;
+  font-size: 12px;
+  letter-spacing: .22em;
+  color: var(--ink-3);
+}
+.food-detail p { font-size: 13.5px; line-height: 1.9; }
+.food-tags {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.food-tags > span {
+  display: inline-flex; align-items: center;
+  font-size: 11.5px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  line-height: 1.6;
+}
+.food-state.state-locked { color: var(--ink-3); background: rgba(0, 0, 0, .03); }
+.food-state.state-recorded { color: var(--indigo, #3F5F6B); border-color: rgba(63, 95, 107, .45) !important; background: rgba(63, 95, 107, .08); }
+.food-state.state-tasted { color: var(--cinnabar); border-color: rgba(156, 59, 48, .45) !important; background: var(--cinnabar-soft); }
+.food-certainty { font-weight: 600; }
+.food-certainty.cert-确证 { color: #2F5D50; border-color: rgba(47, 93, 80, .5) !important; background: rgba(47, 93, 80, .08); }
+.food-certainty.cert-一说 { color: #7A5B1E; border-color: rgba(176, 138, 75, .55) !important; background: rgba(176, 138, 75, .12); }
+.food-certainty.cert-争议 { color: #9C3B30; border-color: rgba(156, 59, 48, .5) !important; background: rgba(156, 59, 48, .08); }
+.food-certainty.cert-宋人笔记 { color: #5B4A7A; border-color: rgba(91, 74, 122, .45) !important; background: rgba(91, 74, 122, .08); }
+.food-certainty.cert-后世传说 { color: #8A6D3B; border-color: rgba(138, 109, 59, .5) !important; background: rgba(138, 109, 59, .1); }
+.food-recon { color: #5B4A7A; border-color: rgba(91, 74, 122, .4) !important; background: rgba(91, 74, 122, .07); }
+.food-cat { color: var(--ink-3); }
+.food-quote {
+  margin: 6px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--cinnabar);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--paper-2, #F3E9D6) 70%, #fff 30%);
+  font-family: var(--font-kai);
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-line;
+  color: var(--ink);
+}
+.food-log {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.9;
+}
+.food-log li::marker { color: var(--cinnabar); }
+.food-silhouette {
+  font-size: 44px !important;
+  text-align: center;
+  opacity: .55;
+  filter: grayscale(.8);
+  margin: 10px 0 !important;
+}
+.food-detail.locked p { text-align: center; }
+
+/* ── 手机端：默认整图可见，缩放控件不遮挡 ── */
+@media (max-width: 900px) {
+  .map-plate { min-width: 0 !important; }
+  .map-zoom-ctl {
+    position: fixed;
+    top: 62px; right: 12px;
+    float: none;
+    margin: 0;
+  }
+  .map-route-legend {
+    left: 8px; bottom: 8px;
+    max-width: calc(100% - 130px);
+    font-size: 10.5px;
+    padding: 4px 10px;
+  }
+  .food-dot { transform: translate(10px, 12px); padding: 1px 6px 1px 2px; }
+  .food-dot:hover { transform: translate(10px, 12px) scale(1.08); }
+  .food-dot.sel { transform: translate(10px, 12px); }
+  .food-dot-count { font-size: 10px; }
+  .food-filters { align-items: stretch; }
+  .food-cat-select { flex: 1 1 auto; }
+  .seg { width: 100%; justify-content: space-between; }
+  .seg button { flex: 1; padding: 6px 8px; }
+  .library-art { height: 240px; }
 }

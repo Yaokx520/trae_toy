@@ -3,30 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="翻开一卷盛唐行迹图，在李白与杜甫之间行走，听土地公讲古今地名，入水墨诗境，收集诗章与诗魂。">
-<title>杜少陵与李太白的奇妙历险记</title>
+<meta name="description" content="择一卷，入一生。《苏东坡的美食地图》：一蓑烟雨，半世行旅，人间有味。行北宋舆图，入水墨诗境，考食货源流，收集诗章、食单与结局。">
+<title>苏东坡的美食地图 · 择一卷，入一生</title>
 <link rel="icon" href="assets/ui/seal.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/XingjiSealMap.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=31">
-<link rel="stylesheet" href="css/ink.css?v=31">
+<link rel="stylesheet" href="css/app.css?v=33">
+<link rel="stylesheet" href="css/ink.css?v=33">
 </head>
 <body data-screen="cover">
 
 <!-- ── 封面 ── -->
 <section class="screen cover-screen" id="coverScreen">
   <div class="cover-ink" aria-hidden="true"></div>
-  <img class="cover-campaign-art" id="coverCampaignArt" alt="杭州白堤冬雪：断桥残雪，少年元稹与白居易在左，白发白居易在右" loading="eager" hidden>
-  <p class="cover-quote" id="coverQuote" hidden>我寄人间雪满头</p>
-  <img class="cover-jojo left" src="assets/characters/libai-jojo.jpg" alt="李白 JOJO 立：仰天大笑，手掌前伸，腰悬长剑，手提酒葫芦" loading="eager">
-  <img class="cover-jojo right" src="assets/characters/dufu-jojo.jpg" alt="杜甫 JOJO 立：举臂问天，怀抱诗卷，衣袂翻卷" loading="eager">
-  <button class="icon-btn cover-music" id="coverMusic" title="静音 · 月下三兄贵进行曲" aria-label="静音，开场曲：月下三兄贵进行曲" aria-pressed="false">🎵</button>
+  <img class="cover-campaign-art" id="coverCampaignArt" alt="" loading="eager" hidden>
+  <p class="cover-quote" id="coverQuote" hidden></p>
+  <button class="icon-btn cover-music" id="coverMusic" title="音乐开关" aria-label="音乐开关" aria-pressed="false">🎵</button>
   <div class="cover-inner">
-    <p class="cover-kicker">一卷 · 盛唐行迹图</p>
-    <h1 class="cover-title">
-      <span>杜少陵</span><em>与</em><span>李太白</span>
-      <strong>的奇妙历险记</strong>
+    <p class="cover-kicker" id="coverKicker">择一卷 · 入一生</p>
+    <h1 class="cover-title" id="coverTitle">
+      <span>苏</span><em>·</em><span>子瞻</span>
+      <strong>的美食地图</strong>
     </h1>
-    <p class="cover-sub">风是暖的，裹着桂子、酒曲和墨卷的气息。你翻开书，两个人还没醒。</p>
+    <p class="cover-sub" id="coverSub">一蓑烟雨，半世行旅，人间有味。</p>
     <div class="cover-actions">
       <button class="btn primary big" id="startBtn">展 卷</button>
       <button class="btn ghost big" id="continueBtn" hidden>续 读</button>
@@ -44,31 +42,16 @@
     <div><p class="origin-kicker">启 程</p><h2>择一卷，入一生</h2></div>
     <button class="btn ghost small" id="libraryBackBtn">返回当前篇</button>
   </header>
-  <div class="library-grid">
-    <button class="library-card lidu" type="button" data-campaign="lidu">
-      <span class="library-art"><img src="assets/characters/libai-jojo.jpg" alt="李白"><img src="assets/characters/dufu-jojo.jpg" alt="杜甫"></span>
-      <span class="library-copy"><b>李杜篇</b><strong>杜少陵与李太白的奇妙历险记</strong><small>四卷加终章 · 盛唐行迹 · 诗境与支线</small><i>千金散尽还复来</i><em>进入此卷 →</em></span>
-    </button>
-    <button class="library-card yuanbai" type="button" data-campaign="yuanbai">
-      <span class="library-art"><img src="assets/campaigns/yuanbai-hangzhou-snow.jpg" alt="杭州白堤冬雪与断桥残雪"></span>
-      <span class="library-copy"><b>元白篇</b><strong>元微之与白乐天的千里唱和记</strong><small>三卷九章 · 十处诗境 · 三条支线</small><i>我寄人间雪满头</i><em>进入此卷 →</em></span>
-    </button>
-    <button class="library-card gaoshi" type="button" data-campaign="gaoshi">
-      <span class="library-art"><img src="assets/campaigns/gaoshi-yuyang-cover.jpg" alt="燕山长城雪原，紫袍诗人远望，骑兵与烽燧"></span>
-      <span class="library-copy"><b>渔阳篇</b><strong>渔阳鞞鼓动地来</strong><small>三卷十二章 · 十二处诗境 · 五条支线</small><i>莫愁前路无知己</i><em>进入此卷 →</em></span>
-    </button>
-    <button class="library-card bandang" type="button" data-campaign="bandang">
-      <span class="library-art"><img src="assets/campaigns/bandang-cover.jpg" alt="河北雪原与睢阳城头，颜真卿持笔，张巡按剑"></span>
-      <span class="library-copy"><b>板荡篇</b><strong>颜真卿与张巡的板荡行记</strong><small>三卷十一章 · 十一处诗境 · 四条支线</small><i>疾风知劲草，板荡识忠臣</i><em>进入此卷 →</em></span>
-    </button>
+  <div class="library-grid" id="libraryGrid">
+    <p class="library-loading">正在整理书卷…</p>
   </div>
-  <p class="library-note">四篇各自展卷、各自书签；诗章、人物与结局互不相混。</p>
+  <p class="library-note" id="libraryNote">各篇独立展卷、独立书签；诗文、人物、食单与结局互不相混。</p>
 </section>
 
 <!-- ── 定籍：初始属性 ── -->
 <section class="screen origin-screen" id="originScreen" hidden>
   <div class="origin-card">
-    <p class="origin-kicker">入唐 · 定籍</p>
+    <p class="origin-kicker" id="originKicker">定籍 · 五问</p>
     <h2 class="origin-title" id="originTitle">少年时，你多半在何处消磨？</h2>
     <p class="origin-sub" id="originSub">五问定底子，此后山高水长，皆由此身去走。</p>
     <div class="origin-options" id="originOptions"></div>
@@ -87,16 +70,16 @@
     </div>
   </header>
   <div class="toc-body" id="tocBody"></div>
-  <p class="toc-tip">卷一 · 少年游　卷二 · 盛唐游　卷三 · 乱世行　卷四 · 山河回响　终章 · 诗卷长存</p>
+  <p class="toc-tip" id="tocTip"></p>
 </section>
 
 <!-- ── 正文（书） ── -->
 <section class="screen game-screen" id="gameScreen" hidden>
   <header class="statusbar" id="statusbar">
     <div class="status-left">
-      <span class="chip era" id="stEra">开元</span>
-      <span class="chip date" id="stDate">元年</span>
-      <span class="chip place" id="stPlace">碎叶</span>
+      <span class="chip era" id="stEra">宋</span>
+      <span class="chip date" id="stDate"></span>
+      <span class="chip place" id="stPlace">眉山</span>
     </div>
     <div class="status-mid">
       <div class="statbar" data-k="ti" title="体魄 · 筋骨与气力">
@@ -110,8 +93,8 @@
       </div>
     </div>
     <div class="status-right">
-      <button class="icon-btn who-btn" id="whoBtn" title="切换视角（李白 / 杜甫）" aria-label="切换视角">
-        <img id="whoBtnImg" src="assets/characters/libai-youth.jpg" alt="">
+      <button class="icon-btn who-btn" id="whoBtn" title="本章主角" aria-label="本章主角">
+        <img id="whoBtnImg" src="assets/ui/seal.svg" alt="">
       </button>
       <button class="icon-btn" id="tocBtn" title="目录" aria-label="目录">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
@@ -164,6 +147,7 @@
     <button data-tool="map" title="舆图" aria-label="舆图"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></i><span>舆图</span></button>
     <button data-tool="bag" title="行囊" aria-label="行囊"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><span>行囊</span></button>
     <button data-tool="poems" title="诗囊" aria-label="诗囊"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M8 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2"/><path d="M10 9h6M10 13h6"/></svg></i><span>诗囊</span></button>
+    <button data-tool="foods" title="食货志" aria-label="食货志"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v8a3 3 0 0 0 6 0V3"/><path d="M8 3v18"/><path d="M16 3c-1.7 1.2-2.5 3.2-2.5 6S14.8 14 16 14v7"/></svg></i><span>食货</span></button>
     <button data-tool="people" title="图鉴" aria-label="图鉴"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg></i><span>图鉴</span></button>
     <button data-tool="endings" title="结局" aria-label="结局"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg></i><span>结局</span></button>
     <button data-tool="save" title="书签" aria-label="书签"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-3.5L7 21V3Z"/></svg></i><span>书签</span></button>
@@ -174,18 +158,20 @@
 <!-- ── 舆图 ── -->
 <section class="screen map-screen" id="mapScreen" hidden>
   <header class="map-head">
-    <h2 id="mapTitle">盛唐行迹图</h2>
+    <h2 id="mapTitle">苏东坡的美食地图</h2>
     <div class="map-head-actions">
+      <button class="btn ghost small" id="mapFoodToggle" aria-pressed="false">食单图层 · 关</button>
       <button class="btn ghost small" id="mapBackBtn">回书页</button>
-      <button class="btn ghost small" id="mapGameBtn">舆图考校</button>
+      <button class="btn ghost small" id="mapGameBtn" hidden>舆图考校</button>
     </div>
   </header>
   <div class="map-wrap">
     <div class="map-svg-box" id="mapSvgBox"></div>
     <aside class="map-side" id="mapSide"></aside>
   </div>
-  <p class="map-tip" id="mapTip">点朱印听土地公讲古；印色淡者为尚未走到，印色实者为已行之处；印下诗中可入诗境，支线亦在行迹之中。</p>
-  <p class="map-source">地图来自DeanChensj的jiangshan-map项目，具体链接为<a id="mapSourceLink" href="https://map.cj-online.uk/?year=701&amp;person=libai" target="_blank" rel="noopener noreferrer">https://map.cj-online.uk/?year=701&amp;person=libai</a></p>
+  <p class="map-tip" id="mapTip">点朱印听守卷人讲古；印色淡者为尚未走到，印色实者为已行之处。切换「食单图层」可见按地点聚合的食货条目。</p>
+  <p class="map-source" id="mapSourceLine" hidden>地图重绘与资料来源：<a id="mapSourceLink" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+  <p class="map-source">宋政权与地名考订参考：谭其骧主编《中国历史地图集》第六册（宋·辽·金时期）、《元丰九域志》《宋史·地理志》及苏轼诗文行程；底图为本作原创水墨重绘，政权形势可参 <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">jiangshan-map（公元1038年）</a>。</p>
   <p class="map-source">印章篆体：<a href="assets/fonts/JFZSKSealScript-OFL.txt" target="_blank" rel="noopener noreferrer">敬峰中山王篆</a>（SIL Open Font License 1.1）</p>
 </section>
 
@@ -198,17 +184,17 @@
 <div class="toast-root" id="toastRoot"></div>
 <div class="book-loading" id="bootScreen"><span class="seal-spin"></span><p>正在展卷…</p></div>
 
-<script src="js/ui.js?v=31"></script>
-<script src="js/audio.js?v=31"></script>
-<script src="js/feedback.js?v=31"></script>
-<script src="js/data.js?v=31"></script>
-<script src="js/state.js?v=31"></script>
-<script src="js/dialogue.js?v=31"></script>
-<script src="js/realm.js?v=31"></script>
-<script src="js/book.js?v=31"></script>
-<script src="js/map.js?v=31"></script>
-<script src="js/games.js?v=31"></script>
-<script src="js/tools.js?v=31"></script>
-<script src="js/main.js?v=31"></script>
+<script src="js/ui.js?v=33"></script>
+<script src="js/audio.js?v=33"></script>
+<script src="js/feedback.js?v=33"></script>
+<script src="js/data.js?v=33"></script>
+<script src="js/state.js?v=33"></script>
+<script src="js/dialogue.js?v=33"></script>
+<script src="js/realm.js?v=33"></script>
+<script src="js/book.js?v=33"></script>
+<script src="js/map.js?v=33"></script>
+<script src="js/games.js?v=33"></script>
+<script src="js/tools.js?v=33"></script>
+<script src="js/main.js?v=33"></script>
 </body>
 </html>

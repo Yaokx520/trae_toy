@@ -1,0 +1,626 @@
+{
+  "schema": "campaign-branches/v1",
+  "branches": [
+    {
+      "id": "b_v1c1_denggao",
+      "chapter": "v1c1",
+      "page": "v1c1p3",
+      "text": "沿山道登高，再看一眼江水出峡",
+      "reply": "山道湿滑，你出了一身薄汗，江风扑面，筋骨为之一振。",
+      "cond": { "notFlags": ["done_v1c1_denggao"] },
+      "effect": { "ti": 3, "flags": ["done_v1c1_denggao"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c1_lunshi",
+      "chapter": "v1c1",
+      "page": "v1c1p3",
+      "text": "拉着弟弟论史，争到忘了时辰",
+      "reply": "兄弟俩把范滂、贾谊与陆贽一路争下去，灯花爆了三回。",
+      "cond": { "notFlags": ["done_v1c1_lunshi"] },
+      "effect": { "shiming": 3, "flags": ["done_v1c1_lunshi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c1_jiaShi",
+      "chapter": "v1c1",
+      "page": "v1c1p4",
+      "text": "把临行前的米粥园蔬认真吃完，记下母亲的腌菜方子",
+      "reply": "一粥一饭的来路，你在册子上写得比文章还仔细。",
+      "cond": { "notFlags": ["done_v1c1_jiashi"] },
+      "effect": { "ti": 1, "food": { "id": "meishan_jiashi", "action": "tasted" }, "flags": ["done_v1c1_jiashi"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v1c2_zhonglun",
+      "chapter": "v1c2",
+      "page": "v1c2p2",
+      "text": "把忠厚之论再推一层：罪疑惟轻，功疑惟重",
+      "reply": "笔锋落定，你知道这篇策论说的是治国，也是你一生待人的尺度。",
+      "cond": { "notFlags": ["done_v1c2_zhonglun"] },
+      "effect": { "shiming": 4, "collect": { "poem": ["xingShangZhiLun"] }, "flags": ["done_v1c2_zhonglun"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_bixian",
+      "chapter": "v1c2",
+      "page": "v1c2p2",
+      "text": "避嫌之后仍去拜见欧阳修，执弟子礼",
+      "reply": "欧阳修大笑，说避的是考场名次，不是天下公义。",
+      "cond": { "notFlags": ["done_v1c2_bixian"] },
+      "effect": { "shiming": 2, "favor": { "ouyangxiu": 2 }, "flags": ["done_v1c2_bixian"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_qionglin",
+      "chapter": "v1c2",
+      "page": "v1c2p3",
+      "text": "在琼林宴上只记制度与恩典，不替无考的菜单添一笔",
+      "reply": "你在日记里写：宴有定制，菜品无征，宁缺毋造。",
+      "cond": { "notFlags": ["done_v1c2_qionglin"] },
+      "effect": { "shiming": 1, "collect": { "food": ["jiayou_qionglin_yan"] }, "flags": ["done_v1c2_qionglin"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_zuiweng",
+      "chapter": "v1c2",
+      "page": "v1c2p3",
+      "text": "回想座主欧阳修《醉翁亭记》里的滁州溪鱼与山肴",
+      "reply": "溪深鱼肥，泉香酒洌——那是滁州百姓的太守宴，与今夜的琼林宴各是各的。",
+      "cond": { "notFlags": ["done_v1c2_zuiweng"] },
+      "effect": { "shiming": 1, "collect": { "food": ["chuzhou_taishou_yan"] }, "flags": ["done_v1c2_zuiweng"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_yeshi",
+      "chapter": "v1c2",
+      "page": "v1c2p4",
+      "text": "花几文钱，按《东京梦华录》的名目认一认州桥果子（后世追忆，非嘉祐实测）",
+      "reply": "砂糖冰雪冷元子、生腌水木瓜——名目是南渡后的追忆，你只辨物，不冒充当年亲尝。",
+      "cond": { "qian": 3, "notFlags": ["done_v1c2_yeshi"] },
+      "effect": { "qian": -3, "food": { "id": "bianjing_guozi_yeshi", "action": "bought" }, "flags": ["done_v1c2_yeshi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_sanbai",
+      "chapter": "v1c2",
+      "page": "v1c2p4",
+      "text": "听刘攽讲「三白饭」的玩笑，把它归入宋人笔记一层",
+      "reply": "白盐、白萝卜、白饭，戏称皛饭。两人笑罢，都明白这是轶事，不是食单。",
+      "cond": { "notFlags": ["done_v1c2_sanbai"] },
+      "effect": { "shiming": 1, "collect": { "food": ["sanbaifan"] }, "flags": ["done_v1c2_sanbai"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v1c3_xunbi",
+      "chapter": "v1c3",
+      "page": "v1c3p2",
+      "text": "提灯到后院，辨认奉闲塔与坏壁的位置",
+      "reply": "新塔的砖还带着雪意，旧墙只剩半截，你把当年题字的位置在纸上勾了出来。",
+      "cond": { "notFlags": ["done_v1c3_xunbi"] },
+      "effect": { "shiming": 2, "flags": ["done_v1c3_xunbi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c3_yue",
+      "chapter": "v1c3",
+      "page": "v1c3p4",
+      "text": "在给子由的信末再提「夜雨对床」的旧约",
+      "reply": "墨在冻砚里微微发涩，四个字写得比全诗还慢。",
+      "cond": { "notFlags": ["done_v1c3_yue"] },
+      "effect": { "shiming": 1, "flags": ["ziyou_duichuang", "done_v1c3_yue"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v1c4_kanhan",
+      "chapter": "v1c4",
+      "page": "v1c4p2",
+      "text": "徒步走遍两个干旱村堡，记录水渠与蝗卵",
+      "reply": "鞋底磨穿，你摸清了淤渠的走向，也记下衙前差役破家的具体户名。",
+      "cond": { "ti": 35, "notFlags": ["done_v1c4_kanhan"] },
+      "effect": { "ti": 2, "flags": ["fengxiang_water_known", "done_v1c4_kanhan"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c4_shuice",
+      "chapter": "v1c4",
+      "page": "v1c4p2",
+      "text": "留在衙中核对税册，列出可缓的欠负",
+      "reply": "数字不会喊冤，却能让太守的奏章有底气。",
+      "cond": { "notFlags": ["done_v1c4_shuice"] },
+      "effect": { "qian": 3, "shiming": 1, "flags": ["done_v1c4_shuice"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c4_xiyuting",
+      "chapter": "v1c4",
+      "page": "v1c4p3",
+      "text": "趁雨势提笔，把「五日不雨可乎」的问答写成《喜雨亭记》",
+      "reply": "亭以雨名，志喜也；一篇记文随驿马传向京师。",
+      "cond": { "notFlags": ["done_v1c4_xiyuting"] },
+      "effect": { "shiming": 3, "collect": { "poem": ["xiyutingJi"] }, "flags": ["done_v1c4_xiyuting"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v2c1_wanghulou",
+      "chapter": "v2c1",
+      "page": "v2c1p2",
+      "text": "乘着醉意，把黑云白雨写入望湖楼绝句",
+      "reply": "醉墨淋漓，五首绝句一气呵成，楼外风雨恰在此时收梢。",
+      "cond": { "notFlags": ["done_v2c1_wanghulou"] },
+      "effect": { "shiming": 3, "collect": { "poem": ["wanghulouZuiShu"] }, "flags": ["done_v2c1_wanghulou"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c1_qinsun",
+      "chapter": "v2c1",
+      "page": "v2c1p4",
+      "text": "在新城道中记下田家「煮芹烧笋饷春耕」，只录不尝",
+      "reply": "诗里是西崦人家的春馔，他是过路的诗人；食货志严格停在「已录」。",
+      "cond": { "notFlags": ["done_v2c1_qinsun"] },
+      "effect": { "shiming": 1, "collect": { "food": ["hangzhou_qinsun"] }, "flags": ["done_v2c1_qinsun"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c1_lingou",
+      "chapter": "v2c1",
+      "page": "v2c1p4",
+      "text": "买两角新剥菱藕，边走边看农人插秧",
+      "reply": "菱角清甜，藕丝连着泥水——你付了钱，也看见这甜味从何而来。",
+      "cond": { "qian": 2, "notFlags": ["done_v2c1_lingou"] },
+      "effect": { "qian": -2, "ti": 1, "flags": ["done_v2c1_lingou"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v2c2_houTang",
+      "chapter": "v2c2",
+      "page": "v2c2p2",
+      "text": "守着茶灶候汤三沸，等寺僧的新茶",
+      "reply": "蟹眼、鱼眼次第掠过水面，松风在灶里响成一卷小词的拍子。",
+      "cond": { "notFlags": ["done_v2c2_houtang"] },
+      "effect": { "ti": 1, "qian": -1, "flags": ["done_v2c2_houtang"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c2_meng",
+      "chapter": "v2c2",
+      "page": "v2c2p3",
+      "text": "把夜里的梦境写成《江城子》，一字一泪",
+      "reply": "小轩窗，正梳妆。落笔时你终于承认，十年了，自己从未真正放下。",
+      "cond": { "notFlags": ["done_v2c2_meng"] },
+      "effect": { "shiming": 3, "collect": { "poem": ["jiangchengziMeng"] }, "flags": ["done_v2c2_meng"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c2_lie",
+      "chapter": "v2c2",
+      "page": "v2c2p4",
+      "text": "勒马高冈，亲射虎，看孙郎",
+      "reply": "弓开如满月，一骑扬尘。密州的百姓在冈下呼喝，声震林樾。",
+      "cond": { "ti": 34, "notFlags": ["done_v2c2_lie"] },
+      "effect": { "ti": 2, "shiming": 3, "collect": { "poem": ["jiangchengziLie"] }, "flags": ["done_v2c2_lie"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c2_zhongqiuJiu",
+      "chapter": "v2c2",
+      "page": "v2c2p5",
+      "text": "就着通宵之饮，记下词序里「欢饮达旦，大醉」的中秋酒",
+      "reply": "酒名与同饮者皆无考，食货志只录这一场大醉与兼怀子由的月色。",
+      "cond": { "notFlags": ["done_v2c2_zhongqiujiu"] },
+      "effect": { "shiming": 2, "food": { "id": "mizhou_zhongqiu_jiu", "action": "tasted" }, "flags": ["done_v2c2_zhongqiujiu"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v2c3_junying",
+      "chapter": "v2c3",
+      "page": "v2c3p1",
+      "text": "亲入武卫营请禁军相助，徒步上城督运土袋",
+      "reply": "禁军士卒见知州满身泥水立于雨中，齐声应命，堤上灯火彻夜不绝。",
+      "cond": { "ti": 38, "notFlags": ["done_v2c3_junying"] },
+      "effect": { "ti": 2, "flags": ["xuzhou_on_wall", "done_v2c3_junying"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c3_fumin",
+      "chapter": "v2c3",
+      "page": "v2c3p1",
+      "text": "先开官仓、动公帑安顿出城的百姓",
+      "reply": "钱粮如流水支出，城门口的人心却先稳了。",
+      "cond": { "qian": 8, "notFlags": ["done_v2c3_fumin"] },
+      "effect": { "qian": -8, "shiming": 1, "flags": ["done_v2c3_fumin"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c3_wencha",
+      "chapter": "v2c3",
+      "page": "v2c3p3",
+      "text": "敲开野人家的门，把这盏茶的下文问出来",
+      "reply": "门内老翁捧出粗碗土茶——词里只写到「试问」，这一盏是你在叙事里补上的温度，食货仍只严格记到「已录」。",
+      "cond": { "notFlags": ["done_v2c3_wencha"] },
+      "effect": { "ti": 1, "food": { "id": "xuzhou_huanggua_wencha", "action": "seen" }, "flags": ["done_v2c3_wencha"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v2c4_buju",
+      "chapter": "v2c4",
+      "page": "v2c4p2",
+      "text": "被押出城时回头安抚家人，把恐惧先按住",
+      "reply": "你给王闰之讲杨朴妻子的诗，她破涕为笑；你知道自己不能在孩子面前垮掉。",
+      "cond": { "notFlags": ["done_v2c4_buju"] },
+      "effect": { "ti": 1, "flags": ["done_v2c4_buju"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c4_songyu",
+      "chapter": "v2c4",
+      "page": "v2c4p4",
+      "text": "把「送鱼误传凶信」的故事归入宋人笔记层，不作信史",
+      "reply": "腌鱼在陶罐里，生死在诗句里；传闻照见的是狱中的恐惧，不是案件本身。",
+      "cond": { "notFlags": ["done_v2c4_songyu"] },
+      "effect": { "shiming": 1, "collect": { "food": ["wutai_songyu"] }, "flags": ["done_v2c4_songyu"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v3c1_kenghuang",
+      "chapter": "v3c1",
+      "page": "v3c1p2",
+      "text": "跟老农学习筛瓦砾、沤草根，把荒地一寸寸养熟",
+      "reply": "手上的血泡变成茧，贫瘠的东坡终于长出第一批绿苗。",
+      "cond": { "notFlags": ["done_v3c1_kenghuang"] },
+      "effect": { "ti": 2, "qian": -2, "flags": ["dongpo_farmed", "done_v3c1_kenghuang"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c1_caigeng",
+      "chapter": "v3c1",
+      "page": "v3c1p3",
+      "text": "依《菜羹赋》之法亲手煮一锅蔓菁芦菔苦荠羹",
+      "reply": "不用鱼肉五味，自然之甘在热汽里升起来；你先盛给邻人，再给自己。",
+      "cond": { "notFlags": ["done_v3c1_caigeng"] },
+      "effect": { "ti": 1, "food": { "id": "huangzhou_caigeng", "action": "cooked" }, "flags": ["done_v3c1_caigeng"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c1_zhurou",
+      "chapter": "v3c1",
+      "page": "v3c1p4",
+      "text": "记下《猪肉颂》的慢火之法，同时标注作者与起源的争议",
+      "reply": "净洗铛，少著水，火候足时它自美。今日的东坡肉是后世层累而成，不能直接划等号。",
+      "cond": { "notFlags": ["done_v3c1_zhurou"] },
+      "effect": { "shiming": 2, "collect": { "poem": ["zhuroSong"], "food": ["huangzhou_zhurou_song"] }, "flags": ["done_v3c1_zhurou"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c1_linjiang",
+      "chapter": "v3c1",
+      "page": "v3c1p4",
+      "text": "夜饮雪堂，拄杖听江声，填《临江仙》",
+      "reply": "长恨此身非我有——小舟从此逝的念头升起，次日城中却传说你真的挂冠逃走，郡守惊得出门查看。",
+      "cond": { "notFlags": ["done_v3c1_linjiang"] },
+      "effect": { "shiming": 3, "collect": { "poem": ["linjiangxian"] }, "flags": ["done_v3c1_linjiang"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v3c2_qianfu",
+      "chapter": "v3c2",
+      "page": "v3c2p1",
+      "text": "与客泛舟，把江风山月写成《前赤壁赋》",
+      "reply": "逝者如斯，而未尝往也；盈虚者如彼，而卒莫消长也。洞箫声里，你与自己达成了和解。",
+      "cond": { "notFlags": ["done_v3c2_qianfu"] },
+      "effect": { "shiming": 4, "collect": { "poem": ["qianchibiFu"] }, "flags": ["done_v3c2_qianfu"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c2_houfu",
+      "chapter": "v3c2",
+      "page": "v3c2p3",
+      "text": "携酒与鱼复游赤壁，记孤鹤道士之梦为《后赤壁赋》",
+      "reply": "山高月小，水落石出。鹤翼掠舟的一瞬，真假与梦觉都不再需要分辩。",
+      "cond": { "notFlags": ["done_v3c2_houfu"] },
+      "effect": { "shiming": 3, "collect": { "poem": ["houchibiFu"] }, "flags": ["done_v3c2_houfu"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c2_buyue",
+      "chapter": "v3c2",
+      "page": "v3c2p4",
+      "text": "陪张怀民在承天寺庭中再站一会儿，看竹柏藻荇",
+      "reply": "两个闲人都不说话，月影在地上慢慢移动，像水，也像时间。",
+      "cond": { "notFlags": ["done_v3c2_buyue"] },
+      "effect": { "ti": 1, "favor": { "zhanghuaimin": 1 }, "flags": ["done_v3c2_buyue"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v3c3_chunpanChang",
+      "chapter": "v3c3",
+      "page": "v3c3p1",
+      "text": "就着雪沫乳花，与刘倩叔分尝蓼茸蒿笋春盘",
+      "reply": "山野的微苦与茶甘一起化开，你忽然明白：清欢不是寡淡，是尝得出本味。",
+      "cond": { "notFlags": ["done_v3c3_chunpan"] },
+      "effect": { "ti": 1, "food": { "id": "sizhou_chunpan", "action": "shared" }, "favor": { "liuchianshu": 1 }, "flags": ["done_v3c3_chunpan"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c3_tixi",
+      "chapter": "v3c3",
+      "page": "v3c3p2",
+      "text": "在西林寺壁题下《题西林壁》",
+      "reply": "横侧远近各不同——看山如此，看朝堂、看自己，又何尝不是。",
+      "cond": { "notFlags": ["done_v3c3_tixi"] },
+      "effect": { "shiming": 3, "collect": { "poem": ["tixilinBi"] }, "flags": ["done_v3c3_tixi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c3_jinling",
+      "chapter": "v3c3",
+      "page": "v3c3p4",
+      "text": "与王安石驴背同游，只论民生与诗，不翻旧账",
+      "reply": "他们谈免役的利弊，也谈杜甫的诗。分歧仍在，敬意也仍在。",
+      "cond": { "notFlags": ["done_v3c3_jinling"] },
+      "effect": { "shiming": 1, "favor": { "wangjiefu": 2 }, "flags": ["done_v3c3_jinling"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v3c4_tingyi",
+      "chapter": "v3c4",
+      "page": "v3c4p1",
+      "text": "在政事堂力争役法当参用所长，不盲从司马牛",
+      "reply": "免役、差役各有利害，你把地方实测一条条理出来——旧党台谏的目光也冷了下来。",
+      "cond": { "shiming": 25, "notFlags": ["done_v3c4_tingyi"] },
+      "effect": { "shiming": 3, "flags": ["yi_fa_zhengyan", "done_v3c4_tingyi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c4_juanfeng",
+      "chapter": "v3c4",
+      "page": "v3c4p3",
+      "text": "捐出太守公钱与个人俸银，投入浚湖募工",
+      "reply": "钱袋轻了，湖上的工期却稳了；以工代赈，饥民有了吃饭的力气。",
+      "cond": { "qian": 8, "notFlags": ["done_v3c4_juanfeng"] },
+      "effect": { "qian": -8, "ti": 1, "flags": ["hangzhou_gong_work", "done_v3c4_juanfeng"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c4_zeng",
+      "chapter": "v3c4",
+      "page": "v3c4p4",
+      "text": "写下《赠刘景文》，记下橙黄橘绿的秋冬物产",
+      "reply": "一年好景君须记——寄赠是鼓励，橙橘入诗，却不等于一场亲食记录。",
+      "cond": { "notFlags": ["done_v3c4_zeng"] },
+      "effect": { "shiming": 3, "collect": { "poem": ["zengLiuJingwen"], "food": ["zeng_chengjv"] }, "favor": { "liujingwen": 1 }, "flags": ["done_v3c4_zeng"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c4_huichong",
+      "chapter": "v3c4",
+      "page": "v3c4p4",
+      "text": "为题画《春江晚景》作诗，把河豚严格留在画里与想象中",
+      "reply": "春江水暖鸭先知。蒌蒿芦芽河豚都是画中时令风物，食货志绝不写成苏轼亲食。",
+      "cond": { "notFlags": ["done_v3c4_huichong"] },
+      "effect": { "shiming": 2, "collect": { "poem": ["huichongChunjiang"], "food": ["huichong_jiangchun"] }, "favor": { "huichong": 1 }, "flags": ["done_v3c4_huichong"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v4c1_yingzhou",
+      "chapter": "v4c1",
+      "page": "v4c1p1",
+      "text": "亲自复测淮河水位，拦下开沟倒灌的工程",
+      "reply": "水尺与图册为证：淮水涨时倒灌，颍州不能开这条沟。一封奏章省下无数民力。",
+      "cond": { "notFlags": ["done_v4c1_yingzhou"] },
+      "effect": { "ti": 1, "shiming": 1, "flags": ["yingzhou_water_checked", "done_v4c1_yingzhou"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c1_wanhua",
+      "chapter": "v4c1",
+      "page": "v4c1p2",
+      "text": "下令停办扰民的扬州万花会，宁担杀风景之名",
+      "reply": "十余万朵花的盛会一夜作罢，花农与小吏松了口气；你在《记以乐害民》里写下这笔账。",
+      "cond": { "notFlags": ["done_v4c1_wanhua"] },
+      "effect": { "shiming": 2, "flags": ["yangzhou_no_wanhua", "done_v4c1_wanhua"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c1_tuwu",
+      "chapter": "v4c1",
+      "page": "v4c1p2",
+      "text": "在扬州尝鲜鲫紫蟹，记下莼姜土物与万花会之扰的对照",
+      "reply": "风物之美与扰民之费原是两回事——这一餐你吃得明白。",
+      "cond": { "qian": 2, "notFlags": ["done_v4c1_tuwu"] },
+      "effect": { "qian": -2, "ti": 1, "food": { "id": "yangzhou_tuwu", "action": "tasted" }, "flags": ["done_v4c1_tuwu"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c1_dingzhou",
+      "chapter": "v4c1",
+      "page": "v4c1p3",
+      "text": "入校场整饬军纪，恢复弓箭社守望之法",
+      "reply": "克扣的军饷被追回，废弛的弓手重新编伍；边州的防务，落在一根根弓弦上。",
+      "cond": { "ti": 45, "notFlags": ["done_v4c1_dingzhou"] },
+      "effect": { "ti": 2, "flags": ["dingzhou_army_fixed", "done_v4c1_dingzhou"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v4c2_liangqiao",
+      "chapter": "v4c2",
+      "page": "v4c2p1",
+      "text": "捐钱襄助东新、西新两桥与平湖堤工",
+      "reply": "桥成之日，两岸百姓不再以舟渡为苦；你把碑记让给地方官与僧人。",
+      "cond": { "qian": 6, "notFlags": ["done_v4c2_liangqiao"] },
+      "effect": { "qian": -6, "ti": 1, "flags": ["huizhou_bridges", "done_v4c2_liangqiao"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c2_danli",
+      "chapter": "v4c2",
+      "page": "v4c2p2",
+      "text": "与荔农分尝新荔，把「三百颗」只当诗句的夸张",
+      "reply": "一颗便知岭南夏天。你笑着说：日啖三百颗，那是诗人数大的话，当不得真。",
+      "cond": { "notFlags": ["done_v4c2_danli"] },
+      "effect": { "ti": 1, "food": { "id": "huizhou_lizhi", "action": "shared" }, "flags": ["done_v4c2_danli"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c2_chaoyun",
+      "chapter": "v4c2",
+      "page": "v4c2p3",
+      "text": "在六如亭前陪朝云走完最后一段",
+      "reply": "一切有为法，如梦幻泡影。她念着《金刚经》，你握着她的手，一言不发。",
+      "cond": { "notFlags": ["done_v4c2_chaoyun"] },
+      "effect": { "favor": { "wangchaoyun": 2 }, "ti": -1, "flags": ["chaoyun_gone", "done_v4c2_chaoyun"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v4c3_jiangtang",
+      "chapter": "v4c3",
+      "page": "v4c3p1",
+      "text": "在桄榔庵为姜唐佐等海南士子讲《尚书》与史论",
+      "reply": "荒岛书声，与眉山纱縠行的灯火隔着万里，又仿佛是同一盏。",
+      "cond": { "notFlags": ["done_v4c3_jiangtang"] },
+      "effect": { "shiming": 2, "favor": { "jiangtangzuo": 1 }, "flags": ["danzhou_teaching", "done_v4c3_jiangtang"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c3_shihao",
+      "chapter": "v4c3",
+      "page": "v4c3p3",
+      "text": "按传世食蚝文字，与苏过烤食生蚝并玩笑叮嘱",
+      "reply": "蚝肉在火上嗞嗞作响，鲜美异常。你叮嘱苏过：别让朝中士大夫知道，怕他们争着求贬海南。——此条带笔记谐谑色彩，食货志归入宋人笔记层。",
+      "cond": { "notFlags": ["done_v4c3_shihao"] },
+      "effect": { "ti": 1, "food": { "id": "danzhou_shihao", "action": "tasted" }, "favor": { "suguo": 1 }, "flags": ["done_v4c3_shihao"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c3_fenhao",
+      "chapter": "v4c3",
+      "page": "v4c3p3",
+      "text": "把余下的蚝与薯羹分给邻家黎童",
+      "reply": "孩子们用椰壳碗接着，笑得露出白牙；语言不通，食物替你们说了话。",
+      "cond": { "notFlags": ["done_v4c3_fenhao"] },
+      "effect": { "ti": 1, "food": { "id": "danzhou_shihao", "action": "shared" }, "flags": ["done_v4c3_fenhao"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c3_yangsheng",
+      "chapter": "v4c3",
+      "page": "v4c3p4",
+      "text": "按自己整理的养生法梳头、静坐、夜卧濯足",
+      "reply": "瘴海的潮气里，一套小而确定的日常，是人对处境最温和的反抗。",
+      "cond": { "notFlags": ["done_v4c3_yangsheng"] },
+      "effect": { "ti": 1, "flags": ["done_v4c3_yangsheng"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_v4c4_beigui",
+      "chapter": "v4c4",
+      "page": "v4c4p2",
+      "text": "带病越岭，在舟中与苏过整理湿了又干的诗稿",
+      "reply": "纸页粘连，字迹却都还在。黄州、惠州、儋州，一卷卷摊在膝上。",
+      "cond": { "notFlags": ["done_v4c4_beigui"] },
+      "effect": { "shiming": 1, "ti": -1, "flags": ["done_v4c4_beigui"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v4c4_ziti",
+      "chapter": "v4c4",
+      "page": "v4c4p3",
+      "text": "在金山寺李公麟所画像上题下《自题金山画像》",
+      "reply": "问汝平生功业，黄州惠州儋州。二十八字，是他给自己的最终考语。",
+      "cond": { "notFlags": ["done_v4c4_ziti"] },
+      "effect": { "shiming": 4, "collect": { "poem": ["zitiJinshan"] }, "flags": ["done_v4c4_ziti"] },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_finale_places",
+      "chapter": "finale",
+      "page": "finalep2",
+      "text": "在舆图上重数二十一处州郡，确认没有漏掉的脚印",
+      "reply": "淡印与实印交错：未至的仍淡，已行的温热。",
+      "cond": { "notFlags": ["done_finale_places"] },
+      "effect": { "flags": ["reviewed_places", "done_finale_places"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_finale_people",
+      "chapter": "finale",
+      "page": "finalep3",
+      "text": "逐一回想一路上的师友、家人与百姓",
+      "reply": "他们不是你故事里的配角，每个人都有自己的山河。",
+      "cond": { "notFlags": ["done_finale_people"] },
+      "effect": { "flags": ["reviewed_people", "done_finale_people"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_finale_fubian",
+      "chapter": "finale",
+      "page": "finalep4",
+      "text": "翻到食货志末卷：南宋《山家清供》的附编，与东坡肉、东坡饼的后世回响",
+      "reply": "林洪晚于苏轼，只能入宋代食风附编；东坡肉与东坡饼是后人的纪念，不是他当场得名的发明。",
+      "cond": { "notFlags": ["done_finale_fubian"] },
+      "effect": {
+        "shiming": 1,
+        "collect": { "food": ["shanjia_qinggong_fubian", "dongpo_rou_houshi", "dongpo_bing_houshi"] },
+        "flags": ["reviewed_food", "done_finale_fubian"]
+      },
+      "next": "#stay"
+    },
+
+    {
+      "id": "b_finale_renjian",
+      "chapter": "finale",
+      "page": "finalep6",
+      "text": "留题：记一味清欢",
+      "reply": "你把这一卷系在舌尖与烟火上——人间有味，自此长存。",
+      "flagText": "留题已定：记一味清欢。结局将按你的行迹、诗名、体魄与食单结算。",
+      "effect": { "flags": ["ending_renjian"] },
+      "next": "#end"
+    },
+    {
+      "id": "b_finale_wenmai",
+      "chapter": "finale",
+      "page": "finalep6",
+      "text": "留题：留一卷文章",
+      "reply": "你选择让文字活下去，进入后世读书人的灯窗。",
+      "flagText": "留题已定：留一卷文章。结局将按你的诗文收集与诗名结算。",
+      "effect": { "flags": ["ending_wenmai"] },
+      "next": "#end"
+    },
+    {
+      "id": "b_finale_duichuang",
+      "chapter": "finale",
+      "page": "finalep6",
+      "text": "留题：寄一场夜雨",
+      "reply": "四十年聚少离多，你把最终的位置留给子由与那张对床。",
+      "flagText": "留题已定：寄一场夜雨。结局将检查夜雨对床之约与兄弟支线。",
+      "effect": { "flags": ["ending_duichuang"] },
+      "next": "#end"
+    },
+    {
+      "id": "b_finale_jianghai",
+      "chapter": "finale",
+      "page": "finalep6",
+      "text": "留题：泛一叶归舟",
+      "reply": "心似已灰之木，身如不系之舟。归舟不是失踪，是精神上的自解。",
+      "flagText": "留题已定：泛一叶归舟。结局将按你的体魄与行旅收集结算。",
+      "effect": { "flags": ["ending_jianghai"] },
+      "next": "#end"
+    }
+  ]
+}

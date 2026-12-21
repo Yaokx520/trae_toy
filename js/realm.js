@@ -24,9 +24,9 @@
   }
   function header(r) {
     var place = Data.place(r.place) || {};
-    return (r.art ? '<div class="realm-art"><img src="' + U.esc(r.art) + '" alt="' + U.esc(r.name + '国风意境') + '"><span class="realm-art-caption">' + U.esc((place.tang || '') + ' · 一境一画') + '</span></div>' : '') +
+    return (r.art ? '<div class="realm-art"><img src="' + U.esc(r.art) + '" alt="' + U.esc(r.name + '国风意境') + '"><span class="realm-art-caption">' + U.esc((place.hist || '') + ' · 一境一画') + '</span></div>' : '') +
       '<div class="realm-kicker">诗 境 · ' + U.esc(r.type) + '</div><h2 class="realm-title">' + U.esc(r.name) + '</h2>' +
-      '<div class="realm-type">' + U.esc(r.entry || '驻足') + '　·　' + U.esc(place.tang || '') + '</div>' +
+      '<div class="realm-type">' + U.esc(r.entry || '驻足') + '　·　' + U.esc(place.hist || '') + '</div>' +
       '<p class="realm-scene">' + U.esc(r.scene || '') + '</p><div class="realm-lines">' + (r.lines || []).map(function (l) { return '<div class="realm-line">' + U.esc(l) + '</div>'; }).join('') + '</div>';
   }
   function selectedCard() { return activeCards.filter(function (c) { return c.id === picked; })[0] || activeCards[0]; }
@@ -46,7 +46,7 @@
   }
   function feedbackOptions(card) {
     var r = cur, place = Data.place(r.place) || {};
-    return { kicker: '意象选择 · ' + r.type, title: card.name + ' · 意象浮现', subtitle: r.name + ' · ' + (place.tang || ''), verse: r.lines,
+    return { kicker: '意象选择 · ' + r.type, title: card.name + ' · 意象浮现', subtitle: r.name + ' · ' + (place.hist || ''), verse: r.lines,
       text: card.text, image: r.art, accent: card.color || '#9c3b30', sound: card.sound || 'pluck', glyph: card.name,
       filename: r.name + '-' + card.name, continueText: '带着它前行' };
   }
@@ -82,6 +82,7 @@
     var poem = reward.poem ? Data.poem(reward.poem) : null, notes = [], opts = feedbackOptions(selectedCard());
     if (!already) {
       State.collect('realm', r.id); if (poem) State.collect('poem', poem.id); if (reward.soul) State.collect('soul', reward.soul);
+      if (reward.food) State.collect('food', reward.food);
       notes = State.apply(reward.stats || {}); if (reward.item) State.collect('item', reward.item);
     }
     State.save(State.lastSlot());

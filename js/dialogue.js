@@ -1,4 +1,4 @@
-/* dialogue.js — 台词引擎（李杜互谈 / NPC / 路人闲话）
+/* dialogue.js — 台词引擎（主角互谈 / NPC / 路人闲话）
  *
  * 对外接口（供后续扩写台词用）：
  *   Dialogue.add({ id?, kind, who, place?, chapter?, cond?, lines, effect?, once? })  注册一条，返回 id
@@ -11,7 +11,7 @@
  *   Dialogue.close()                     关闭浮层
  *
  * 台词数据见 data/dialogues/dialogues.json，字段说明同文件内的 schema。
- * 运行时也可以直接：Dialogue.add({ kind:'npc', who:['李白'], lines:[{who:'libai',say:'……'}] })
+ * 运行时也可以直接：Dialogue.add({ kind:'npc', who:['苏轼'], lines:[{who:'sushi',say:'……'}] })
  */
 (function (global) {
   'use strict';

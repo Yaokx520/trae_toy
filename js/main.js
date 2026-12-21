@@ -26,54 +26,125 @@
     }
   };
 
-  function campaignFromLocation() {
+  var REGISTRY = { campaigns: [] };
+
+  function fetchRegistry() {
+    return fetch('data/campaigns/index.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : { campaigns: [] }; })
+      .then(function (j) { REGISTRY = j || { campaigns: [] }; return REGISTRY; })
+      .catch(function () { REGISTRY = { campaigns: [] }; return REGISTRY; });
+  }
+
+  function registryIds() {
+    return (REGISTRY.campaigns || []).map(function (c) { return c.id; });
+  }
+
+  /* 只承认注册表中存在的篇目 id；非法或缺失一律回落 sushi */
+  function resolveCampaignId() {
     var id = '';
     try { id = new URLSearchParams(global.location.search).get('campaign') || ''; } catch (e) {}
-    if (/^[a-z][a-z0-9-]*$/.test(id)) return id;
+    if (id && registryIds().indexOf(id) >= 0) return id;
     try { id = localStorage.getItem('xingji.library.last') || ''; } catch (e) {}
-    return /^[a-z][a-z0-9-]*$/.test(id) ? id : 'lidu';
+    if (id && registryIds().indexOf(id) >= 0) return id;
+    return 'sushi';
   }
 
   function applyCampaign() {
     var c = Data.campaign;
     document.body.dataset.campaign = c.id;
-    document.title = c.title;
+    document.title = c.title || c.name || '择一卷，入一生';
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.content = c.coverSub;
-    U.$('.cover-kicker').textContent = c.kicker;
-    var t = c.coverTitle;
-    U.$('.cover-title').innerHTML = '<span>' + U.esc(t.leadA) + '</span><em>' + U.esc(t.join) + '</em><span>' + U.esc(t.leadB) + '</span><strong>' + U.esc(t.tail) + '</strong>';
-    U.$('.cover-sub').textContent = c.coverSub;
+    if (desc) desc.content = c.coverSub || c.description || '';
+    var kicker = U.$('#coverKicker');
+    if (kicker) kicker.textContent = c.kicker || ('一卷 · ' + (c.name || ''));
+    var t = c.coverTitle || {};
+    U.$('#coverTitle').innerHTML = '<span>' + U.esc(t.leadA || c.name || '') + '</span>' +
+      (t.join ? '<em>' + U.esc(t.join) + '</em>' : '') +
+      (t.leadB ? '<span>' + U.esc(t.leadB) + '</span>' : '') +
+      (t.tail ? '<strong>' + U.esc(t.tail) + '</strong>' : '');
+    U.$('#coverSub').textContent = c.coverSub || '';
     U.$('#coverFoot').textContent = c.coverFoot || '';
     U.$('#coverFoot').hidden = !c.coverFoot;
     var art = U.$('#coverCampaignArt');
-    art.hidden = !c.coverImage;
-    if (c.coverImage) art.src = c.coverImage;
-    U.$('#coverScreen').classList.toggle('has-art', !!c.coverImage);
-    U.$$('.cover-jojo').forEach(function (img) { img.hidden = !!c.coverImage; });
+    if (c.coverImage) {
+      art.hidden = false;
+      art.src = c.coverImage;
+      art.alt = c.coverImageAlt || (c.title || '封面图');
+      U.$('#coverScreen').classList.add('has-art');
+    } else {
+      art.hidden = true;
+      art.removeAttribute('src');
+      U.$('#coverScreen').classList.remove('has-art');
+    }
     var quote = U.$('#coverQuote');
     quote.hidden = !c.coverQuote;
     quote.textContent = c.coverQuote || '';
     U.$('#tocTitle').textContent = '目 录 · ' + c.name;
-    U.$('.toc-tip').textContent = c.tocTip || '';
-    U.$('#mapTitle').textContent = c.mapTitle || '行迹图';
+    U.$('#tocTip').textContent = c.tocTip || '';
+    U.$('#mapTitle').textContent = c.mapTitle || (c.title || '行迹图');
     U.$('#mapTip').textContent = c.mapTip || '';
+    var mapSourceLine = U.$('#mapSourceLine');
     var mapSourceLink = U.$('#mapSourceLink');
-    if (mapSourceLink) {
-      var mapSourceUrl = (c.map && c.map.sourceUrl) || 'https://map.cj-online.uk/?year=701&person=libai';
-      mapSourceLink.href = mapSourceUrl;
-      mapSourceLink.textContent = mapSourceUrl;
+    if (mapSourceLine && mapSourceLink) {
+      var srcName = c.map && c.map.sourceName;
+      var srcUrl = c.map && c.map.sourceUrl;
+      if (srcName || srcUrl) {
+        mapSourceLine.hidden = false;
+        mapSourceLink.href = srcUrl || '#';
+        mapSourceLink.textContent = srcName || srcUrl;
+        if (!srcUrl) mapSourceLink.addEventListener('click', function (e) { e.preventDefault(); });
+      } else {
+        mapSourceLine.hidden = true;
+      }
     }
     var whoBtn = U.$('#whoBtn');
     if (whoBtn) whoBtn.hidden = Data.protagonists().length < 2;
-    Audio.setIntroTracks(c.introTracks);
+    Audio.setIntroTracks(c.introTracks || []);
     syncCoverMusic();
   }
 
-  App.toLibrary = function () {
-    U.$$('.library-card').forEach(function (card) {
-      card.classList.toggle('current', card.dataset.campaign === Data.campaign.id);
+  /* ── 篇目库：唯一数据源 data/campaigns/index.json ── */
+  function libraryCardHtml(c) {
+    var playable = c.status === 'playable';
+    var art = c.coverImage
+      ? '<span class="library-art"><img src="' + U.esc(c.coverImage) + '" alt="' + U.esc(c.title || c.name || '') + '" loading="lazy"></span>'
+      : '<span class="library-art library-art-blank" aria-hidden="true"><i></i></span>';
+    var meta = c.meta ? '<small>' + U.esc(c.meta) + '</small>' : '';
+    var quote = c.quote ? '<i>' + U.esc(c.quote) + '</i>' : '';
+    var foot = playable ? '<em>进入此卷 →</em>' : '<em class="planned-tag">筹备中</em>';
+    var blurb = c.blurb && c.blurb !== '预留位' ? '<strong>' + U.esc(c.blurb) + '</strong>' : '<strong class="planned-blurb">预留卷位 · 尚未开卷</strong>';
+    return '<button class="library-card ' + U.esc(c.id) + (playable ? '' : ' planned') +
+      (c.id === Data.campaign.id ? ' current' : '') + '" type="button" data-campaign="' + U.esc(c.id) + '"' +
+      (playable ? '' : ' disabled aria-disabled="true"') + '>' +
+      art +
+      '<span class="library-copy"><b>' + U.esc(c.name || c.id) + '</b>' +
+      '<strong>' + U.esc(c.title || '') + '</strong>' +
+      blurb + meta + quote + foot +
+      '</span></button>';
+  }
+
+  function renderLibrary() {
+    var grid = U.$('#libraryGrid');
+    if (!grid) return;
+    var list = REGISTRY.campaigns || [];
+    if (!list.length) {
+      grid.innerHTML = '<p class="library-loading">书卷目录暂缺（data/campaigns/index.json）。</p>';
+      return;
+    }
+    grid.innerHTML = list.map(libraryCardHtml).join('');
+    U.$$('.library-card', grid).forEach(function (card) {
+      if (card.disabled || card.classList.contains('planned')) return;
+      card.addEventListener('click', function () {
+        Audio.play('page');
+        App.switchCampaign(card.dataset.campaign);
+      });
     });
+    var note = U.$('#libraryNote');
+    if (note && REGISTRY.note) note.textContent = REGISTRY.note;
+  }
+
+  App.toLibrary = function () {
+    renderLibrary();
     App.screen('library');
     Audio.startIntro();
   };
@@ -87,78 +158,61 @@
   function syncCoverMusic() {
     var b = U.$('#coverMusic');
     if (!b) return;
+    var title = Audio.introTitle;
+    var label = title ? ('开场曲：' + title) : '音乐开关';
     b.classList.toggle('muted', Audio.musicMuted);
     b.setAttribute('aria-pressed', Audio.musicMuted ? 'true' : 'false');
-    b.setAttribute('aria-label', (Audio.musicMuted ? '取消静音' : '静音') + '，开场曲：' + Audio.introTitle);
-    b.title = (Audio.musicMuted ? '取消静音' : '静音') + ' · ' + Audio.introTitle;
+    b.setAttribute('aria-label', (Audio.musicMuted ? '取消静音 · ' : '静音 · ') + label);
+    b.title = (Audio.musicMuted ? '取消静音' : '静音') + (title ? ' · ' + title : '');
   }
 
-  /* ── 定籍：五问定初始三维 ── */
+  /* ── 定籍：题目与文案全部来自 manifest.origin，后续篇目可各自出题 ── */
   var ORIGIN_STAT_NAME = { ti: '体魄', qian: '财力', shiming: '诗名' };
-  var ORIGIN = [
-    { q: '少年时，你多半在何处消磨？', sub: '第一问，定你的底子。', opts: [
-      { t: '山野砍柴，脚力比同龄人好', e: { ti: 10 } },
-      { t: '市集帮工，算账从不出错', e: { qian: 12 } },
-      { t: '私塾墙外旁听，认字不少', e: { shiming: 10 } },
-      { t: '随商队走南闯北，什么都见一点', e: { ti: 5, qian: 5 } }
-    ] },
-    { q: '囊中忽然有十贯钱，你先做什么？', sub: '钱怎么花，命就怎么长。', opts: [
-      { t: '买一匹瘦马，先让脚省些力', e: { ti: 8 } },
-      { t: '换好纸好墨，抄几卷诗', e: { shiming: 10 } },
-      { t: '借给落难的同行人', e: { shiming: 6, qian: 4 } },
-      { t: '缝进衣里，一文不动', e: { qian: 10 } }
-    ] },
-    { q: '有人当面笑你诗拙，你怎么办？', sub: '第三问，见你的气性。', opts: [
-      { t: '当场拔剑，先让他把话咽回去', e: { ti: 10 } },
-      { t: '回他一首，好丑由旁人评', e: { shiming: 12 } },
-      { t: '请他喝酒，酒桌上把话说开', e: { qian: 6, shiming: 4 } },
-      { t: '记下名字，日后再说', e: { shiming: 5, qian: 5 } }
-    ] },
-    { q: '远行千里，你最怕哪一样？', sub: '第四问，见你的软处。', opts: [
-      { t: '盘缠不够，半路断了炊', e: { qian: 12 } },
-      { t: '病倒途中，前不着村后不着店', e: { ti: 12 } },
-      { t: '无人识我，写下的诗没人看', e: { shiming: 12 } },
-      { t: '无友同行，夜里连个说话的人都没有', e: { qian: 5, shiming: 5 } }
-    ] },
-    { q: '你愿后世如何记你？', sub: '最后一问，定你的去处。', opts: [
-      { t: '一个走得动、站得稳的人', e: { ti: 12 } },
-      { t: '一个从不缺盘缠的人', e: { qian: 12 } },
-      { t: '一个诗被人记住的人', e: { shiming: 12 } },
-      { t: '一个一直在路上的人', e: { ti: 6, qian: 6 } }
-    ] }
-  ];
+  function originQuestions() {
+    return (Data.campaign && Data.campaign.origin && Data.campaign.origin.questions) || [];
+  }
+  function originConfirmText() {
+    return (Data.campaign && Data.campaign.origin && Data.campaign.origin.confirmText) || '以此刻入卷';
+  }
   var ORIGIN_MAX = { ti: 120, qian: 240, shiming: 120 };
   var originIdx = 0, originStats = null;
 
   App.startOrigin = function () {
     originIdx = 0;
-    originStats = { ti: 30, qian: 40, shiming: 0 };
+    var base = (Data.campaign && Data.campaign.origin && Data.campaign.origin.base) || { ti: 30, qian: 40, shiming: 0 };
+    originStats = { ti: base.ti || 0, qian: base.qian || 0, shiming: base.shiming || 0 };
+    U.$('#originKicker').textContent = (Data.campaign.origin && Data.campaign.origin.kicker) || '定籍 · 五问';
     App.screen('origin');
     Audio.startIntro();
     renderOrigin();
   };
 
   function renderOrigin() {
-    var q = ORIGIN[originIdx];
+    var questions = originQuestions();
+    var q = questions[originIdx];
+    if (!q) { renderOriginResult(); return; }
     U.$('#originTitle').textContent = q.q;
-    U.$('#originSub').textContent = q.sub;
+    U.$('#originSub').textContent = q.sub || ('第 ' + (originIdx + 1) + ' 问 · 共 ' + questions.length + ' 问');
     var box = U.$('#originOptions');
     box.innerHTML = '';
     q.opts.forEach(function (o) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'origin-opt';
-      var eff = Object.keys(o.e).map(function (k) { return ORIGIN_STAT_NAME[k] + ' +' + o.e[k]; }).join(' · ');
+      var eff = Object.keys(o.e || {}).map(function (k) {
+        var sign = o.e[k] > 0 ? '+' : '';
+        return ORIGIN_STAT_NAME[k] + ' ' + sign + o.e[k];
+      }).join(' · ');
       b.innerHTML = '<span>' + U.esc(o.t) + '</span><span class="eff">' + U.esc(eff) + '</span>';
       b.addEventListener('click', function () {
-        Object.keys(o.e).forEach(function (k) { originStats[k] += o.e[k]; });
+        Object.keys(o.e || {}).forEach(function (k) { originStats[k] += o.e[k]; });
         Audio.play('page');
-        if (originIdx < ORIGIN.length - 1) { originIdx++; renderOrigin(); }
+        if (originIdx < questions.length - 1) { originIdx++; renderOrigin(); }
         else renderOriginResult();
       });
       box.appendChild(b);
     });
-    U.$('#originDots').innerHTML = ORIGIN.map(function (_, i) {
+    U.$('#originDots').innerHTML = questions.map(function (_, i) {
       return '<i class="' + (i <= originIdx ? 'on' : '') + '"></i>';
     }).join('');
   }
@@ -170,11 +224,11 @@
     U.$('#originOptions').innerHTML =
       '<div class="origin-stats">' + ['ti', 'qian', 'shiming'].map(function (k) {
         return '<div class="origin-stat" data-k="' + k + '"><span class="k">' + ORIGIN_STAT_NAME[k] + '</span>' +
-          '<span class="track"><span class="fill" style="width:' + (originStats[k] / ORIGIN_MAX[k] * 100).toFixed(1) + '%"></span></span>' +
+          '<span class="track"><span class="fill" style="width:' + Math.max(0, Math.min(100, originStats[k] / ORIGIN_MAX[k] * 100)).toFixed(1) + '%"></span></span>' +
           '<span class="v">' + U.esc(tiers[k]) + '</span></div>';
       }).join('') + '</div>' +
-      '<div class="origin-actions"><button class="btn primary big" id="originGo" type="button">以此刻入唐</button></div>';
-    U.$('#originDots').innerHTML = ORIGIN.map(function () { return '<i class="on"></i>'; }).join('');
+      '<div class="origin-actions"><button class="btn primary big" id="originGo" type="button">' + U.esc(originConfirmText()) + '</button></div>';
+    U.$('#originDots').innerHTML = originQuestions().map(function () { return '<i class="on"></i>'; }).join('');
     U.$('#originGo').addEventListener('click', finishOrigin);
   }
 
@@ -241,7 +295,7 @@
           return '<button class="toc-item' + (seen ? '' : ' locked') + '" data-ch="' + ch.id + '">' +
             '<span class="ti-no">' + U.esc((ch.no || '') + (ch.line ? ' · ' + ch.line : '')) + (seen ? '' : ' · 未至') + '</span>' +
             '<span class="ti-title">' + U.esc(ch.title) + '</span>' +
-            '<span class="ti-meta">' + U.esc([ch.era, ch.date, pl ? pl.tang : ''].filter(Boolean).join(' · ')) + '</span>' +
+            '<span class="ti-meta">' + U.esc([ch.era, ch.date, pl ? (pl.hist || pl.name) : ''].filter(Boolean).join(' · ')) + '</span>' +
             (ch.id === State.get().chapterId ? '<span class="ti-badge">当前</span>' : '') +
             '</button>';
         }).join('') +
@@ -295,16 +349,14 @@
     });
 
     U.$('#creditBtn').addEventListener('click', function () {
-      var liduCredit = '<p>本作诗篇均取自公版《全唐诗》通行本；人物、对话、情节为原创戏说，' +
-        '历史事实尽量落在批注、土地公与人物闲谈中，有争议处标「一说」，传说标「相传」。</p>' +
-        '<p>人物立绘与水墨美术为本作定制（含 AI 辅助绘制），不直接嵌入影视剧照或现成游戏素材。</p>' +
-        '<p>支线中，《西游记》《水浒传》《红楼梦》取公版原著人物与情节；' +
-        '「未来漫游者小灵」为原创转译，不使用原作角色名与具体情节；' +
-        '「灵兽会馆」篇中，无涯、风栖、汤圆、灵囊为原创设定；罗小黑按用户提供的参考风格重绘。</p>' +
-        '<p class="hint">音效由 WebAudio 实时合成；诗境音乐来自用户提供的曲目，公开发布前请确认使用授权。</p>';
+      var defaultCredit = '<p>《苏东坡的美食地图》中苏轼诗文均取自公版可靠点校本（中华书局《苏轼诗集》《苏轼文集》《东坡乐府》等）；' +
+        '饮食条目逐条标注来源、引文与证据类型，传说与宋人笔记只作轶事层，不写成现代史学意义上的确定事实。</p>' +
+        '<p>人物立绘、水墨美术与北宋地图均为本作原创重绘（含 AI 辅助绘制），不扫描、不热链无权历史地图；' +
+        '地图政权形势参考谭其骧主编《中国历史地图集》第六册及 jiangshan-map（公元1038年）公开项目。</p>' +
+        '<p class="hint">音效由 WebAudio 实时合成；背景音乐与字体遵循其随附授权。</p>';
       U.modal({
         title: '版权与考据 · ' + Data.campaign.name,
-        body: Data.campaign.creditHtml || liduCredit,
+        body: Data.campaign.creditHtml || defaultCredit,
         actions: [{ text: '知道了', kind: 'primary' }]
       });
     });
@@ -317,12 +369,6 @@
     });
     U.$('#tocLibraryBtn').addEventListener('click', App.toLibrary);
     U.$('#libraryBackBtn').addEventListener('click', App.toCover);
-    U.$$('.library-card').forEach(function (card) {
-      card.addEventListener('click', function () {
-        Audio.play('page');
-        App.switchCampaign(card.dataset.campaign);
-      });
-    });
 
     U.$('#tocBackBtn').addEventListener('click', App.toCover);
     U.$('#tocMapBtn').addEventListener('click', App.toMap);
@@ -336,6 +382,7 @@
         if (t === 'map') { App.toMap(); return; }
         if (t === 'bag') Tools.bag();
         else if (t === 'poems') Tools.poems();
+        else if (t === 'foods') Tools.foods();
         else if (t === 'people') Tools.people();
         else if (t === 'endings') Tools.endings();
         else if (t === 'save') Tools.save();
@@ -384,7 +431,10 @@
     if (App._booted) return;
     App._booted = true;
     cache();
-    Data.load(campaignFromLocation()).then(function () {
+    fetchRegistry().then(function () {
+      var campaignId = resolveCampaignId();
+      return Data.load(campaignId);
+    }).then(function () {
       try { localStorage.setItem('xingji.library.last', Data.campaign.id); } catch (e) {}
       applySettings();
       applyCampaign();
@@ -399,7 +449,7 @@
       Audio.startIntro();
       syncCoverMusic();
       var info = Data.totalCounts();
-      console.log('[盛唐行迹] 数据载入：', info);
+      console.log('[择一卷入一生] 数据载入：', info);
     }).catch(function (err) {
       U.$('#bootScreen').innerHTML =
         '<p style="max-width:32em;line-height:2;text-align:center">书页没翻开：' + U.esc(err.message) +

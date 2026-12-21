@@ -1,0 +1,37 @@
+{
+  "characters": {
+    "sushi": {
+      "name": "苏轼",
+      "default": "shaonian",
+      "companionText": "一蓑烟雨 · 半世行旅",
+      "encounter": { "place": "meishan" },
+      "variants": [
+        { "id": "shaonian", "label": "眉山青年", "scene": "蜀江读书，未出三峡", "src": "assets/campaigns/sushi/shaonian.jpg" },
+        { "id": "tongpan", "label": "杭州通判", "scene": "三十余岁 · 青袍西湖", "src": "assets/campaigns/sushi/tongpan.jpg" },
+        { "id": "zhizhou", "label": "密徐知州", "scene": "四十上下 · 绯袍守土", "src": "assets/campaigns/sushi/zhizhou.jpg" },
+        { "id": "dongpo", "label": "黄州东坡", "scene": "躬耕东坡，竹杖芒鞋", "src": "assets/campaigns/sushi/dongpo.jpg" },
+        { "id": "huizhou", "label": "惠州远谪", "scene": "岭南荔熟，白发萧然", "src": "assets/campaigns/sushi/huizhou.jpg" },
+        { "id": "danzhou", "label": "儋州北归", "scene": "海外讲学，明月渡海", "src": "assets/campaigns/sushi/danzhou.jpg" }
+      ]
+    }
+  },
+  "chapters": {
+    "v1c1": { "protagonist": "sushi", "sushi": "shaonian" },
+    "v1c2": { "protagonist": "sushi", "sushi": "shaonian" },
+    "v1c3": { "protagonist": "sushi", "sushi": "shaonian" },
+    "v1c4": { "protagonist": "sushi", "sushi": "tongpan" },
+    "v2c1": { "protagonist": "sushi", "sushi": "tongpan" },
+    "v2c2": { "protagonist": "sushi", "sushi": "zhizhou" },
+    "v2c3": { "protagonist": "sushi", "sushi": "zhizhou" },
+    "v2c4": { "protagonist": "sushi", "sushi": "zhizhou" },
+    "v3c1": { "protagonist": "sushi", "sushi": "dongpo" },
+    "v3c2": { "protagonist": "sushi", "sushi": "dongpo" },
+    "v3c3": { "protagonist": "sushi", "sushi": "dongpo" },
+    "v3c4": { "protagonist": "sushi", "sushi": "zhizhou" },
+    "v4c1": { "protagonist": "sushi", "sushi": "zhizhou" },
+    "v4c2": { "protagonist": "sushi", "sushi": "huizhou" },
+    "v4c3": { "protagonist": "sushi", "sushi": "danzhou" },
+    "v4c4": { "protagonist": "sushi", "sushi": "danzhou" },
+    "finale": { "protagonist": "sushi", "sushi": "danzhou" }
+  }
+}

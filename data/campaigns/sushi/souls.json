@@ -1,0 +1,85 @@
+{
+  "schema": "campaign-souls/v1",
+  "souls": [
+    {
+      "name": "雪泥鸿爪",
+      "place": "mianchi",
+      "scene": "渑池旧寺 · 雪上爪痕",
+      "verse": "人生到处知何似，应似飞鸿踏雪泥。",
+      "text": "嘉祐六年的雪落在渑池。老僧奉闲的塔、坏了的题壁、少年兄弟的旧诺，都被这一枚爪印收住。",
+      "art": "assets/paintings/ink-snow.svg"
+    },
+    {
+      "name": "西湖初晴",
+      "place": "hangzhou",
+      "scene": "望湖楼 · 晴雨之间",
+      "verse": "欲把西湖比西子，淡妆浓抹总相宜。",
+      "text": "晴光与雨脚在同一座湖上相遇。苏轼通判杭州的第一程，学会把治理与山水一同放入胸中。",
+      "art": "assets/paintings/ink-river.svg"
+    },
+    {
+      "name": "中秋明月",
+      "place": "mizhou",
+      "scene": "超然台 · 丙辰中秋",
+      "verse": "但愿人长久，千里共婵娟。",
+      "text": "七年未见子由，所有的思念都被斟入酒中，再被一轮明月提升为对一切离人的祝福。",
+      "art": "assets/paintings/ink-moon.svg"
+    },
+    {
+      "name": "一蓑烟雨",
+      "place": "huangzhou",
+      "scene": "沙湖道中 · 三月七日",
+      "verse": "一蓑烟雨任平生。",
+      "text": "乌台的惊惧、贬谪的穷困，在沙湖道上的一场雨里被走成了坦荡。竹杖芒鞋，风雨与晴同归。",
+      "art": "assets/paintings/ink-mountain.svg"
+    },
+    {
+      "name": "承天寺月",
+      "place": "huangzhou",
+      "scene": "承天寺中庭 · 夜与张怀民步",
+      "verse": "何夜无月？何处无竹柏？但少闲人如吾两人者耳。",
+      "text": "贬谪中的『闲』，不是空无，而是看得见月色、数得清竹柏影的能力。",
+      "art": "assets/paintings/ink-moon.svg"
+    },
+    {
+      "name": "赤壁江月",
+      "place": "huangzhou",
+      "scene": "黄州赤鼻矶 · 七月既望",
+      "verse": "人生如梦，一尊还酹江月。",
+      "text": "他不把赤鼻矶武断为三国战场，却让江月、洞箫与千古英雄在此交汇，生出前后两赋与一词。",
+      "art": "assets/paintings/ink-river.svg"
+    },
+    {
+      "name": "午盏清欢",
+      "place": "sizhou",
+      "scene": "泗州南山 · 细雨斜风",
+      "verse": "人间有味是清欢。",
+      "text": "一盏茶、一盘蓼茸蒿笋，把半生浓墨重彩收成一句清淡的话。食货志的主旨，在此显影。",
+      "art": "assets/paintings/ink-bamboo.svg"
+    },
+    {
+      "name": "岭南荔枝",
+      "place": "huizhou",
+      "scene": "惠州 · 罗浮山下",
+      "verse": "日啖荔枝三百颗，不辞长作岭南人。",
+      "text": "贬谪越往南，滋味越具体：荔枝的甜、朝云的葬、两桥一堤的民心。夸张是诗，安顿是真。",
+      "art": "assets/paintings/ink-bamboo.svg"
+    },
+    {
+      "name": "汲江煎茶",
+      "place": "danzhou",
+      "scene": "儋州钓石 · 月夜活火",
+      "verse": "活水还须活火烹，自临钓石取深清。",
+      "text": "天涯海角，他仍认真地汲水、候火、听松风。文明不在庙堂高低，而在这一盏茶的法度与兴致里。",
+      "art": "assets/paintings/ink-river.svg"
+    },
+    {
+      "name": "云散月明",
+      "place": "danzhou",
+      "scene": "琼州海峡 · 北归夜渡",
+      "verse": "九死南荒吾不恨，兹游奇绝冠平生。",
+      "text": "元符三年的海夜，云散月明。七年流放没有变成恨，而成了他自认冠绝平生的奇绝之旅。",
+      "art": "assets/paintings/ink-moon.svg"
+    }
+  ]
+}

@@ -24,11 +24,12 @@
     items: [],
     dungeons: [],
     realms: [],
-    dialogues: []
+    dialogues: [],
+    foods: []
   };
 
   var idx = {
-    poem: {}, place: {}, person: {}, arena: {}, sidequest: {}, item: {}, dungeon: {}, realm: {}, ending: {}, fenghua: {}, soul: {}
+    poem: {}, place: {}, person: {}, arena: {}, sidequest: {}, item: {}, dungeon: {}, realm: {}, ending: {}, fenghua: {}, soul: {}, food: {}
   };
 
   function getJSON(url) {
@@ -39,7 +40,7 @@
   }
 
   D.load = function (campaignId) {
-    var id = campaignId || 'lidu';
+    var id = campaignId || 'sushi';
     return getJSON('data/campaigns/' + id + '/manifest.json').then(function (manifest) {
       D.campaign = manifest;
       var volumes = manifest.volumes || [];
@@ -76,7 +77,23 @@
         D.places = (raw.places || {}).places || [];
         D.places.forEach(function (p) { idx.place[p.id] = p; });
 
+        /* 地名册：优先使用 manifest.files.names 显式数据；缺省时由 places 派生，
+           字段统一为 hist（历史地名）/modern（今名），不再存在 tang 兼容别名。 */
         D.names = (raw.names || {}).names || [];
+        if (!D.names.length && D.places.length) {
+          var seenHist = {};
+          D.places.forEach(function (p) {
+            var shortHist = String(p.hist || '').replace(/[（(].*$/, '').trim();
+            if (!shortHist || !p.modern || seenHist[shortHist]) return;
+            seenHist[shortHist] = true;
+            D.names.push({
+              hist: shortHist,
+              modern: p.modern,
+              note: [p.lu, p.zhou, p.jun].filter(Boolean).join(' · ') || '',
+              placeId: p.id
+            });
+          });
+        }
         D.geo = raw.geo || {};
 
         D.people = (raw.people || {}).people || [];
@@ -109,6 +126,9 @@
 
         D.dialogues = (raw.dialogues && raw.dialogues.dialogues) || [];
 
+        D.foods = (raw.foods && raw.foods.foods) || [];
+        D.foods.forEach(function (f) { idx.food[f.id] = f; });
+
         return D;
       });
     });
@@ -120,7 +140,7 @@
   D.poem = function (id) { return idx.poem[id] || null; };
   D.person = function (id) { return idx.person[id] || null; };
   D.protagonists = function () {
-    return (D.campaign && D.campaign.protagonists) || ['libai', 'dufu'];
+    return (D.campaign && D.campaign.protagonists) || ['sushi'];
   };
   D.personName = function (id) {
     var p = D.person(id);
@@ -163,7 +183,7 @@
     if (!global.State.has('person', personId)) return { unlocked: false, reason: '尚未相识' };
     if (variant.place && !global.State.has('place', variant.place)) {
       var place = D.place(variant.place);
-      return { unlocked: false, reason: '到访' + (place ? place.tang : '对应地点') + '后解锁' };
+      return { unlocked: false, reason: '到访' + (place ? (place.hist || place.name) : '对应地点') + '后解锁' };
     }
     if (variant.realm && !global.State.has('realm', variant.realm)) {
       return { unlocked: false, reason: '完成对应诗境后解锁' };
@@ -177,6 +197,10 @@
   D.ending = function (id) { return idx.ending[id] || null; };
   D.fenghuaCard = function (id) { return idx.fenghua[id] || null; };
   D.soul = function (name) { return idx.soul[name] || null; };
+  D.food = function (id) { return idx.food[id] || null; };
+  D.foodsOfPlace = function (placeId) {
+    return D.foods.filter(function (f) { return f.place === placeId; });
+  };
   D.branch = function (id) { return D.branchById[id] || null; };
   D.branchesOfPage = function (pageId) {
     return D.branches.filter(function (b) { return b.page === pageId; });
@@ -205,6 +229,7 @@
       endings: D.endings.length,
       sidequests: D.sidequests.length,
       dungeons: D.dungeons.length,
+      foods: D.foods.length,
       names: D.names.length
     };
   };

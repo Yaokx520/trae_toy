@@ -1,0 +1,301 @@
+{
+  "schema": "campaign-realms/v1",
+  "realms": [
+    {
+      "id": "r_mianchi_xueni",
+      "name": "渑池 · 雪泥鸿爪",
+      "type": "即景成诗",
+      "place": "mianchi",
+      "art": "assets/paintings/ink-snow.svg",
+      "entry": "寻旧寺",
+      "scene": "嘉祐六年冬，苏轼赴凤翔签判任，再过渑池。老僧奉闲已死，旧日题诗的僧壁也坏了。雪落在泥上，飞鸿偶留爪印，转眼又各东西。",
+      "prompt": "雪泥之上，先取哪一枚意象入诗？",
+      "music": { "base": "meijianxue", "cards": { "xue": "meijianxue", "ni": "meijianxue", "hong": "jiangshanxue", "zhao": "zaomeng", "si": "chuntingxue", "bi": "chuntingxue", "lu": "xingcha" } },
+      "lines": ["人生到处知何似？应似飞鸿踏雪泥。", "泥上偶然留指爪，鸿飞那复计东西。"],
+      "cards": [
+        { "id": "xue", "name": "雪", "text": "雪覆盖了旧路，也覆盖了僧寺的残墙。", "color": "#8fa3b0", "sound": "chime" },
+        { "id": "ni", "name": "泥", "text": "融雪后的泥松软，脚印一深一浅。", "color": "#7a5c3e", "sound": "pluck" },
+        { "id": "hong", "name": "鸿", "text": "一只鸿雁落下又惊起，叫声划过空旷。", "color": "#5b6b7a", "sound": "goose" },
+        { "id": "zhao", "name": "爪", "text": "爪印浅浅留在雪泥上，像谁随手写下的字。", "color": "#9c3b30", "sound": "pluck" },
+        { "id": "si", "name": "寺", "text": "奉闲和尚的禅房空着，茶灶冷了多年。", "color": "#8a6d3b", "sound": "wind" },
+        { "id": "bi", "name": "壁", "text": "当年题诗的墙壁剥落，诗句还在弟弟的信里。", "color": "#a89a82", "sound": "chime" },
+        { "id": "lu", "name": "路", "text": "西去凤翔的官道在雪里一直伸到天边。", "color": "#6c7a5d", "sound": "boat" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "苏辙（诗中）", "say": "兄长还记得渑池寺壁上的旧题吗？" },
+        { "card": "*", "who": "苏轼", "say": "老僧已死，坏壁无由见旧题了。" },
+        { "card": "hong", "who": "空中雁声", "say": "我来过，又走了，何必问东西。" },
+        { "card": "*", "who": "苏轼", "say": "那就把这偶然的爪痕，写给子由。" }
+      ],
+      "reward": { "poem": "heZiyouMianchi", "soul": "雪泥鸿爪", "stats": { "shiming": 4 } },
+      "failText": "雪落得快，爪痕转瞬即平。不扣分，改日再来寻。",
+      "echo": "重入此境：雪泥上的爪印仍新，飞鸿却已飞过了嘉祐六年的冬天。"
+    },
+    {
+      "id": "r_hangzhou_chuqing",
+      "name": "西湖 · 初晴后雨",
+      "type": "湖山写意",
+      "place": "hangzhou",
+      "art": "assets/paintings/ink-river.svg",
+      "entry": "望湖楼",
+      "scene": "熙宁六年，苏轼在杭州通判任上。湖上晴光潋滟，忽然雨脚跳珠，山色空蒙。酒楼上看西湖，晴也好，雨也好，都像西施淡妆浓抹。",
+      "prompt": "晴雨之间，先留住哪一片湖光？",
+      "music": { "base": "xingcha", "cards": { "hu": "xingcha", "qing": "huajianci", "yu": "chuntingxue", "shan": "jiangshanxue", "lou": "zaomeng", "zhou": "ruji", "zhu": "pluck" } },
+      "lines": ["水光潋滟晴方好，山色空蒙雨亦奇。", "欲把西湖比西子，淡妆浓抹总相宜。"],
+      "cards": [
+        { "id": "hu", "name": "湖", "text": "湖水把云、山、楼船都收进一面镜子。", "color": "#3f7a78", "sound": "boat" },
+        { "id": "qing", "name": "晴", "text": "日光一跳，万点金鳞在水面翻动。", "color": "#c9a84f", "sound": "chime" },
+        { "id": "yu", "name": "雨", "text": "黑云翻墨未遮山，白雨跳珠乱入船。", "color": "#5b6b7a", "sound": "wine" },
+        { "id": "shan", "name": "山", "text": "雨后的山只余一抹黛色，浮在湖的尽头。", "color": "#527f78", "sound": "wind" },
+        { "id": "lou", "name": "楼", "text": "望湖楼上酒旗微湿，栏干拍遍。", "color": "#9c3b30", "sound": "pluck" },
+        { "id": "zhou", "name": "舟", "text": "小船钻过雨幕，桨声里满湖清凉。", "color": "#7a5c3e", "sound": "boat" },
+        { "id": "zhu", "name": "珠", "text": "雨点在荷叶上滚成碎珠，倾刻又倾入湖中。", "color": "#8fa3b0", "sound": "chime" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "望湖楼酒客", "say": "方才还是大晴，怎么一阵雨就来了？" },
+        { "card": "*", "who": "苏轼", "say": "晴有晴的好，雨有雨的奇。" },
+        { "card": "yu", "who": "船家", "say": "客官坐稳，白雨跳珠，莫湿了衣裳。" },
+        { "card": "*", "who": "苏轼", "say": "西湖正像那位浣纱的女子，怎样妆扮都相宜。" }
+      ],
+      "reward": { "poem": "yinhuShang", "soul": "西湖初晴", "stats": { "shiming": 4 } },
+      "failText": "湖风一卷，诗句散在水汽里。不扣分，晴雨都可再来。",
+      "echo": "重入此境：望湖楼的雨还停在半阕诗里，等你续上。"
+    },
+    {
+      "id": "r_mizhou_zhongqiu",
+      "name": "密州 · 中秋明月",
+      "type": "对月怀人",
+      "place": "mizhou",
+      "art": "assets/paintings/ink-moon.svg",
+      "entry": "超然台",
+      "scene": "熙宁九年中秋，超然台上欢饮达旦。苏轼大醉，举头问月，想起七年未见的弟弟子由。月光转过朱红的楼阁，低低照进雕花的门窗。",
+      "prompt": "把酒问月，先斟哪一枚意象？",
+      "music": { "base": "meijianxue", "cards": { "yue": "meijianxue", "jiu": "renjian", "tian": "jiangshanxue", "que": "chuntingxue", "tai": "zaomeng", "di": "xingcha", "ying": "ruji" } },
+      "lines": ["明月几时有？把酒问青天。", "但愿人长久，千里共婵娟。"],
+      "cards": [
+        { "id": "yue", "name": "月", "text": "一轮满月悬在密州城上，大如银盘。", "color": "#d8d2c2", "sound": "chime" },
+        { "id": "jiu", "name": "酒", "text": "酒尽数巡，醉意随月色漫上来。", "color": "#b07a3d", "sound": "wine" },
+        { "id": "tian", "name": "天", "text": "青天浩渺，不知天上宫殿今夜是何年。", "color": "#3f5e7a", "sound": "wind" },
+        { "id": "que", "name": "阙", "text": "想像中的琼楼玉宇高处清寒，不如人间。", "color": "#8a93a8", "sound": "chime" },
+        { "id": "tai", "name": "台", "text": "超然台上风露下流，全城灯火点点。", "color": "#7a5c3e", "sound": "pluck" },
+        { "id": "di", "name": "弟", "text": "子由在济南，七年不见，共此一轮月。", "color": "#9c3b30", "sound": "goose" },
+        { "id": "ying", "name": "影", "text": "月下身影清瘦，起舞时影子也随人转动。", "color": "#6c7a5d", "sound": "pluck" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "苏轼", "say": "明月是从什么时候开始有的？我端着酒问青天。" },
+        { "card": "*", "who": "超然台吏", "say": "使君醉了，夜露重，加件衣裳吧。" },
+        { "card": "di", "who": "苏轼", "say": "子由，你我如今相隔千里，只能共这一片月光。" },
+        { "card": "*", "who": "苏轼", "say": "只愿人长久，隔千里也能同看这轮明月。" }
+      ],
+      "reward": { "poem": "shuidiaoGeTou", "soul": "中秋明月", "stats": { "shiming": 5 } },
+      "failText": "酒意浅，月色还未凝成句子。不扣分，明年中秋月仍圆。",
+      "echo": "重入此境：超然台的月不曾缺，酒杯空着，等一个怀人的人。"
+    },
+    {
+      "id": "r_huangzhou_yanyu",
+      "name": "黄州 · 一蓑烟雨",
+      "type": "途中悟道",
+      "place": "huangzhou",
+      "art": "assets/paintings/ink-mountain.svg",
+      "entry": "沙湖道中",
+      "scene": "元丰五年三月七日，苏轼往沙湖相田，道中遇雨。雨具先被带走，同行皆狼狈，他独不觉。少焉天晴，山头斜照相迎。",
+      "prompt": "风雨穿林，先听哪一种声音？",
+      "music": { "base": "jiangshanxue", "cards": { "yu": "jiangshanxue", "feng": "jiangshanxue", "zhu": "zaomeng", "xie": "chuntingxue", "zhao": "renjian", "suo": "ruji", "lu": "xingcha" } },
+      "lines": ["竹杖芒鞋轻胜马，谁怕？", "一蓑烟雨任平生。", "回首向来萧瑟处，归去，也无风雨也无晴。"],
+      "cards": [
+        { "id": "yu", "name": "雨", "text": "雨点打在竹叶上，沙沙成一片。", "color": "#5b6b7a", "sound": "wind" },
+        { "id": "feng", "name": "风", "text": "料峭春风吹酒醒，微冷。", "color": "#8fa3b0", "sound": "wind" },
+        { "id": "zhu", "name": "竹", "text": "道旁竹林被雨洗得发青，杖头点过泥地。", "color": "#527f78", "sound": "pluck" },
+        { "id": "xie", "name": "鞋", "text": "芒鞋吸水，脚底却稳，比高头大马轻快。", "color": "#7a5c3e", "sound": "pluck" },
+        { "id": "zhao", "name": "照", "text": "山头斜阳忽然露出，把湿衣照出暖气。", "color": "#c9a84f", "sound": "chime" },
+        { "id": "suo", "name": "蓑", "text": "一件旧蓑衣挡住烟雨，也挡住半生风浪。", "color": "#8a6d3b", "sound": "wind" },
+        { "id": "lu", "name": "路", "text": "归路回望，风雨晴光都已走过。", "color": "#6c7a5d", "sound": "boat" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "同行人", "say": "雨具不在，衣裳都湿透了，先生不恼？" },
+        { "card": "*", "who": "苏轼", "say": "竹杖芒鞋，比马还轻快，怕什么。" },
+        { "card": "suo", "who": "苏轼", "say": "披一件蓑衣，一生的烟雨也就任它来了。" },
+        { "card": "*", "who": "苏轼", "say": "回头看那风雨萧瑟的地方，归去——也无风雨也无晴。" }
+      ],
+      "reward": { "poem": "dingfengbo", "soul": "一蓑烟雨", "stats": { "ti": 2, "shiming": 4 } },
+      "failText": "雨脚乱，词意还在林梢。不扣分，天晴后可再走沙湖道。",
+      "echo": "重入此境：沙湖道上的雨停了，那件蓑衣还挂在竹杖头。"
+    },
+    {
+      "id": "r_chengtian_yueying",
+      "name": "承天寺 · 庭下月影",
+      "type": "静夜观心",
+      "place": "huangzhou",
+      "art": "assets/paintings/ink-moon.svg",
+      "entry": "夜游",
+      "scene": "元丰六年十月十二日夜，苏轼解衣欲睡，月色入户，欣然起行。念无与为乐者，至承天寺寻张怀民。怀民亦未寝，两人相与步于中庭。",
+      "prompt": "庭中如积水空明，先认哪一片影？",
+      "music": { "base": "chuntingxue", "cards": { "yue": "chuntingxue", "ying": "meijianxue", "zhu": "xingcha", "bai": "zaomeng", "si": "ruji", "you": "renjian" } },
+      "lines": ["庭下如积水空明，水中藻、荇交横，盖竹柏影也。", "何夜无月？何处无竹柏？但少闲人如吾两人者耳。"],
+      "cards": [
+        { "id": "yue", "name": "月", "text": "月光从门里进来，像老朋友不请自到。", "color": "#d8d2c2", "sound": "chime" },
+        { "id": "ying", "name": "影", "text": "竹柏的影子横在庭地，如水草交错。", "color": "#3f5e7a", "sound": "pluck" },
+        { "id": "zhu", "name": "竹", "text": "竹影细而密，叶叶都像写着小字。", "color": "#527f78", "sound": "wind" },
+        { "id": "bai", "name": "柏", "text": "老柏的影子疏淡，枝桠如藻荇铺开。", "color": "#4a5d4f", "sound": "pluck" },
+        { "id": "si", "name": "寺", "text": "承天寺殿角无声，只一盏残灯未灭。", "color": "#8a6d3b", "sound": "chime" },
+        { "id": "you", "name": "友", "text": "张怀民也未睡，两个闲人在月下并肩。", "color": "#9c3b30", "sound": "wine" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "张怀民", "say": "月色这么好，子瞻也没睡？" },
+        { "card": "*", "who": "苏轼", "say": "念无与为乐者，便来寻你。" },
+        { "card": "ying", "who": "苏轼", "say": "庭下这一片空明，竟是竹柏的影子。" },
+        { "card": "*", "who": "张怀民", "say": "哪一夜没有月，哪里没有竹柏呢。" }
+      ],
+      "reward": { "poem": "chengtianYeyou", "soul": "承天寺月", "stats": { "shiming": 4 } },
+      "failText": "夜太深，月色淡了。不扣分，下月十五寺门仍开。",
+      "echo": "重入此境：中庭的藻荇还在，原来是竹柏影；两个闲人已在月下等你。"
+    },
+    {
+      "id": "r_chibi_jiangyue",
+      "name": "黄州 · 赤壁江月",
+      "type": "临江怀古",
+      "place": "huangzhou",
+      "art": "assets/paintings/ink-river.svg",
+      "entry": "赤壁矶",
+      "scene": "元丰五年七月既望，苏轼与客泛舟于黄州赤鼻矶下。江风、明月、浊酒、洞箫。他知道这里是传说中的赤壁，却不断言那就是三国鏖兵的真战场。",
+      "prompt": "大江东去，先酹哪一枚词中物？",
+      "music": { "base": "jiangshanxue", "cards": { "jiang": "jiangshanxue", "yue": "meijianxue", "jiu": "renjian", "zhou": "ruji", "xiao": "chuntingxue", "shi": "jianxiao", "ying": "zaomeng", "lang": "shanhai" } },
+      "lines": ["大江东去，浪淘尽，千古风流人物。", "人生如梦，一尊还酹江月。"],
+      "cards": [
+        { "id": "jiang", "name": "江", "text": "大江日夜东流，把一切英雄都带走。", "color": "#3f5e7a", "sound": "boat" },
+        { "id": "lang", "name": "浪", "text": "乱石穿空，惊涛拍岸，卷起千堆雪。", "color": "#8fa3b0", "sound": "sword" },
+        { "id": "yue", "name": "月", "text": "江月无声，升上东山，徘徊斗牛之间。", "color": "#d8d2c2", "sound": "chime" },
+        { "id": "jiu", "name": "酒", "text": "浊酒倾入江中，敬这万古的月与水。", "color": "#b07a3d", "sound": "wine" },
+        { "id": "zhou", "name": "舟", "text": "一叶小舟纵一苇之所如，凌万顷茫然。", "color": "#7a5c3e", "sound": "boat" },
+        { "id": "xiao", "name": "箫", "text": "客有吹洞箫者，其声呜呜然，如怨如慕。", "color": "#6c7a5d", "sound": "wind" },
+        { "id": "shi", "name": "石", "text": "赤鼻矶岩壁赭红，传说是赤壁，却未必是真战场。", "color": "#9c3b30", "sound": "sword" },
+        { "id": "ying", "name": "英", "text": "周郎羽扇纶巾，谈笑间樯橹灰飞烟灭。", "color": "#8a6d3b", "sound": "chime" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "客", "say": "这便是曹孟德困于周郎的地方吗？" },
+        { "card": "shi", "who": "苏轼", "say": "此地传为赤壁，是否当日战场，史家尚有异说；且看江月。" },
+        { "card": "*", "who": "苏轼", "say": "哀吾生之须臾，羡长江之无穷。" },
+        { "card": "*", "who": "苏轼", "say": "人生如梦，且将这杯酒，酹与江上明月。" }
+      ],
+      "reward": { "poem": "niannujiaoChibi", "soul": "赤壁江月", "stats": { "shiming": 5 } },
+      "failText": "江风太紧，词未能成。不扣分，七月既望可再泛舟。",
+      "echo": "重入此境：江月还是元丰五年那轮，洞箫声藏在浪花深处。"
+    },
+    {
+      "id": "r_sizhou_chunpan",
+      "name": "泗州 · 午盏春盘",
+      "type": "食味入诗",
+      "place": "sizhou",
+      "art": "assets/paintings/ink-bamboo.svg",
+      "entry": "游南山",
+      "scene": "元丰七年十二月二十四日，苏轼自黄州量移，与泗州友人刘倩叔游南山。细雨斜风，淡烟疏柳，午间一盏清茶、一盘蓼茸蒿笋，尝出人间清欢。",
+      "prompt": "雪沫乳花之间，先取哪一味？",
+      "music": { "base": "xingcha", "cards": { "cha": "xingcha", "zhan": "ruji", "liao": "chuntingxue", "hao": "huajianci", "sun": "zaomeng", "pan": "renjian", "qing": "meijianxue" } },
+      "lines": ["雪沫乳花浮午盏，蓼茸蒿笋试春盘。", "人间有味是清欢。"],
+      "cards": [
+        { "id": "cha", "name": "茶", "text": "午盏里茶面浮起雪白的沫与乳花。", "color": "#6c7a5d", "sound": "chime" },
+        { "id": "zhan", "name": "盏", "text": "粗瓷茶盏温手，盏沿留着一圈热气。", "color": "#8a6d3b", "sound": "pluck" },
+        { "id": "liao", "name": "蓼", "text": "蓼芽辛香，是早春盘里一点野气。", "color": "#527f78", "sound": "pluck" },
+        { "id": "hao", "name": "蒿", "text": "蒿笋青白脆嫩，带着水边泥土的消息。", "color": "#7a8a5d", "sound": "pluck" },
+        { "id": "sun", "name": "笋", "text": "新笋切成薄片，咬开是整个春天。", "color": "#c9b47a", "sound": "chime" },
+        { "id": "pan", "name": "盘", "text": "一只素瓷春盘，盛着蓼、茸、蒿、笋。", "color": "#d8d2c2", "sound": "wine" },
+        { "id": "qing", "name": "欢", "text": "山珍海味都远，此刻清淡的欢愉最真。", "color": "#9c3b30", "sound": "reward" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "刘倩叔", "say": "山中没什么好款待，只有新茶与几样野蔬。" },
+        { "card": "*", "who": "苏轼", "say": "细雨斜风，这一盏一盤，已胜过玉食。" },
+        { "card": "qing", "who": "苏轼", "say": "人间真正有滋味的，原是这一点清欢。" }
+      ],
+      "reward": { "poem": "huanxishaChunpan", "food": "sizhou_chunpan", "soul": "午盏清欢", "stats": { "shiming": 3 } },
+      "failText": "茶烟散了，春盘也凉。不扣分，南山的春信年年再来。",
+      "echo": "重入此境：午盏乳花未消，春盘上的蓼蒿还带着元丰七年的雨。"
+    },
+    {
+      "id": "r_huizhou_lizhi",
+      "name": "惠州 · 罗浮荔枝",
+      "type": "岭南风物",
+      "place": "huizhou",
+      "art": "assets/paintings/ink-bamboo.svg",
+      "entry": "啖荔",
+      "scene": "绍圣三年，苏轼再贬惠州已两年。罗浮山下四时皆春，卢橘杨梅次第新熟，荔枝红满枝头。他写下『日啖荔枝三百颗』的夸张句子，说不辞长作岭南人。",
+      "prompt": "红实绿叶之间，先辨哪一枝？",
+      "music": { "base": "huajianci", "cards": { "li": "huajianci", "zhi": "renjian", "luo": "chuntingxue", "ju": "xingcha", "yang": "zaomeng", "chun": "meijianxue", "ling": "shanhai" } },
+      "lines": ["罗浮山下四时春，卢橘杨梅次第新。", "日啖荔枝三百颗，不辞长作岭南人。"],
+      "cards": [
+        { "id": "li", "name": "荔", "text": "荔枝壳红如绛绡，剥开是凝脂般的白。", "color": "#9c3b30", "sound": "pluck" },
+        { "id": "zhi", "name": "枝", "text": "枝叶压低墙头，蝉声藏在绿叶深处。", "color": "#527f78", "sound": "wind" },
+        { "id": "luo", "name": "罗", "text": "罗浮山在云气里，山下四季都是春天。", "color": "#3f5e7a", "sound": "chime" },
+        { "id": "ju", "name": "橘", "text": "卢橘金黄，与杨梅接连上市。", "color": "#c9a84f", "sound": "pluck" },
+        { "id": "yang", "name": "梅", "text": "杨梅紫黑，酸中回甘，染透指尖。", "color": "#7a3b52", "sound": "chime" },
+        { "id": "chun", "name": "春", "text": "岭南的春不走，花果一茬接一茬。", "color": "#6c7a5d", "sound": "wind" },
+        { "id": "ling", "name": "岭", "text": "五岭阻隔中原，却隔不断这一口甜。", "color": "#8a6d3b", "sound": "goose" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "惠州父老", "say": "使君北人，吃得惯我们岭南的荔枝么？" },
+        { "card": "*", "who": "苏轼", "say": "日啖荔枝三百颗——这是诗里的夸张，好味道却是真的。" },
+        { "card": "ling", "who": "苏轼", "say": "若能长作岭南人，我也不辞。" }
+      ],
+      "reward": { "poem": "shilizhi", "food": "huizhou_lizhi", "soul": "岭南荔枝", "stats": { "ti": 1, "shiming": 4 } },
+      "failText": "荔枝高，红实未落。不扣分，明年蝉鸣时再来。",
+      "echo": "重入此境：荔枝仍红在绍圣三年的枝头，三百颗只是诗人数大的话。"
+    },
+    {
+      "id": "r_danzhou_jiancha",
+      "name": "儋州 · 汲江煎茶",
+      "type": "荒岛清课",
+      "place": "danzhou",
+      "art": "assets/paintings/ink-river.svg",
+      "entry": "钓石汲江",
+      "scene": "谪居儋州，苏轼在月夜到江边钓石上取深处活水，回来活火煎茶。大瓢舀起的水像贮着月亮，小杓分江入夜瓶。茶沸如松风，荒城更声长短。",
+      "prompt": "活水活火，先煎哪一片月色？",
+      "music": { "base": "xingcha", "cards": { "shui": "xingcha", "huo": "renjian", "piao": "chuntingxue", "yue": "meijianxue", "ping": "ruji", "feng": "jiangshanxue", "geng": "zaomeng" } },
+      "lines": ["活水还须活火烹，自临钓石取深清。", "枯肠未易禁三碗，坐听荒城长短更。"],
+      "cards": [
+        { "id": "shui", "name": "水", "text": "江心深处的水最清，舀起来带着月光。", "color": "#3f7a78", "sound": "boat" },
+        { "id": "huo", "name": "火", "text": "茶炉里活火正红，焰舌舔着瓶底。", "color": "#b66a3d", "sound": "wind" },
+        { "id": "piao", "name": "瓢", "text": "大瓢入水，把一轮月亮也贮进瓮中。", "color": "#8a6d3b", "sound": "pluck" },
+        { "id": "yue", "name": "月", "text": "海南岛的月又大又白，照见荒城。", "color": "#d8d2c2", "sound": "chime" },
+        { "id": "ping", "name": "瓶", "text": "小杓分江，清冽的水倾入夜瓶。", "color": "#8fa3b0", "sound": "pluck" },
+        { "id": "feng", "name": "风", "text": "茶沸声如松风骤起，又在泻汤时散去。", "color": "#6c7a5d", "sound": "wind" },
+        { "id": "geng", "name": "更", "text": "荒城的更鼓忽长忽短，夜深得没有尽头。", "color": "#5b6b7a", "sound": "chime" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "苏过", "say": "父亲夜深了，还去江边汲水？" },
+        { "card": "*", "who": "苏轼", "say": "煎茶须活水活火，月色正好，你听这瓶中松风。" },
+        { "card": "geng", "who": "远处更夫", "say": "笃——笃——荒城三更，天凉如水。" }
+      ],
+      "reward": { "poem": "jijiangJiancha", "food": "danzhou_jiancha", "soul": "汲江煎茶", "stats": { "ti": 1, "shiming": 4 } },
+      "failText": "炉火未旺，江月已斜。不扣分，明夜再临钓石。",
+      "echo": "重入此境：茶烟与更声仍在，瓢中的月亮从未倾倒。"
+    },
+    {
+      "id": "r_beigui_yuehai",
+      "name": "北归 · 云散月明",
+      "type": "渡海抒怀",
+      "place": "danzhou",
+      "art": "assets/paintings/ink-moon.svg",
+      "entry": "夜渡琼州",
+      "scene": "元符三年六月二十日，苏轼遇赦北归，夜渡琼州海峡。参横斗转，海面上云散月明，余风吹散瘴雨。九死南荒之后，他说此行奇绝，不负平生。",
+      "prompt": "海天月色，先渡哪一苇光芒？",
+      "music": { "base": "shanhai", "cards": { "hai": "shanhai", "yue": "meijianxue", "yun": "chuntingxue", "feng": "jiangshanxue", "zhou": "ruji", "xing": "zaomeng", "gui": "renjian" } },
+      "lines": ["云散月明谁点缀？天容海色本澄清。", "九死南荒吾不恨，兹游奇绝冠平生。"],
+      "cards": [
+        { "id": "hai", "name": "海", "text": "琼州海峡夜黑如墨，船桨划破万里。", "color": "#2f4a5e", "sound": "boat" },
+        { "id": "yue", "name": "月", "text": "云忽然散开，明月把海面照成一条银路。", "color": "#d8d2c2", "sound": "chime" },
+        { "id": "yun", "name": "云", "text": "瘴雨蛮烟尽数退去，天穹一无所有又无所不有。", "color": "#8fa3b0", "sound": "wind" },
+        { "id": "feng", "name": "风", "text": "北归的风满帆，带着大陆与故乡的方向。", "color": "#6c7a5d", "sound": "wind" },
+        { "id": "zhou", "name": "舟", "text": "一叶海舟载着白发老人，与他满囊诗文。", "color": "#7a5c3e", "sound": "boat" },
+        { "id": "xing", "name": "星", "text": "参星横斜，北斗转移，夜正在过去。", "color": "#c9a84f", "sound": "chime" },
+        { "id": "gui", "name": "归", "text": "七年贬谪到头，北归的水路通向常州。", "color": "#9c3b30", "sound": "goose" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "舟子", "say": "风好，月亮也出来了，客官坐稳。" },
+        { "card": "*", "who": "苏轼", "say": "云散月明，天容海色本来就是澄清的。" },
+        { "card": "gui", "who": "苏轼", "say": "九死南荒我也不恨，这一趟游历，奇绝冠于平生。" }
+      ],
+      "reward": { "poem": "duhai", "soul": "云散月明", "stats": { "ti": 2, "shiming": 4 } },
+      "failText": "海雾未开，星斗藏起。不扣分，风信转时再渡。",
+      "echo": "重入此境：海峡的月路仍亮，北归的船从未靠岸。"
+    }
+  ]
+}

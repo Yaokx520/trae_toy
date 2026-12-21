@@ -1,0 +1,153 @@
+{
+  "schema": "campaign-manifest/v1",
+  "id": "sushi",
+  "name": "苏轼篇",
+  "title": "苏东坡的美食地图",
+  "subtitle": "一蓑烟雨，半世行旅，人间有味",
+  "coverSub": "一蓑烟雨，半世行旅，人间有味。跟着苏轼的足迹，行北宋路，尝人间味，读心底诗。",
+  "kicker": "择一卷 · 入一生",
+  "tocTip": "卷一 蜀江初味　卷二 湖山试味　卷三 东坡知味　卷四 海南真味　终章 人间有味",
+  "coverQuote": "人间有味是清欢",
+  "coverImage": "assets/campaigns/sushi-cover.jpg",
+  "coverImageAlt": "水墨北宋山水：雾江、远山、红日与一叶扁舟",
+  "coverTitle": { "leadA": "苏", "join": "·", "leadB": "子瞻", "tail": "的美食地图" },
+  "coverFoot": "北宋 · 眉山至常州 · 四卷十六章＋终章",
+  "dynasty": "宋",
+  "storageKey": "sushi.v1",
+  "campaignKey": "sushi",
+  "protagonists": ["sushi"],
+  "startWho": "sushi",
+  "startChapter": "v1c1",
+  "introTracks": [],
+  "mapTitle": "苏东坡的美食地图",
+  "mapTip": "点朱印听守卷人讲山川、人物与食货；印色淡者为未至，实者为已行。可切换食单图层，按地点查看食货条目。",
+  "map": {
+    "src": "assets/map/sushi-map.svg",
+    "width": 1600,
+    "height": 1120,
+    "sourceName": "底图原创重绘；政权大势参考谭其骧《中国历史地图集》第六册与 jiangshan-map（1038）",
+    "sourceUrl": "https://github.com/DeanChensj/jiangshan-map",
+    "guide": {
+      "name": "守图人",
+      "sub": "展北宋舆图，考山川地名，记食货源流。",
+      "intro": "「这图上的朱印，是苏子瞻一生走过的州郡。印色淡的，他还没到；印色实的，已经落过脚、吃过饭、写过诗。旁边那个『食』字印，是此地可录的食货。」"
+    },
+    "routes": [
+      { "from": "meishan", "to": "chengdu", "dash": false, "label": "嘉祐元年，父子出蜀" },
+      { "from": "chengdu", "to": "bianjing", "dash": true, "label": "嘉祐元年，父子出蜀（路线示意）" },
+      { "from": "bianjing", "to": "mianchi", "dash": false, "label": "嘉祐六年赴凤翔" },
+      { "from": "mianchi", "to": "fengxiang", "dash": false, "label": "嘉祐六年赴凤翔" },
+      { "from": "bianjing", "to": "hangzhou", "dash": true, "label": "熙宁四年倅杭州" },
+      { "from": "hangzhou", "to": "mizhou", "dash": true, "label": "熙宁七年知密州" },
+      { "from": "mizhou", "to": "xuzhou", "dash": true, "label": "熙宁十年知徐州" },
+      { "from": "xuzhou", "to": "huzhou", "dash": true, "label": "元丰二年知湖州" },
+      { "from": "huzhou", "to": "huangzhou", "dash": true, "label": "乌台诗案后谪黄州（路线示意）" },
+      { "from": "huangzhou", "to": "lushan", "dash": false, "label": "元丰七年量移，游庐山" },
+      { "from": "lushan", "to": "shizhongshan", "dash": false, "label": "夜泊石钟山" },
+      { "from": "shizhongshan", "to": "jinling", "dash": false, "label": "金陵会王安石" },
+      { "from": "jinling", "to": "sizhou", "dash": false, "label": "泗州度岁" },
+      { "from": "bianjing", "to": "hangzhou", "dash": true, "label": "元祐四年再知杭州" },
+      { "from": "hangzhou", "to": "yingzhou", "dash": true, "label": "元祐六年知颍州" },
+      { "from": "yingzhou", "to": "yangzhou", "dash": true, "label": "元祐七年知扬州" },
+      { "from": "yangzhou", "to": "dingzhou", "dash": true, "label": "元祐八年知定州" },
+      { "from": "dingzhou", "to": "huizhou", "dash": true, "label": "绍圣元年再贬惠州（路线示意）" },
+      { "from": "huizhou", "to": "danzhou", "dash": true, "label": "绍圣四年谪儋州" },
+      { "from": "danzhou", "to": "jinshan", "dash": true, "label": "元符三年北归渡海" },
+      { "from": "jinshan", "to": "changzhou", "dash": false, "label": "建中靖国元年归常州" }
+    ]
+  },
+  "games": {
+    "puzzleRegions": [
+      { "id": "chengdu_lu", "name": "成都府路", "hint": "西南 · 眉山" },
+      { "id": "jingji", "name": "京畿开封府", "hint": "中原 · 汴京" },
+      { "id": "qinfeng", "name": "秦凤路", "hint": "西北 · 凤翔" },
+      { "id": "jingdong", "name": "京东东路", "hint": "东方 · 密州" },
+      { "id": "liangzhe", "name": "两浙路", "hint": "东南 · 杭州" },
+      { "id": "guangnanxi", "name": "广南西路", "hint": "极南 · 儋州" }
+    ]
+  },
+  "origin": {
+    "kicker": "定籍 · 五问",
+    "confirmText": "以此刻入宋",
+    "base": { "ti": 30, "qian": 40, "shiming": 0 },
+    "questions": [
+      {
+        "q": "眉山少年时，你最愿意把哪件事做成日课？",
+        "sub": "第一问，定你的根基。",
+        "opts": [
+          { "t": "沿山道登高，再看江水出峡", "e": { "ti": 10 } },
+          { "t": "替家中记田租、米粮与用度", "e": { "qian": 12 } },
+          { "t": "与弟弟论史，争到忘了时辰", "e": { "shiming": 10 } },
+          { "t": "到江边看船，顺手帮艄公挽缆", "e": { "ti": 5, "qian": 5 } }
+        ]
+      },
+      {
+        "q": "离蜀前，箱中只能多放一物，你选什么？",
+        "sub": "第二问，见你的去就。",
+        "opts": [
+          { "t": "一双结实芒鞋与一小囊药材", "e": { "ti": 8 } },
+          { "t": "一刀好纸、半砚旧墨", "e": { "shiming": 10 } },
+          { "t": "把盘缠分作船资与应急两份", "e": { "qian": 10 } },
+          { "t": "干粮纸笔都带些，宁肯少带衣裳", "e": { "ti": 4, "qian": 4, "shiming": 2 } }
+        ]
+      },
+      {
+        "q": "有人当面讥你文章“不过新奇”，你如何应对？",
+        "sub": "第三问，见你的气性。",
+        "opts": [
+          { "t": "再作一篇，请众人评其中得失", "e": { "shiming": 12 } },
+          { "t": "拉住对方，把每一处疑问问到底", "e": { "ti": 4, "shiming": 6 } },
+          { "t": "请他到食肆，边吃边说，不急着争胜", "e": { "qian": -4, "shiming": 10 } },
+          { "t": "先把话记下，回去重读自己的文章", "e": { "qian": 5, "shiming": 5 } }
+        ]
+      },
+      {
+        "q": "若将来远赴陌生州郡，你先检查什么？",
+        "sub": "第四问，见你的备手。",
+        "opts": [
+          { "t": "药囊、鞋履与路上干粮", "e": { "ti": 12 } },
+          { "t": "米钱、船资与沿途驿程", "e": { "qian": 12 } },
+          { "t": "可重读的书与一叠空白纸", "e": { "shiming": 12 } },
+          { "t": "弟弟与友人的书信地址", "e": { "qian": 6, "shiming": 6 } }
+        ]
+      },
+      {
+        "q": "你希望后世怎样记起这一生？",
+        "sub": "最后一问，定你的归处。",
+        "opts": [
+          { "t": "风雨里仍走得稳的人", "e": { "ti": 12 } },
+          { "t": "能把粗茶淡饭过出滋味的人", "e": { "qian": 12 } },
+          { "t": "留下几行真心文章的人", "e": { "shiming": 12 } },
+          { "t": "困厄中仍肯与人分食的人", "e": { "ti": 6, "shiming": 6 } }
+        ]
+      }
+    ]
+  },
+  "endingOrder": ["E01", "E05", "E03", "E04", "E02", "E06"],
+  "endingCompanions": {
+    "E01": ["suguo", "wangchaoyun", "suzhe"],
+    "E05": ["suzhe", "ouyangxiu"],
+    "E03": ["suzhe"],
+    "E04": ["wangrunzhi", "suguo"],
+    "E02": ["foliao", "chenjichang"],
+    "E06": ["suzhe", "suguo"]
+  },
+  "volumes": ["v1", "v2", "v3", "v4", "finale"],
+  "files": {
+    "v1": "data/campaigns/sushi/chapters/vol1.json",
+    "v2": "data/campaigns/sushi/chapters/vol2.json",
+    "v3": "data/campaigns/sushi/chapters/vol3.json",
+    "v4": "data/campaigns/sushi/chapters/vol4.json",
+    "finale": "data/campaigns/sushi/chapters/finale.json",
+    "branches": "data/campaigns/sushi/branches.json",
+    "places": "data/campaigns/sushi/places.json",
+    "poems": "data/campaigns/sushi/poems.json",
+    "people": "data/campaigns/sushi/people.json",
+    "portraits": "data/campaigns/sushi/portraits.json",
+    "foods": "data/campaigns/sushi/foods.json",
+    "souls": "data/campaigns/sushi/souls.json",
+    "realms": "data/campaigns/sushi/realms.json",
+    "sidequests": "data/campaigns/sushi/sidequests.json",
+    "endings": "data/campaigns/sushi/endings.json"
+  }
+}

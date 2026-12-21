@@ -19,13 +19,23 @@
     if (global.Book) Book.updateStatus();
   }
 
+  /* 拼图区划只允许来自 manifest.games.puzzleRegions；
+     引擎不内置任何篇目专属的“道/路”名单。 */
+  function puzzleRegions() {
+    var g = (Data.campaign && Data.campaign.games) || {};
+    return Array.isArray(g.puzzleRegions) ? g.puzzleRegions : [];
+  }
+
   function pickerModal() {
     var body = U.el('div', '');
+    var puzzleCard = puzzleRegions().length >= 6
+      ? '  <div class="mini-card" data-g="puzzle"><b>舆图拼图</b><span>把六个政区放回该去的地方</span></div>'
+      : '';
     body.innerHTML =
-      '<p class="hint">阿土把罗盘往地上一搁：「光走路不长记性。来，考你三样。」</p>' +
+      '<p class="hint">阿土把罗盘往地上一搁：「光走路不长记性。来，考你几样。」</p>' +
       '<div class="card-grid" style="margin-top:12px">' +
-      '  <div class="mini-card" data-g="puzzle"><b>舆图拼图</b><span>把六道放回该去的地方</span></div>' +
-      '  <div class="mini-card" data-g="match"><b>古今地名连连看</b><span>唐名对今名</span></div>' +
+      puzzleCard +
+      '  <div class="mini-card" data-g="match"><b>古今地名连连看</b><span>历史地名对今名</span></div>' +
       '  <div class="mini-card" data-g="route"><b>驿路定位</b><span>这条路连着哪两座城</span></div>' +
       '</div>';
     var api = U.modal({ title: '舆图考校', body: body, actions: [{ text: '改日再考', kind: 'ghost' }] });
@@ -40,31 +50,24 @@
     });
   }
 
-  /* ── 一、舆图拼图 ── */
-  var DAOS = [
-    { id: 'guannei', name: '关内道', hint: '京畿' },
-    { id: 'henan', name: '河南道', hint: '洛汴' },
-    { id: 'hebei', name: '河北道', hint: '幽燕' },
-    { id: 'longyou', name: '陇右道', hint: '河西' },
-    { id: 'jiannan', name: '剑南道', hint: '蜀中' },
-    { id: 'jiangnan', name: '江南道', hint: '吴越' }
-  ];
-
+  /* ── 一、舆图拼图（政区名单来自 manifest.games.puzzleRegions） ── */
   function puzzle() {
-    var order = DAOS.map(function (d) { return d.id; });
+    var REGIONS = puzzleRegions();
+    if (REGIONS.length < 6) { U.toast('本卷尚未配置舆图拼图政区'); return; }
+    var order = REGIONS.map(function (d) { return d.id; });
     var shuffled = order.slice().sort(function () { return Math.random() - .5; });
     var body = U.el('div', 'game-board');
     body.innerHTML =
-      '<p class="hint">先点一块「道」的牌子，再点舆图上它该落的位置（按方位：北、西北、东、西、西南、东南）。</p>' +
+      '<p class="hint">先点一块政区名牌，再点上方对应位置。六个政区的方位提示都写在格子里。</p>' +
       '<div class="puzzle-grid" id="pzGrid">' + order.map(function (id, i) {
-        var d = DAOS.filter(function (x) { return x.id === id; })[0];
-        return '<div class="puzzle-slot" data-slot="' + id + '">' + (i + 1) + '　' + d.hint + '<br><small>待置</small></div>';
+        var d = REGIONS.filter(function (x) { return x.id === id; })[0];
+        return '<div class="puzzle-slot" data-slot="' + id + '">' + (i + 1) + '　' + U.esc(d.hint || d.name) + '<br><small>待置</small></div>';
       }).join('') + '</div>' +
       '<div class="puzzle-pool" id="pzPool">' + shuffled.map(function (id) {
-        var d = DAOS.filter(function (x) { return x.id === id; })[0];
-        return '<button class="puzzle-piece" data-piece="' + id + '">' + d.name + '</button>';
+        var d = REGIONS.filter(function (x) { return x.id === id; })[0];
+        return '<button class="puzzle-piece" data-piece="' + id + '">' + U.esc(d.name) + '</button>';
       }).join('') + '</div>' +
-      '<p class="hint" id="pzTip">六道：关内、河南、河北、陇右、剑南、江南。</p>';
+      '<p class="hint" id="pzTip">把六个政区一一归位。</p>';
     var api = U.modal({ title: '舆图拼图', body: body, actions: [{ text: '收起', kind: 'ghost' }] });
     var sel = null, done = 0;
 
@@ -83,12 +86,12 @@
           slot.classList.add('filled');
           var piece = U.$('#pzPool [data-piece="' + sel + '"]', body);
           if (piece) { piece.classList.add('used'); piece.disabled = true; }
-          slot.innerHTML = DAOS.filter(function (d) { return d.id === sel; })[0].name;
+          slot.innerHTML = REGIONS.filter(function (d) { return d.id === sel; })[0].name;
           done++;
           Audio.play('pluck');
           sel = null;
-          if (done === DAOS.length) {
-            U.$('#pzTip', body).innerHTML = '<b>六道归位。</b>阿土哼了一声：「记性好，路才走得远。」';
+          if (done === REGIONS.length) {
+            U.$('#pzTip', body).innerHTML = '<b>六区归位。</b>阿土哼了一声：「记性好，路才走得远。」';
             reward('game_puzzle', '舆图拼图');
           }
         } else {
@@ -111,11 +114,11 @@
       var n = pool[Math.floor(Math.random() * pool.length)];
       if (picked.indexOf(n) < 0) picked.push(n);
     }
-    var left = picked.map(function (n) { return n.tang; }).sort(function () { return Math.random() - .5; });
+    var left = picked.map(function (n) { return n.hist; }).sort(function () { return Math.random() - .5; });
     var right = picked.map(function (n) { return n.modern; }).sort(function () { return Math.random() - .5; });
     var body = U.el('div', 'game-board');
     body.innerHTML =
-      '<p class="hint">左边唐名，右边今名。点一个，再点一个。</p>' +
+      '<p class="hint">左边是宋代旧名（历史地名），右边是今名。点一个，再点一个。</p>' +
       '<div class="match-cols"><div class="match-col" id="mcL">' +
       left.map(function (t) { return '<button class="match-item" data-side="l" data-v="' + U.esc(t) + '">' + U.esc(t) + '</button>'; }).join('') +
       '</div><div class="match-col" id="mcR">' +
@@ -125,8 +128,8 @@
     var api = U.modal({ title: '古今地名连连看', body: body, actions: [{ text: '收起', kind: 'ghost' }] });
     var selL = null, selR = null, done = 0;
 
-    function pairOf(tang, modern) {
-      return picked.filter(function (n) { return n.tang === tang && n.modern === modern; })[0];
+    function pairOf(histName, modern) {
+      return picked.filter(function (n) { return n.hist === histName && n.modern === modern; })[0];
     }
 
     function tryPair() {
@@ -137,7 +140,7 @@
         selL.disabled = true; selR.disabled = true;
         done++;
         Audio.play('pluck');
-        U.$('#mcTip', body).textContent = '对上了：' + pair.tang + ' → ' + pair.modern +
+        U.$('#mcTip', body).textContent = '对上了：' + pair.hist + ' → ' + pair.modern +
           (pair.note ? '（' + pair.note + '）' : '') + '　已对 ' + done + ' / 6';
         if (done === 6) {
           U.$('#mcTip', body).innerHTML = '<b>都对上了。</b>「地名会改，土不会跑。」';
@@ -173,7 +176,8 @@
 
   /* ── 三、驿路定位 ── */
   function route() {
-    var routes = ((Data.geo && Data.geo.routes) || []).filter(function (r) {
+    var routes = ((Data.geo && Data.geo.routes) ||
+      (Data.campaign && Data.campaign.map && Data.campaign.map.routes) || []).filter(function (r) {
       return Data.place(r.from) && Data.place(r.to);
     });
     if (!routes.length) { U.toast('驿路还没画好'); return; }
@@ -196,7 +200,7 @@
         var y = i < 3 ? 130 : 300;
         return '<g class="route-node" data-pid="' + p.id + '" transform="translate(' + x + ',' + y + ')">' +
           '<circle r="9" fill="#F6EFDF" stroke="#8A7E6D" stroke-width="1.6"/>' +
-          '<text x="14" y="5" font-size="14" fill="#241F1A">' + U.esc(p.tang) + '</text></g>';
+          '<text x="14" y="5" font-size="14" fill="#241F1A">' + U.esc(p.hist) + '</text></g>';
       }).join('') +
       '</svg></div>' +
       '<p class="hint" id="rtTip">已选 0 / 2</p>';
@@ -213,7 +217,7 @@
         if (chosen.length === 2) {
           var ok = (chosen[0] === a.id && chosen[1] === b.id) || (chosen[0] === b.id && chosen[1] === a.id);
           if (ok) {
-            U.$('#rtTip', body).innerHTML = '<b>对了。</b>' + U.esc(r.name) + '：' + U.esc(a.tang) + ' — ' + U.esc(b.tang) +
+            U.$('#rtTip', body).innerHTML = '<b>对了。</b>' + U.esc(r.name) + '：' + U.esc(a.hist) + ' — ' + U.esc(b.hist) +
               '，约 ' + U.esc(String(r.days || '?')) + ' 日程。';
             reward('game_route', '驿路定位');
           } else {

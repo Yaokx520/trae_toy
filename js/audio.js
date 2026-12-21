@@ -75,10 +75,7 @@
     chuntingxue: { title: '春庭雪', src: 'assets/music/春庭雪.mp3' },
     meijianxue: { title: '眉间雪', src: 'assets/music/眉间雪.mp3' },
     jiangshanxue: { title: '江山雪', src: 'assets/music/江山雪.mp3' },
-    rongyao: { title: '荣耀向我俯首', src: 'assets/music/荣耀向我俯首.mp3' },
-    intro_yuexia: { title: '月下三兄贵进行曲', src: 'assets/music/月下三兄贵进行曲.mp3' },
-    intro_killer: { title: 'killer吉良吉影', src: 'assets/music/killer吉良吉影.mp3' },
-    intro_baitian: { title: '白金之星进行曲', src: 'assets/music/白金之星进行曲.mp3' }
+    rongyao: { title: '荣耀向我俯首', src: 'assets/music/荣耀向我俯首.mp3' }
   };
   var MUSIC_VOLUME = 0.42;
   var musicPlayer = null, musicKey = '', musicCue = null, musicActive = false,
@@ -150,11 +147,12 @@
   }
 
   /* ── 封面开场曲：三首轮播，独立播放器，不与诗境抢声道 ── */
-  var DEFAULT_INTRO_TRACKS = ['intro_yuexia', 'intro_killer', 'intro_baitian'];
-  var INTRO_TRACKS = DEFAULT_INTRO_TRACKS.slice();
+  /* 开场曲只由当前篇 manifest.introTracks 提供；未配置则不自动播放 */
+  var DEFAULT_INTRO_TRACKS = [];
+  var INTRO_TRACKS = [];
   var introPlayer = null, introIndex = 0, introActive = false, introGestureBound = false;
 
-  function introTrack() { return MUSIC_TRACKS[INTRO_TRACKS[introIndex]] || MUSIC_TRACKS.intro_yuexia; }
+  function introTrack() { return (INTRO_TRACKS.length && MUSIC_TRACKS[INTRO_TRACKS[introIndex]]) || { title: '', src: '' }; }
   function ensureIntro() {
     if (introPlayer) return introPlayer;
     introPlayer = document.createElement('audio');
@@ -242,6 +240,7 @@
     /* 封面开场曲 */
     startIntro: function () {
       if (introActive) return;
+      if (!INTRO_TRACKS.length) { introActive = false; return; }
       musicMuted = State.settings().musicMuted === true;
       introActive = true;
       var p = ensureIntro();
@@ -253,8 +252,7 @@
       if (introPlayer) introPlayer.pause();
     },
     setIntroTracks: function (keys) {
-      var next = (keys && keys.length ? keys : DEFAULT_INTRO_TRACKS).filter(function (k) { return MUSIC_TRACKS[k]; });
-      if (!next.length) next = DEFAULT_INTRO_TRACKS.slice();
+      var next = (keys || []).filter(function (k) { return MUSIC_TRACKS[k]; });
       INTRO_TRACKS = next;
       introIndex = 0;
       if (introPlayer) {

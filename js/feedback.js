@@ -95,7 +95,8 @@
       }
       ctx.strokeStyle = 'rgba(90,75,55,.28)'; ctx.beginPath(); ctx.moveTo(52, 1090); ctx.lineTo(848, 1090); ctx.stroke();
       ctx.fillStyle = '#756b5e'; ctx.font = '20px KaiTi, STKaiti, "Noto Serif CJK SC", serif';
-      ctx.fillText('杜少陵与李太白的奇妙历险记', 52, 1132);
+      var brand = (global.Data && Data.campaign && (Data.campaign.title || Data.campaign.name)) || '择一卷，入一生';
+      ctx.fillText(brand, 52, 1132);
       ctx.fillStyle = '#938878'; ctx.font = '17px sans-serif'; ctx.fillText('一念入境 · 一纸收藏', 52, 1164);
       ctx.strokeStyle = deepAccent; ctx.lineWidth = 3; ctx.strokeRect(770, 1110, 68, 58);
       ctx.fillStyle = deepAccent; ctx.font = '25px KaiTi, STKaiti, "Noto Serif CJK SC", serif'; ctx.textAlign = 'center';

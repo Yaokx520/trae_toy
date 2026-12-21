@@ -1,0 +1,490 @@
+{
+  "schema": "campaign-sidequests/v1",
+  "items": [
+    {
+      "name": "雪泥鸿爪笺",
+      "icon": "page",
+      "color": "#5b6b7a",
+      "sidequest": "sq_mianchi_xunhong",
+      "stats": { "shiming": 3 },
+      "source": "支线「雪泥寻鸿」",
+      "use": "诗名 +3：爪痕虽浅，留住了兄弟与旧寺的前年之约。",
+      "description": "一张自制的薛涛笺，上录《和子由渑池怀旧》，纸角画着一行飞鸿爪印。"
+    },
+    {
+      "name": "喜雨亭墨",
+      "icon": "scroll",
+      "color": "#3f5e7a",
+      "sidequest": "sq_fengxiang_xiyu",
+      "stats": { "shiming": 3 },
+      "source": "支线「喜雨亭前」",
+      "use": "诗名 +3：旱后一雨，亭名与记文都从农事里来。",
+      "description": "凤翔官舍新雨之后研的一锭残墨，匣上刻『喜雨』二字。"
+    },
+    {
+      "name": "新火试茶牌",
+      "icon": "keepsake",
+      "color": "#527f78",
+      "sidequest": "sq_mizhou_xincha",
+      "stats": { "shiming": 3 },
+      "source": "支线「超然台新茶」",
+      "use": "诗名 +3：寒食新火、超然台上的一盏春茶。",
+      "description": "竹制小牌，刻『且将新火试新茶』，边角被茶烟薰得微褐。"
+    },
+    {
+      "name": "守水堤符",
+      "icon": "keepsake",
+      "color": "#3f5e7a",
+      "sidequest": "sq_xuzhou_shoushui",
+      "stats": { "ti": 4 },
+      "source": "支线「徐州都城守水」",
+      "use": "体魄 +4：亲履泥淖、昼夜巡堤换来的结实筋骨。",
+      "description": "徐州防洪时编册巡城的木符，系着半根浸过水的麻绳。"
+    },
+    {
+      "name": "葑泥柳枝",
+      "icon": "keepsake",
+      "color": "#6c7a5d",
+      "sidequest": "sq_hangzhou_weidi",
+      "stats": { "ti": 2, "shiming": 2 },
+      "source": "支线「杭州葑泥成堤」",
+      "use": "体魄 +2、诗名 +2：葑泥筑堤，柳枝是西湖百姓折赠的信物。",
+      "description": "一截风干的柳枝，来自元祐五年新筑的湖上长堤。"
+    },
+    {
+      "name": "东坡旧箬笠",
+      "icon": "keepsake",
+      "color": "#8a6d3b",
+      "sidequest": "sq_huangzhou_genggong",
+      "stats": { "ti": 4 },
+      "source": "支线「黄州东坡躬耕」",
+      "use": "体魄 +4：日炙雨淋、垦荒躬耕磨出的气力。",
+      "description": "一顶边缘磨毛的竹箬笠，东坡荒地的泥土色还留在笠带上。"
+    },
+    {
+      "name": "石钟辨声石",
+      "icon": "keepsake",
+      "color": "#6a5a4a",
+      "sidequest": "sq_shizhongshan_biansheng",
+      "stats": { "shiming": 3 },
+      "source": "支线「石钟山夜泊辨声」",
+      "use": "诗名 +3：亲乘小舟、目见耳闻而后得的勘知。",
+      "description": "石钟山下水畔拾得的小孔青石，叩之铿然有余音。"
+    },
+    {
+      "name": "荔枝红笺",
+      "icon": "page",
+      "color": "#9c3b30",
+      "sidequest": "sq_huizhou_lizhi",
+      "stats": { "ti": 1, "shiming": 2 },
+      "source": "支线「惠州荔枝时节」",
+      "use": "体魄 +1、诗名 +2：岭南夏日与『不辞长作岭南人』的诗笺。",
+      "description": "荔枝壳色的红笺，记着绍圣三年罗浮山下的蝉声与甜味。"
+    },
+    {
+      "name": "玉糁羹匙",
+      "icon": "keepsake",
+      "color": "#c9b47a",
+      "sidequest": "sq_danzhou_yusang",
+      "stats": { "ti": 2, "shiming": 1 },
+      "source": "支线「儋州玉糁羹」",
+      "use": "体魄 +2、诗名 +1：苏过手作、苏轼品题的一勺家常。",
+      "description": "椰壳磨成的小羹匙，柄上有苏过刻的一道浅痕。"
+    },
+    {
+      "name": "渡海旧笠",
+      "icon": "keepsake",
+      "color": "#2f4a5e",
+      "sidequest": "sq_beigui_duhai",
+      "stats": { "ti": 3, "shiming": 1 },
+      "source": "支线「北归六月渡海」",
+      "use": "体魄 +3、诗名 +1：风涛里走了七年后，戴回江北的旧笠。",
+      "description": "沾过琼州海峡盐霜的竹笠，笠檐残留着海日的白色渍痕。"
+    }
+  ],
+  "sidequests": [
+    {
+      "id": "sq_mianchi_xunhong",
+      "name": "雪泥寻鸿",
+      "trigger": "mianchi",
+      "triggerText": "渑池道上，当年的奉闲僧寺只剩一座新塔，雪地有几行陌生的爪印。",
+      "art": "assets/paintings/ink-snow.svg",
+      "color": "#5b6b7a",
+      "sound": "pluck",
+      "flag": "sq_xuehong_done",
+      "mode": "风土轶事",
+      "rewards": ["雪泥鸿爪笺"],
+      "chapters": [
+        {
+          "title": "坏壁",
+          "text": "寺僧说，嘉祐年间那位题壁的苏官人走后不久，老住持奉闲就圆寂了，墙也在一场雨里塌了半截。",
+          "choices": [
+            { "text": "在残墙前临摹旧题的位置", "reply": "指尖触到剥蚀的墙皮，少年时的诗句反而更清楚了。", "effect": { "shiming": 2 } },
+            { "text": "先到奉闲塔前上一炷香", "reply": "香烟直上雪停的天空，你想起人生各处的偶然停留。", "effect": { "ti": 1 } }
+          ]
+        },
+        {
+          "title": "雪爪",
+          "text": "后院雪泥上有鸿雁起落的爪痕，小沙弥要去扫掉，说免得弄脏路径。",
+          "choices": [
+            { "text": "拦住他，多看一眼这偶然的印子", "reply": "爪印深浅不一，像一行没写完的字。", "effect": { "shiming": 2 } },
+            { "text": "问他冬日鸿雁在何处觅食", "reply": "沙弥说滩涂未冻处尚有鱼虾，鸿来时聚，去时不留。", "effect": { "ti": 1, "qian": -2 } }
+          ]
+        },
+        {
+          "title": "寄弟",
+          "text": "夜里在驿舍，你展开纸，要把今日所见写给在济南的子由。",
+          "choices": [
+            { "text": "写下『飞鸿踏雪泥』一诗并封好", "reply": "《和子由渑池怀旧》就此成篇，诗名随驿路远去。", "effect": { "shiming": 3, "collect": { "poem": ["heZiyouMianchi"] } } },
+            { "text": "只写家书，约兄弟早退对床夜雨", "reply": "你在信末郑重提起当年『夜雨对床』的旧约。", "effect": { "shiming": 1, "flags": ["ziyou_duichuang"] } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_fengxiang_xiyu",
+      "name": "喜雨亭前",
+      "trigger": "fengxiang",
+      "triggerText": "凤翔久旱，亭新成而雨至，官吏百姓都往城南去看分水。",
+      "art": "assets/paintings/ink-mountain.svg",
+      "color": "#3f5e7a",
+      "sound": "pluck",
+      "flag": "sq_xiyu_done",
+      "mode": "史实行旅",
+      "rewards": ["喜雨亭墨"],
+      "chapters": [
+        {
+          "title": "旱情",
+          "text": "凤翔入春少雨，麦田发裂。签判苏轼奉命往属县检视蝗旱，一路记录减免赋税的实情。",
+          "choices": [
+            { "text": "步行走遍两个干旱的村堡", "reply": "鞋底磨穿，却摸清了水渠淤塞的所在。", "effect": { "ti": 2, "flags": ["fengxiang_water_known"] } },
+            { "text": "在衙中核对税册与欠负", "reply": "你把可暂缓的欠负逐条列出，备太守上报。", "effect": { "qian": 3, "shiming": 1 } }
+          ]
+        },
+        {
+          "title": "喜雨",
+          "text": "连阴之后，大雨三日乃止。官吏相与庆于庭，商贾相与歌于市，农夫相与忭于野。",
+          "choices": [
+            { "text": "冒雨去亭中看百姓分水灌田", "reply": "雨声、笑声、水声混成一片，你满身湿透。", "effect": { "ti": 1, "shiming": 2 } },
+            { "text": "在官舍草拟《喜雨亭记》", "reply": "『五日不雨可乎？』的问句在纸上立起。", "effect": { "shiming": 3 } }
+          ]
+        },
+        {
+          "title": "亭名",
+          "text": "新亭尚未命名，太守请你定一个。有人提议取山名，有人提议记祥瑞。",
+          "choices": [
+            { "text": "径以『喜雨』名亭，并作记", "reply": "亭以雨名，志喜也；《喜雨亭记》传入京师。", "effect": { "shiming": 3, "collect": { "poem": ["xiyutingJi"] }, "flags": ["xiyuting_named"] } },
+            { "text": "把功劳归于太守与农夫，自己只写碑文", "reply": "你在记中写下『太守不有其功，归之天子；天子曰不然，归之造物』。", "effect": { "shiming": 2, "favor": { "zhangfangping": 1 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_mizhou_xincha",
+      "name": "超然台新茶",
+      "trigger": "mizhou",
+      "triggerText": "寒食刚过，超然台上拾得去年旧茶，寺僧送来一罐新火焙的春茶。",
+      "art": "assets/paintings/ink-bamboo.svg",
+      "color": "#527f78",
+      "sound": "pluck",
+      "flag": "sq_xincha_done",
+      "mode": "风土轶事",
+      "rewards": ["新火试茶牌"],
+      "chapters": [
+        {
+          "title": "修台",
+          "text": "密州城西北的旧台经一年修缮，成了登高望远的超然台。台成之日，僚属与寺僧都来。",
+          "choices": [
+            { "text": "亲手在台上种几棵竹", "reply": "竹根带土，明年便能听见风声。", "effect": { "ti": 1 } },
+            { "text": "题『超然』二字并作记", "reply": "《超然台记》的句子已在胸中起落。", "effect": { "shiming": 2 } }
+          ]
+        },
+        {
+          "title": "新火",
+          "text": "寒食禁火三日，清明改取新火。茶灶重新生起，烟带着松木的香气。",
+          "choices": [
+            { "text": "守着灶火候汤三沸", "reply": "你看蟹眼、鱼眼次第掠过水面。", "effect": { "ti": 1, "qian": -2 } },
+            { "text": "把新火分赠同台的僚友", "reply": "众人捧灯取火，笑声惊起台边宿鸟。", "effect": { "shiming": 2, "favor": { "canliao": 1 } } }
+          ]
+        },
+        {
+          "title": "试茶",
+          "text": "新茶在盏中展开，众人请你即席赋词。远处半壕春水，一城花影。",
+          "choices": [
+            { "text": "吟出『且将新火试新茶，诗酒趁年华』", "reply": "《望江南·超然台作》就此传遍密州。", "effect": { "shiming": 4, "collect": { "poem": ["wangjiangnanChao"], "food": ["mizhou_xinhuo_xincha"] } } },
+            { "text": "先把茶分与台下耕作归来的老农", "reply": "老农饮尽一盏，说今年旱蝗之余，这茶格外香。", "effect": { "ti": 1, "shiming": 2, "collect": { "food": ["mizhou_xinhuo_xincha"] }, "flags": ["mizhou_tea_shared"] } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_xuzhou_shoushui",
+      "name": "徐州都城守水",
+      "trigger": "xuzhou",
+      "triggerText": "黄河决口，洪水直逼徐州城下，城墙将溃，富民争出避水。",
+      "art": "assets/paintings/ink-river.svg",
+      "color": "#3f5e7a",
+      "sound": "sword",
+      "flag": "sq_shoushui_done",
+      "mode": "史实行旅",
+      "gate": { "ti": 40 },
+      "gateText": "守城须昼夜在泥淖与城墙上奔走，体魄不足者难以承担；先养足筋骨再来。",
+      "rewards": ["守水堤符"],
+      "chapters": [
+        {
+          "title": "拦民",
+          "text": "苏轼下令：富民若尽出城，民心必动摇。他亲自立在城门，劝回大户，又亲入武卫营请禁军助筑东南长堤。",
+          "choices": [
+            { "text": "徒步上城督运土袋", "reply": "风雨里你与兵民同列，脚在泥中拔起又踏下。", "effect": { "ti": 3, "flags": ["xuzhou_on_wall"] } },
+            { "text": "先开官仓、动公帑安顿城民", "reply": "财力支出甚巨，但人心先稳了。", "effect": { "qian": -12, "shiming": 2 } }
+          ]
+        },
+        {
+          "title": "筑堤",
+          "text": "东南长堤拦在水与城之间。雨日夜不止，水涨到九尺八寸，堤身三处渗水。",
+          "choices": [
+            { "text": "宿在城上，过家门不入", "reply": "你在窝棚里与役夫轮班，脸色比堤土还黄。", "effect": { "ti": 3, "favor": { "sumai": 1 } } },
+            { "text": "悬赏征集船只与土石", "reply": "江船连夜运来石块，渗口被一一堵住。", "effect": { "qian": -8, "flags": ["xuzhou_boats"] } }
+          ]
+        },
+        {
+          "title": "水退",
+          "text": "十月，水渐退，河复故道。朝廷降诏褒谕，徐州一城得以保全。",
+          "choices": [
+            { "text": "筑庐于东门，记守城始末", "reply": "《奖谕敕记》与防洪之策一并留下。", "effect": { "shiming": 3, "ti": 1, "flags": ["xuzhou_flood_saved"] } },
+            { "text": "亲到石潭谢雨，慰劳乡村", "reply": "你沿村问农，留下一组《浣溪沙》与敲门问茶的词话。", "effect": { "shiming": 3, "collect": { "poem": ["huanxishaZaohua"], "food": ["xuzhou_huanggua_wencha"] } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_hangzhou_weidi",
+      "name": "杭州葑泥成堤",
+      "trigger": "hangzhou",
+      "chapter": "v3c4",
+      "triggerText": "西湖葑草湮塞大半，水浅河淤，元祐五年再知杭州的苏轼要疏浚西湖。",
+      "art": "assets/paintings/ink-river.svg",
+      "color": "#6c7a5d",
+      "sound": "pluck",
+      "flag": "sq_weidi_done",
+      "mode": "史实行旅",
+      "rewards": ["葑泥柳枝"],
+      "chapters": [
+        {
+          "title": "葑田",
+          "text": "西湖葑合二十五里，百姓种菱的葑田侵占水面，六井也渐渐淤塞。",
+          "choices": [
+            { "text": "亲到湖上测量葑界与水深", "reply": "小船在葑草间找出旧水道的痕迹。", "effect": { "ti": 2 } },
+            { "text": "调取此前知杭州时的旧牍", "reply": "你翻出熙宁年间浚六井的记录，定下治水次第。", "effect": { "shiming": 2 } }
+          ]
+        },
+        {
+          "title": "募工",
+          "text": "浚湖需要人力与钱粮。苏轼上奏请赐度牒募役，又以工代赈，安顿灾荒后的饥民。",
+          "choices": [
+            { "text": "拿出太守公钱并带头捐俸", "reply": "财力减了，工地上却多了上千张吃饭的口。", "effect": { "qian": -10, "ti": 1, "flags": ["hangzhou_gong_work"] } },
+            { "text": "上奏朝廷请度牒与钱米", "reply": "文书往复，朝廷终于准下百道度牒。", "effect": { "shiming": 2, "flags": ["hangzhou_dudie"] } }
+          ]
+        },
+        {
+          "title": "成堤",
+          "text": "挖出的葑泥无处堆放，苏轼下令直筑为南北长堤，上植芙蓉、杨柳，更建六桥通水。",
+          "choices": [
+            { "text": "为堤定名，教百姓植柳护岸", "reply": "长堤卧波，杭州人后来称它『苏公堤』。", "effect": { "shiming": 4, "ti": 1, "flags": ["sudi_built"] } },
+            { "text": "先立三塔为界，禁人侵占湖面", "reply": "石塔立于水中，三潭印月的格局由此发端。", "effect": { "shiming": 3, "flags": ["santan_boundary"] } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_huangzhou_genggong",
+      "name": "东坡躬耕",
+      "trigger": "huangzhou",
+      "triggerText": "马正卿为苏轼请得故营地数十亩，在黄州城东的山坡上，遍地瓦砾与荒草。",
+      "art": "assets/paintings/ink-mountain.svg",
+      "color": "#8a6d3b",
+      "sound": "pluck",
+      "flag": "sq_genggong_done",
+      "mode": "史实行旅",
+      "rewards": ["东坡旧箬笠"],
+      "chapters": [
+        {
+          "title": "垦荒",
+          "text": "地久荒，荆棘瓦砾里藏着碎石头。苏轼脱去长衫，跟僮仆一起烧草、锄地，手指磨出血泡。",
+          "choices": [
+            { "text": "天不亮就下地，日中不息", "reply": "体魄在劳苦中反而结实，面色晒成了铜。", "effect": { "ti": 4, "flags": ["dongpo_farmed"] } },
+            { "text": "先向老农请教区田与耕牛", "reply": "老农教你把瓦砾筛出、把草根沤肥。", "effect": { "qian": -4, "ti": 2, "flags": ["huangzhou_farm_known"] } }
+          ]
+        },
+        {
+          "title": "筑堂",
+          "text": "他在坡上筑雪堂，四壁画满雪景；又建小桥，往来于临皋亭与东坡之间。",
+          "choices": [
+            { "text": "自己夯土墙、编竹扉", "reply": "雪堂落成那天，邻里都来帮忙温酒。", "effect": { "ti": 2, "qian": -4 } },
+            { "text": "为雪堂写记与『东坡居士』之号", "reply": "自此，『苏东坡』这个名字开始取代『苏学士』。", "effect": { "shiming": 3, "flags": ["dongpo_hao"] } }
+          ]
+        },
+        {
+          "title": "菜羹",
+          "text": "地里蔓菁、芦菔、苦荠间生，家厨依你写的菜羹法，不用醯酱，煮出一锅自然之味。",
+          "choices": [
+            { "text": "与筑堂的邻人分食菜羹", "reply": "众人蹲在田埂上喝完，额上冒汗，都说比肉香。", "effect": { "ti": 2, "shiming": 2, "collect": { "food": ["huangzhou_caigeng"] }, "flags": ["caigeng_shared"] } },
+            { "text": "就着菜羹作《菜羹赋》", "reply": "『味含土膏，气饱霜露』的句子落成。", "effect": { "shiming": 3, "collect": { "poem": ["caigengFu"], "food": ["huangzhou_caigeng"] } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_shizhongshan_biansheng",
+      "name": "石钟山夜泊辨声",
+      "trigger": "shizhongshan",
+      "triggerText": "六月，舟泊湖口石钟山。郦道元所说的水石之声与李渤的叩石之说，在夜里都待验证。",
+      "art": "assets/paintings/ink-river.svg",
+      "color": "#6a5a4a",
+      "sound": "chime",
+      "flag": "sq_biansheng_done",
+      "mode": "史实行旅",
+      "rewards": ["石钟辨声石"],
+      "chapters": [
+        {
+          "title": "旧疑",
+          "text": "《水经》说彭蠡之口有石钟山。郦道元以为水搏山石，声如钟；唐人李渤叩石得声，自以为得之。苏轼却疑其陋。",
+          "choices": [
+            { "text": "在舟中重读《水经注》与辨误文字", "reply": "旧说的疑点被你一一圈出。", "effect": { "shiming": 2 } },
+            { "text": "约长子苏迈明夜乘小舟亲往绝壁", "reply": "苏迈应声收拾绳炬，父子约定莫让舟人知道。", "effect": { "favor": { "sumai": 1 } } }
+          ]
+        },
+        {
+          "title": "绝壁",
+          "text": "夜月大明，绝壁侧立千尺，栖鹘惊起磔磔云霄；又有老人咳笑于山谷中，舟人大恐。",
+          "choices": [
+            { "text": "顶住恐惧，把船划到绝壁之下", "reply": "山下皆石穴罅，微波入焉，涵澹澎湃。", "effect": { "ti": 2, "flags": ["shizhong_cliff"] } },
+            { "text": "先让舟子缓桨，辨清声音来处", "reply": "你听出两处声音：一处是穴罅，一处是中流大石的窍穴。", "effect": { "shiming": 2 } }
+          ]
+        },
+        {
+          "title": "辨声",
+          "text": "坎镗鞳之声与向之噌吰相应，如乐作焉。原来两山之间有大石当中流，空中而多窍。",
+          "choices": [
+            { "text": "作《石钟山记》，叹『事不目见耳闻』不可臆断", "reply": "一篇考据与理趣兼备的记文收入诗囊。", "effect": { "shiming": 4, "collect": { "poem": ["shizhongshanJi"] } } },
+            { "text": "拾起水畔小孔青石留作纪念", "reply": "石叩之铿然，余音与夜江一同远去。", "effect": { "shiming": 2 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_huizhou_lizhi",
+      "name": "惠州荔枝时节",
+      "trigger": "huizhou",
+      "triggerText": "绍圣三年夏，惠州荔枝压枝，罗浮山下的村市正过荔枝节。",
+      "art": "assets/paintings/ink-bamboo.svg",
+      "color": "#9c3b30",
+      "sound": "pluck",
+      "flag": "sq_lizhi_done",
+      "mode": "风土轶事",
+      "rewards": ["荔枝红笺"],
+      "chapters": [
+        {
+          "title": "压枝",
+          "text": "老农邀苏轼到荔园，说今年结果太繁，要搭架撑枝，否则风一过便折。",
+          "choices": [
+            { "text": "帮着立木架、结草绳", "reply": "日头毒辣，你与农人一道把枝条扶起。", "effect": { "ti": 2 } },
+            { "text": "问荔枝品种与隔年结果的道理", "reply": "老农指着表皮的红晕与尖圆，讲了十余种土名。", "effect": { "shiming": 1 } }
+          ]
+        },
+        {
+          "title": "尝新",
+          "text": "摘下第一筐，老农先剥一颗递给你。果肉白如凝脂，汁水顺着指缝流下。",
+          "choices": [
+            { "text": "与园中众人分食，不独吞", "reply": "一人一颗，笑声里荔枝壳落了一地。", "effect": { "ti": 1, "shiming": 1, "flags": ["lizhi_shared"] } },
+            { "text": "带回一些给病中的朝云", "reply": "朝云在病榻上尝了一颗，说这甜味让人想记住岭南。", "effect": { "favor": { "wangchaoyun": 2 }, "flags": ["lizhi_chaoyun"] } }
+          ]
+        },
+        {
+          "title": "题诗",
+          "text": "酒酣，众人请题。你提起笔，知道『三百颗』只能是诗人的夸张。",
+          "choices": [
+            { "text": "写下《食荔枝》『日啖荔枝三百颗』", "reply": "诗句随荔枝香传遍岭南，也传入中原。", "effect": { "shiming": 4, "collect": { "poem": ["shilizhi"], "food": ["huizhou_lizhi"] } } },
+            { "text": "另写一封短信，向儿子说荔枝真味", "reply": "信里只说『甘酸啖之』，不写三百之数。", "effect": { "ti": 1, "shiming": 2, "collect": { "food": ["huizhou_lizhi"] } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_danzhou_yusang",
+      "name": "儋州玉糁羹",
+      "trigger": "danzhou",
+      "triggerText": "儋州米粮不足，苏过在桄榔庵里翻出当地人种的山芋，要给父亲变出一味新羹。",
+      "art": "assets/paintings/ink-bamboo.svg",
+      "color": "#c9b47a",
+      "sound": "pluck",
+      "flag": "sq_yusang_done",
+      "mode": "风土轶事",
+      "rewards": ["玉糁羹匙"],
+      "chapters": [
+        {
+          "title": "山芋",
+          "text": "山芋形似萝卜而多须，儋人用来度荒。苏过向黎家阿婆请教去皮、磨泥的手法。",
+          "choices": [
+            { "text": "陪苏过到坡地采挖山芋", "reply": "红泥沾手，挖出的块根带着湿土的清甜。", "effect": { "ti": 2 } },
+            { "text": "把仅有的一点米省下来同煮", "reply": "瓮中米少，父子俩决定多加水，熬成羹。", "effect": { "qian": -2, "ti": 1 } }
+          ]
+        },
+        {
+          "title": "调羹",
+          "text": "苏过把山芋在陶钵里磨细，缓火慢搅，羹色渐渐乳白，满屋生香。",
+          "choices": [
+            { "text": "替他看火，讲黄州菜羹的旧事", "reply": "父子谈起蔓菁、芦菔与这些年的迁徙。", "effect": { "ti": 1, "favor": { "suguo": 1 } } },
+            { "text": "请邻家学童也来尝一碗", "reply": "孩子们捧着椰壳碗，说比烤芋头细嫩。", "effect": { "shiming": 1, "flags": ["yusang_shared"] } }
+          ]
+        },
+        {
+          "title": "题咏",
+          "text": "苏轼尝了一口，放下匙，说这羹色香味奇绝，人间决无此味，要为它写一首诗。",
+          "choices": [
+            { "text": "作《玉糁羹》诗，写明『过子忽出新意』", "reply": "诗题里把创制之功清清楚楚给了苏过。", "effect": { "shiming": 4, "collect": { "poem": ["yusangengShi"], "food": ["danzhou_yusang_geng"] } } },
+            { "text": "把羹方的要点刻在椰匙上留给苏过", "reply": "一匙一诗，成了桄榔庵里最温厚的纪念。", "effect": { "ti": 2, "shiming": 1, "collect": { "food": ["danzhou_yusang_geng"] } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_beigui_duhai",
+      "name": "北归六月渡海",
+      "trigger": "danzhou",
+      "triggerText": "元符三年赦书到儋州，苏轼量移廉州；六月二十日夜，舟发琼州海峡。",
+      "art": "assets/paintings/ink-moon.svg",
+      "color": "#2f4a5e",
+      "sound": "boat",
+      "flag": "sq_duhai_done",
+      "mode": "史实行旅",
+      "rewards": ["渡海旧笠"],
+      "chapters": [
+        {
+          "title": "别儋",
+          "text": "儋州父老携酒馔相送，姜唐佐等学子送到海边。苏轼在桄榔庵住了三年，如今要北归了。",
+          "choices": [
+            { "text": "把讲学的笔墨留给姜唐佐", "reply": "你许下『沧海何曾断地脉，白袍端合破天荒』的将来之句。", "effect": { "shiming": 3, "flags": ["danzhou_teaching"] } },
+            { "text": "挨家辞别，记下儋人的恩情", "reply": "你说九死南荒，此间也是故乡。", "effect": { "ti": 1, "favor": { "jiangtangzuo": 1 } } }
+          ]
+        },
+        {
+          "title": "夜渡",
+          "text": "舟行夜半，参横斗转，海上云气四合。不久风散云开，月明如昼，海色澄清。",
+          "choices": [
+            { "text": "立于船头，任海风灌满旧笠", "reply": "七年的瘴雨蛮烟，都在这一夜被风吹散。", "effect": { "ti": 2 } },
+            { "text": "在舱中与苏过整理诗稿", "reply": "一卷卷湿了又干的纸，记着黄州、惠州、儋州。", "effect": { "shiming": 2 } }
+          ]
+        },
+        {
+          "title": "奇绝",
+          "text": "舟人说夜航常见大鱼、海市，问先生怕不怕。你望着北方的星，吟出渡海之句。",
+          "choices": [
+            { "text": "吟『九死南荒吾不恨，兹游奇绝冠平生』", "reply": "《六月二十日夜渡海》随月色铺满海面。", "effect": { "shiming": 4, "collect": { "poem": ["duhai"] }, "flags": ["duhai_poem"] } },
+            { "text": "只默念常州与子由，盼早日相见", "reply": "北归的水路还长，兄弟对床之约仍在心头。", "effect": { "ti": 1, "flags": ["ziyou_duichuang"] } }
+          ]
+        }
+      ]
+    }
+  ]
+}

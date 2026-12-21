@@ -1,0 +1,44 @@
+{
+  "schema": "campaign-registry/v1",
+  "note": "各篇独立展卷、独立书签；诗文、人物、食单与结局互不相混。",
+  "campaigns": [
+    {
+      "id": "sushi",
+      "name": "苏轼篇",
+      "title": "苏东坡的美食地图",
+      "blurb": "一蓑烟雨，半世行旅，人间有味",
+      "meta": "四卷十六章＋终章 · 十处诗境 · 十条支线 · 食货二十三味",
+      "quote": "人间有味是清欢",
+      "coverImage": "assets/campaigns/sushi-cover.jpg",
+      "status": "playable"
+    },
+    {
+      "id": "luyou",
+      "name": "陆游篇",
+      "title": "陆放翁的剑南食话",
+      "blurb": "预留位",
+      "status": "planned"
+    },
+    {
+      "id": "linhong",
+      "name": "林洪篇",
+      "title": "林洪的山家清供",
+      "blurb": "预留位",
+      "status": "planned"
+    },
+    {
+      "id": "fanchengda",
+      "name": "范成大篇",
+      "title": "范石湖的吴郡四时",
+      "blurb": "预留位",
+      "status": "planned"
+    },
+    {
+      "id": "yangwanli",
+      "name": "杨万里篇",
+      "title": "杨诚斋的江湖清味",
+      "blurb": "预留位",
+      "status": "planned"
+    }
+  ]
+}

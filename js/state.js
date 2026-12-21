@@ -3,7 +3,7 @@
   'use strict';
 
   function storageKey() {
-    return (global.Data && Data.campaign && Data.campaign.storageKey) || 'duli.v1';
+    return (global.Data && Data.campaign && Data.campaign.storageKey) || 'sushi.v1';
   }
   var S = {};
 
@@ -18,12 +18,12 @@
     var startChapter = campaign ? campaign.startChapter : 'v1c1';
     var chapter = campaign && Data.chapter(startChapter);
     var firstPage = chapter && chapter.pages && chapter.pages[0];
-    var protagonists = (campaign && campaign.protagonists) || ['libai', 'dufu'];
+    var protagonists = (campaign && campaign.protagonists) || ['sushi'];
     var favor = {};
     protagonists.forEach(function (id) { favor[id] = 0; });
     return {
       version: 1,
-      campaign: campaign ? campaign.id : 'lidu',
+      campaign: campaign ? campaign.id : 'sushi',
       chapterId: startChapter,
       pageId: firstPage ? firstPage.id : startChapter + 'p1',
       who: (campaign && campaign.startWho) || protagonists[0],
@@ -37,6 +37,8 @@
       realms: [],
       souls: [],
       items: [],
+      foods: [],
+      foodLog: [],
       endings: [],
       sidequests: {},
       dungeons: {},
@@ -77,7 +79,7 @@
       time: d.time || 0,
       chapter: ch ? ch.title : st.chapterId,
       volume: ch ? (ch.volume + ' · ' + ch.volumeTitle) : '',
-      place: pl ? pl.tang : '',
+      place: pl ? (pl.hist || pl.name) : '',
       page: st.pageId
     };
   };
@@ -114,7 +116,7 @@
   S.settings = function () {
     try {
       var raw = localStorage.getItem(storageKey() + '.settings');
-      return raw ? JSON.parse(raw) : { audio: true, ambient: false, theme: 'day', lastSlot: 0 };
+      return raw ? JSON.parse(raw) : { audio: true, ambient: false, theme: 'day', lastSlot: 0, mapFoodLayer: false };
     } catch (e) { return { audio: true, ambient: false, theme: 'day', lastSlot: 0 }; }
   };
   S.setSettings = function (patch) {
@@ -172,6 +174,7 @@
       });
     }
     if (effect.items) effect.items.forEach(function (it) { if (st.items.indexOf(it) < 0) st.items.push(it); });
+    if (effect.food) S.foodEvent(effect.food.id, effect.food.action || 'seen', effect.food);
     return notes;
   };
 
@@ -182,7 +185,7 @@
 
   S.collect = function (kind, id) {
     var st = S.get();
-    var map = { poem: 'poems', person: 'people', place: 'places', fenghua: 'fenghua', realm: 'realms', soul: 'souls', item: 'items' };
+    var map = { poem: 'poems', person: 'people', place: 'places', fenghua: 'fenghua', realm: 'realms', soul: 'souls', item: 'items', food: 'foods' };
     var key = map[kind];
     if (!key) return false;
     if (st[key].indexOf(id) >= 0) return false;
@@ -192,13 +195,60 @@
       var item = Data.item(id);
       if (item && item.stats) S.apply(item.stats);
     }
+    /* 食货条目首次录入：发放一次性录入奖励 */
+    if (kind === 'food') {
+      var food = Data.food(id);
+      if (food && food.reward) {
+        if (food.reward.stats) S.apply(food.reward.stats);
+        if (food.reward.item) S.collect('item', food.reward.item);
+        if (food.reward.poem) S.collect('poem', food.reward.poem);
+      }
+      S.logFood(id, 'seen', {});
+    }
     return true;
   };
 
   S.has = function (kind, id) {
-    var map = { poem: 'poems', person: 'people', place: 'places', fenghua: 'fenghua', realm: 'realms', soul: 'souls', item: 'items', ending: 'endings' };
+    var map = { poem: 'poems', person: 'people', place: 'places', fenghua: 'fenghua', realm: 'realms', soul: 'souls', item: 'items', ending: 'endings', food: 'foods' };
     var key = map[kind];
     return key ? S.get()[key].indexOf(id) >= 0 : false;
+  };
+
+  /* 食货事件：seen / bought / cooked / tasted / shared。
+     首次录入发条目奖励；同一 action 不重复写日志、不重复发奖。 */
+  S.logFood = function (foodId, action, ctx) {
+    var st = S.get();
+    st.foodLog = st.foodLog || [];
+    var exists = st.foodLog.some(function (l) { return l.foodId === foodId && l.action === action; });
+    if (exists) return false;
+    st.foodLog.push({
+      foodId: foodId, action: action,
+      chapterId: (ctx && ctx.chapterId) || st.chapterId,
+      pageId: (ctx && ctx.pageId) || st.pageId,
+      choice: (ctx && ctx.choice) || '',
+      at: Date.now()
+    });
+    if (st.foodLog.length > 300) st.foodLog.shift();
+    return true;
+  };
+
+  S.foodEvent = function (foodId, action, ctx) {
+    var isNew = !S.has('food', foodId);
+    if (isNew) S.collect('food', foodId);
+    var logged = S.logFood(foodId, action, ctx || {});
+    var food = Data.food(foodId);
+    var notes = [];
+    /* 烹制/食用/分食事件的小额奖励只在该食物首次发生该类事件时给一次，避免重复刷属性 */
+    if (logged && food && food.eventRewards && food.eventRewards[action]) {
+      notes = S.apply(food.eventRewards[action]);
+    }
+    return { isNew: isNew, logged: logged, notes: notes };
+  };
+
+  /* 食货收集率：独立于诗文收集率，不混入 collectRate，以免旧结局比例失真 */
+  S.foodRate = function () {
+    var total = (Data.foods || []).length || 1;
+    return Math.min(1, S.get().foods.length / total);
   };
 
   /* 收集率：诗章 / 诗境 / 诗魂 三类加权 */
@@ -281,6 +331,7 @@
       if (dn < cond.dungeons) return false;
     }
     if (typeof cond.realms === 'number' && st.realms.length < cond.realms) return false;
+    if (typeof cond.foods === 'number' && (st.foods || []).length < cond.foods) return false;
     return true;
   }
   S.meets = meets;

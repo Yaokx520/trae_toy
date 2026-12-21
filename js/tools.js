@@ -55,7 +55,7 @@
       body: '<div class="soul-view">' +
         '<div class="soul-hero"><img class="soul-image" src="' + U.esc(scenes[0].art) + '" alt="' + U.esc(scenes[0].scene) + '"></div>' +
         '<div class="soul-caption"><b class="soul-scene">' + U.esc(scenes[0].scene) + '</b>' +
-        '<span>' + U.esc((place.tang || '') + (place.modern ? ' · 今 ' + place.modern : '')) + '</span></div>' +
+        '<span>' + U.esc((place.hist || '') + (place.modern ? ' · 今 ' + place.modern : '')) + '</span></div>' +
         '<p class="soul-verse">' + U.esc(scenes[0].verse) + '</p>' +
         '<p class="soul-text">' + U.esc(scenes[0].text) + '</p>' + tabs + '</div>',
       actions: [{ text: '收好', kind: 'primary' }]
@@ -86,9 +86,10 @@
       '<div class="entry"><h4>体魄与行装</h4>' + statRow() + '</div>' +
       '<div class="entry"><h4>收集进度 <small>' + rate + '%</small></h4>' +
       '<div class="progress-bar"><i style="width:' + rate + '%"></i></div>' +
-      '<p class="meta">诗章 ' + st.poems.length + '/' + Data.poems.length +
+          '<span>诗章 ' + st.poems.length + '/' + Data.poems.length +
       '　诗境 ' + st.realms.length + '/' + Data.realms.length +
       '　诗魂 ' + st.souls.length + '/' + Data.souls.length +
+      '　食货 ' + (st.foods || []).length + '/' + Data.foods.length +
       '　地名 ' + st.places.length + '/' + Data.places.length + '</p></div>' +
       '<div class="entry"><h4>诗魂 <small>点击可览其景</small></h4>' +
       '<div class="soul-grid">' + Data.souls.map(function (s) {
@@ -98,7 +99,7 @@
           (got ? '' : ' disabled') + '>' +
           '<span class="soul-art">' + (got ? '<img src="' + U.esc(s.art) + '" alt="' + U.esc(s.scene) + '" loading="lazy">' : '') + '</span>' +
           '<span class="soul-info"><b>' + U.esc(got ? s.name : '未得') + '</b>' +
-          '<span>' + U.esc(got ? s.scene + ' · ' + (pl.tang || '') : '诗魂未聚') + '</span></span></button>';
+          '<span>' + U.esc(got ? s.scene + ' · ' + (pl.hist || '') : '诗魂未聚') + '</span></span></button>';
       }).join('') + '</div></div>' +
       '<div class="entry"><h4>物件 <small>点击查看来源与用途</small></h4>' +
       (st.items.length ? '<div class="inventory-grid">' + st.items.map(function (name) {
@@ -117,9 +118,9 @@
         var stars = q ? (q.done ? 3 : Math.min(3, q.step)) : 0;
         var lack = gateLack(s);
         return '<div class="row"><div class="r-main"><b>' + U.esc(s.name) + '</b>' +
-          '<span>' + (q ? (q.done ? '已完成 · ' : '进行中 ') + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未触发 · 在' + U.esc((Data.place(s.trigger) || {}).tang || '')) +
+          '<span>' + (q ? (q.done ? '已完成 · ' : '进行中 ') + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未触发 · 在' + U.esc((Data.place(s.trigger) || {}).hist || '')) +
           (s.gate ? ' · 门槛 ' + U.esc(gateLabel(s)) : '') + '</span></div>' +
-          '<button class="btn small' + (lack ? ' ghost' : '') + '" data-sq="' + s.id + '">' + (q && q.done ? '副本' : (lack ? '未够格' : '去看看')) + '</button></div>';
+          '<button class="btn small' + (lack ? ' ghost' : '') + '" data-sq="' + s.id + '">' + (q && q.done ? '回顾' : (lack ? '未够格' : '去看看')) + '</button></div>';
       }).join('') + '</div>';
 
     U.drawer({
@@ -139,21 +140,37 @@
     });
   };
 
-  /* ── 诗囊 ── */
+  /* ── 诗囊（含体裁筛选：诗 / 词 / 赋 / 文，不把文章标成“诗”） ── */
   T.poems = function () {
     var st = State.get();
     var got = Data.poems.filter(function (p) { return st.poems.indexOf(p.id) >= 0; });
-    var body = '<p class="hint">已得 ' + got.length + ' / ' + Data.poems.length + ' 首。点开看原文与考据。</p>' +
-      '<div class="card-grid" style="margin-top:10px">' +
+    var TYPES = ['全部', '诗', '词', '赋', '文'];
+    var body = '<p class="hint">已得 ' + got.length + ' / ' + Data.poems.length + ' 篇（诗、词、赋、文分列）。点开看原文与考据。</p>' +
+      '<div class="seg poem-type-filter" id="poemTypeFilter" style="margin:10px 0">' +
+      TYPES.map(function (t, i) {
+        return '<button type="button" data-ptype="' + t + '" class="' + (i === 0 ? 'active' : '') + '">' + t + '</button>';
+      }).join('') + '</div>' +
+      '<div class="card-grid" id="poemGrid" style="margin-top:10px">' +
       Data.poems.map(function (p) {
         var has = st.poems.indexOf(p.id) >= 0;
-        return '<div class="mini-card' + (has ? '' : ' locked') + '" data-poem="' + p.id + '">' +
-          '<b>' + U.esc(has ? p.title : '未得') + '</b><span>' + U.esc(has ? p.author : ((Data.place(p.place) || {}).tang || '')) + '</span></div>';
+        return '<div class="mini-card' + (has ? '' : ' locked') + '" data-poem="' + p.id + '" data-ptype-card="' + U.esc(p.type || '诗') + '">' +
+          '<b>' + U.esc(has ? p.title : '未得') + '</b><span>' +
+          '<em class="poem-type-badge">' + U.esc(p.type || '诗') + '</em> ' +
+          U.esc(has ? p.author : ((Data.place(p.place) || {}).hist || '')) + '</span></div>';
       }).join('') + '</div>';
     U.drawer({
       title: '诗囊',
       content: body,
       onMount: function (root) {
+        U.$$('#poemTypeFilter [data-ptype]', root).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            U.$$('#poemTypeFilter [data-ptype]', root).forEach(function (b) { b.classList.toggle('active', b === btn); });
+            var t = btn.dataset.ptype;
+            U.$$('#poemGrid [data-ptype-card]', root).forEach(function (card) {
+              card.style.display = (t === '全部' || card.dataset.ptypeCard === t) ? '' : 'none';
+            });
+          });
+        });
         U.$$('[data-poem]', root).forEach(function (c) {
           c.addEventListener('click', function () {
             var p = Data.poem(c.dataset.poem);
@@ -162,15 +179,15 @@
             if (!has) {
               U.modal({
                 title: '未得的诗',
-                body: '<p class="hint">这一首还在' + U.esc((Data.place(p.place) || {}).tang || '路上') + '的风里。走到那里，或入一次诗境。</p>',
+                body: '<p class="hint">这一首还在' + U.esc((Data.place(p.place) || {}).hist || '路上') + '的风里。走到那里，或入一次诗境。</p>',
                 actions: [{ text: '知道了', kind: 'primary' }]
               });
               return;
             }
             U.modal({
               title: p.title,
-              body: '<p class="meta">' + U.esc(p.author + ' · ' + (p.dynasty || '唐') + ' · ' +
-                ((Data.place(p.place) || {}).tang || '') + '　考据：' + (p.certainty || '确证')) + '</p>' +
+              body: '<p class="meta">' + U.esc(p.author + ' · ' + (p.dynasty || (Data.campaign.dynasty || '宋')) + ' · ' +
+                ((Data.place(p.place) || {}).hist || '') + '　考据：' + (p.certainty || '确证')) + '</p>' +
                 '<div class="verse" style="font-family:var(--font-kai);line-height:2.1;letter-spacing:.08em;margin:12px 0">' +
                 U.esc(p.text).replace(/\n/g, '<br>') + '</div>' +
                 '<p>' + U.esc(p.plain || '') + '</p>' +
@@ -180,6 +197,138 @@
             });
           });
         });
+      }
+    });
+  };
+
+  /* ── 食货志 ── */
+  var FOOD_CAT_LABEL = {
+    staple: '主食·羹粥', meat: '肉肴', aquatic: '水产', veg: '蔬食', fruit: '水果·时令',
+    tea: '茶', wine: '酒·饮品', snack: '果子·市肆小食', home: '家食', banquet: '宴席',
+    literati: '文人简食', folk: '乡野百姓', later: '后世回响', appendix: '宋代食风附编'
+  };
+  function foodState(f) {
+    var st = State.get();
+    if ((st.foodLog || []).some(function (l) { return l.foodId === f.id && l.action !== 'seen'; })) return 'tasted';
+    if ((st.foods || []).indexOf(f.id) >= 0) return 'recorded';
+    return 'locked';
+  }
+  function foodStateLabel(k) { return { locked: '未录', recorded: '已录', tasted: '已尝' }[k] || k; }
+
+  function openFood(id) {
+    var f = Data.food(id);
+    if (!f) return;
+    var st = State.get();
+    var state = foodState(f);
+    if (state === 'locked') {
+      var pl0 = Data.place(f.place) || {};
+      U.modal({
+        title: '待访 · 食货未录',
+        body: '<div class="food-detail locked"><p class="food-silhouette" aria-hidden="true">🍲</p>' +
+          '<p>这一味还藏在' + U.esc(pl0.hist || pl0.name || '那段行旅') + '的风土与诗文里。</p>' +
+          '<p class="hint">继续行旅、读诗、入诗境或完成食事选择，录得之后可见名称、原料与文献出处。</p></div>',
+        actions: [{ text: '知道了', kind: 'primary' }]
+      });
+      return;
+    }
+    var pl = Data.place(f.place) || {};
+    var src = f.source || {};
+    var cats = (f.category || []).map(function (c) { return FOOD_CAT_LABEL[c] || c; }).join(' · ');
+    var logs = (st.foodLog || []).filter(function (l) { return l.foodId === id; });
+    var logText = logs.length ? logs.map(function (l) {
+      var act = { seen: '录于典籍', bought: '采买', cooked: '烹制', tasted: '品尝', shared: '分食' }[l.action] || l.action;
+      return '<li>' + U.esc(act) + (l.choice ? ' · ' + U.esc(l.choice) : '') + '</li>';
+    }).join('') : '<li>仅录于诗文，未经游戏内食事。</li>';
+    var relPoem = f.relatedPoem ? Data.poem(f.relatedPoem) : null;
+    var relQuest = f.relatedQuest ? Data.sidequest(f.relatedQuest) : null;
+    var actions = [{ text: '收好', kind: 'primary' }];
+    if (pl && pl.id) actions.unshift({
+      text: '在地图上查看', kind: 'ghost', onClick: function () {
+        if (U.closeDrawer) U.closeDrawer();
+        global.App.toMap();
+        if (global.MapView && global.MapView.focusPlace) setTimeout(function () { global.MapView.focusPlace(pl.id); }, 160);
+      }
+    });
+    U.modal({
+      title: f.name,
+      body: '<div class="food-detail" data-state="' + state + '">' +
+        '<p class="food-tags"><span class="food-state state-' + state + '">' + foodStateLabel(state) + '</span>' +
+        '<span class="food-certainty cert-' + U.esc(f.certainty || '确证') + '">' + U.esc(f.certainty || '确证') + '</span>' +
+        (f.gameReconstruction ? '<span class="food-recon">游戏化复原</span>' : '') +
+        '<span class="food-cat">' + U.esc(cats) + '</span></p>' +
+        '<p class="meta">' + U.esc([f.era, f.date, f.season, pl.hist || pl.name].filter(Boolean).join(' · ')) + '</p>' +
+        (f.people && f.people.length ? '<p class="meta">相关人物：' + f.people.map(function (x) { return Data.personName(x); }).join('、') + '</p>' : '') +
+        (f.diners && f.diners.length ? '<p class="meta">明确食者：' + f.diners.map(function (x) { return Data.personName(x); }).join('、') + '</p>' : '') +
+        (f.ingredients && f.ingredients.length ? '<h5>物产与原料</h5><p>' + f.ingredients.map(U.esc).join('、') + '</p>' : '') +
+        (f.method ? '<h5>制法与场景</h5><p>' + U.esc(f.method) + '</p>' : '') +
+        (f.taste ? '<h5>滋味</h5><p>' + U.esc(f.taste) + '</p>' : '') +
+        (f.occasion ? '<h5>场合</h5><p>' + U.esc(f.occasion) + '</p>' : '') +
+        '<h5>文献出处</h5><blockquote class="food-quote">' + U.esc(src.quote || '') + '</blockquote>' +
+        '<p class="hint">' + U.esc([src.work, src.locator, src.edition, src.evidenceType ? ('证据类型：' + src.evidenceType) : ''].filter(Boolean).join('　')) + '</p>' +
+        (relPoem ? '<p class="meta">相关诗文：《' + U.esc(relPoem.title) + '》' + (State.has('poem', relPoem.id) ? '' : '（尚未收入诗囊）') + '</p>' : '') +
+        (relQuest ? '<p class="meta">相关支线：' + U.esc(relQuest.name) + '</p>' : '') +
+        (f.note ? '<h5>理解边界</h5><p class="hint">' + U.esc(f.note) + '</p>' : '') +
+        '<h5>此卷食事记录</h5><ul class="food-log">' + logText + '</ul>' +
+        '</div>',
+      actions: actions
+    });
+  }
+
+  T.openFood = openFood;
+
+  T.foods = function (placeFilter) {
+    var st = State.get();
+    var filter = { state: 'all', cat: 'all', place: placeFilter || 'all' };
+    function card(f) {
+      var state = foodState(f);
+      var pl = Data.place(f.place) || {};
+      if (state === 'locked') {
+        return '<div class="mini-card food-card locked" data-food="' + f.id + '">' +
+          '<b>待访 · ' + U.esc(pl.hist || pl.name || '') + '</b><span>食货未录</span></div>';
+      }
+      return '<div class="mini-card food-card" data-food="' + f.id + '">' +
+        '<b>' + U.esc(f.name) + '</b><span>' + U.esc(pl.hist || '') + ' · <i class="food-state state-' + state + '">' + foodStateLabel(state) + '</i> · ' + U.esc(f.certainty || '') + '</span></div>';
+    }
+    function render(root) {
+      var list = Data.foods.filter(function (f) {
+        if (filter.place !== 'all' && f.place !== filter.place) return false;
+        if (filter.state !== 'all' && foodState(f) !== filter.state) return false;
+        if (filter.cat !== 'all' && (f.category || []).indexOf(filter.cat) < 0) return false;
+        return true;
+      });
+      var grid = U.$('#foodGrid', root);
+      grid.innerHTML = list.length ? list.map(card).join('') : '<p class="hint">这一筛下暂无条目。</p>';
+      U.$$('[data-food]', grid).forEach(function (c) {
+        c.addEventListener('click', function () { openFood(c.dataset.food); });
+      });
+    }
+    var cats = {};
+    Data.foods.forEach(function (f) { (f.category || []).forEach(function (c) { cats[c] = 1; }); });
+    var catOptions = '<option value="all">全部分类</option>' + Object.keys(cats).map(function (c) {
+      return '<option value="' + U.esc(c) + '">' + U.esc(FOOD_CAT_LABEL[c] || c) + '</option>';
+    }).join('');
+    var body = '<p class="hint">已录 ' + (st.foods || []).length + ' / ' + Data.foods.length +
+      '；已尝 ' + Data.foods.filter(function (f) { return foodState(f) === 'tasted'; }).length +
+      '。条目皆有文献出处，传说与笔记另作标注。</p>' +
+      '<div class="food-filters">' +
+      '<div class="seg" id="foodStateSeg"><button type="button" data-state="all" class="active">全部</button>' +
+      '<button type="button" data-state="locked">未录</button><button type="button" data-state="recorded">已录</button>' +
+      '<button type="button" data-state="tasted">已尝</button></div>' +
+      '<select id="foodCatFilter" class="food-cat-select">' + catOptions + '</select></div>' +
+      '<div class="card-grid" id="foodGrid" style="margin-top:10px"></div>';
+    U.drawer({
+      title: '食货志',
+      content: body,
+      onMount: function (root) {
+        render(root);
+        U.$$('#foodStateSeg button', root).forEach(function (b) {
+          b.addEventListener('click', function () {
+            filter.state = b.dataset.state;
+            U.$$('#foodStateSeg button', root).forEach(function (x) { x.classList.toggle('active', x === b); });
+            render(root);
+          });
+        });
+        U.$('#foodCatFilter', root).addEventListener('change', function () { filter.cat = this.value; render(root); });
       }
     });
   };
@@ -244,8 +393,9 @@
               return;
             }
             var rel = (p.relations || []).map(function (r) {
+              if (typeof r === 'string') return '<p class="meta">' + U.esc(r) + '</p>';
               var other = Data.person(r.to);
-              return '<p class="meta">与' + U.esc(other ? other.name : r.to) + '：' + U.esc(r.text) + '</p>';
+              return '<p class="meta">与' + U.esc(other ? other.name : (r.to || '')) + '：' + U.esc(r.text || '') + '</p>';
             }).join('');
             var acts = [];
             if (global.Dialogue && global.Dialogue.has({ person: p.id })) {
@@ -393,9 +543,9 @@
       '<div class="row"><div class="r-main"><b>重新开始</b><span>清空当前进度，书签不动</span></div>' +
       '<button class="btn small danger" id="setReset">重来</button></div>' +
       '<hr style="border:0;border-top:1px solid var(--rule-2);margin:16px 0">' +
-      '<p class="hint">诗篇为公版原文，人物对话与情节为原创戏说，历史信息尽量落在批注与土地公口中；' +
-      '有争议处标「一说」，传说标「相传」。美术为定制水墨与卡通画面，不直接嵌入影视或游戏素材。' +
-      '支线中的西游、水浒、红楼为公版原著，小灵通题材作原创转译，罗小黑按用户提供的参考风格重绘。</p>';
+      '<p class="hint">苏轼诗文取公版可靠点校本（中华书局《苏轼诗集》《苏轼文集》《东坡乐府》等），' +
+      '饮食条目逐条标注文献出处、引文与证据类型；宋人笔记与后世传说只作轶事层，争议处明确标注。' +
+      '美术为原创水墨与 AI 辅助绘制，不扫描、不热链无权地图，不使用影视或游戏素材。</p>';
 
     U.drawer({
       title: '设置',
@@ -436,18 +586,22 @@
   };
 
   /* ── 支线 ── */
+  function sqIsFantasy(sq) { return (sq.mode || '风土轶事') === '文学幻境'; }
   function sidequestReward(sq) {
-    return { kicker: '支线完成 · 幻境纪念', title: '收得 · ' + sq.name,
-      subtitle: (Data.dungeon(sq.dungeon) || {}).name || '三章幻境 · 纪念已收', verse: '三章走完，幻境收边，手中的物件替人记着。',
+    var fantasy = sqIsFantasy(sq);
+    var modeName = sq.mode || '风土轶事';
+    return { kicker: '支线完成 · ' + modeName, title: '收得 · ' + sq.name,
+      subtitle: (Data.dungeon(sq.dungeon) || {}).name || (fantasy ? '三章幻境 · 纪念已收' : '三段行旅 · 纪念已收'), verse: fantasy ? '三章走完，幻境收边，手中的物件替人记着。' : '三段路走完，风物与人物都留在了物件里。',
       text: '获得：' + (sq.rewards || []).join('、'), image: sq.art, accent: sq.color || '#9c3b30', sound: 'reward', glyph: '藏',
-      filename: sq.name + '-幻境纪念', continueText: '收进诗囊' };
+      filename: sq.name + '-行旅纪念', continueText: '收进诗囊' };
   }
   function showSidequestCompletion(sq) {
     var opts = sidequestReward(sq);
+    var fantasy = sqIsFantasy(sq);
     opts.onContinue = function () {
       U.modal({ title: '支线完成 · ' + sq.name,
-        body: '<p>三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。</p><p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p>' +
-          (sq.dungeon ? '<p class="hint">副本「' + U.esc(Data.dungeon(sq.dungeon).name) + '」已开。</p>' : '<p class="hint">此段幻境已经完成，可收起纪念或导出纪念卡。</p>'),
+        body: '<p>' + (fantasy ? '三章走完。' + U.esc(sq.name) + '的幻境收了边，只留下一件东西在你手里。' : '三段行旅走完，' + U.esc(sq.name) + '的人与风物已收入此卷。') + '</p><p class="hint">获得：' + U.esc((sq.rewards || []).join('、')) + '</p>' +
+          (sq.dungeon ? '<p class="hint">副本「' + U.esc(Data.dungeon(sq.dungeon).name) + '」已开。</p>' : '<p class="hint">此段支线已经完成，可收起纪念或导出纪念卡。</p>'),
         actions: [
           { text: '导出纪念卡', kind: 'ghost', onClick: function () { Feedback.download(opts).catch(function () {}); return false; } },
           { text: '回书页', kind: 'ghost' }
@@ -491,7 +645,9 @@
     var ch = sq.chapters[q.step] || sq.chapters[sq.chapters.length - 1], body = U.el('div', '');
     body.innerHTML = '<p class="hint">' + U.esc(sq.triggerText || '') + '　（' + U.esc(sq.name) + ' · 第' + (q.step + 1) + ' / ' + sq.chapters.length + ' 章）</p>' +
       '<h4 style="margin:10px 0 6px;letter-spacing:.08em">' + U.esc(ch.title) + '</h4><p style="font-size:14px;line-height:2">' + U.esc(ch.text) + '</p>' +
-      '<div id="sqChoices" style="display:grid;gap:8px;margin-top:12px"></div><p class="hint" style="margin-top:10px">支线是幻境，不记入正史。每次关键选择都可留下纪念卡。</p>';
+      '<div id="sqChoices" style="display:grid;gap:8px;margin-top:12px"></div><p class="hint" style="margin-top:10px">' +
+      (sqIsFantasy(sq) ? '此段为文学幻境，不写入正史；' : '此段为「' + U.esc(sq.mode || '风土轶事') + '」；') +
+      '每次关键选择都可留下纪念卡。</p>';
     var api = U.modal({ title: '支线 · ' + sq.name, body: body, actions: [{ text: '先离开', kind: 'ghost' }] }), box = body.querySelector('#sqChoices');
     (ch.choices || []).forEach(function (c, i) {
       var b = U.el('button', 'choice', '<span class="c-idx">' + (i + 1) + '</span><span class="c-text">' + U.esc(c.text) + '</span>'); b.type = 'button';
@@ -540,26 +696,19 @@
   };
 
   /* ── 结局展示 ── */
-  var ENDING_PRIORITY = {
-    E01: ['hezhizhang', 'wangwei', 'gaoshi', 'gongsun', 'liguinian'],
-    E02: ['menghaoran', 'zongshi', 'hezhizhang', 'wangchangling'],
-    E03: ['yanwu', 'liguinian', 'gaoshi', 'laohuagong'],
-    E04: ['gaoshi', 'wangchangling', 'menghaoran', 'censhen'],
-    E05: ['xiaoling', 'laohuagong', 'wudaoz', 'jinghuan', 'lindaiyu'],
-    E06: ['songjiang', 'sunwukong', 'wuya', 'fengqi', 'xiaoling']
-  };
+  /* 结局同游优先人物由 manifest.endingCompanions 声明，引擎不内置任何篇目专属 id */
+  function endingPriority(eid) {
+    var map = (Data.campaign && Data.campaign.endingCompanions) || {};
+    return map[eid] || [];
+  }
   function endingCompanions(e, rate) {
     var st = State.get();
     var limit = rate >= 90 ? 5 : rate >= 75 ? 4 : rate >= 55 ? 3 : rate >= 35 ? 2 : rate >= 15 ? 1 : 0;
     if (!limit) return [];
     var available = st.people.filter(function (id) { return Data.protagonists().indexOf(id) < 0 && Data.portraits[id]; });
-    if (st.items.indexOf('小雪球随行') >= 0 && available.indexOf('xiaoxueqiu') < 0) available.push('xiaoxueqiu');
-    if (st.items.indexOf('汤圆随行') >= 0 && available.indexOf('tangyuan') < 0) available.push('tangyuan');
-    if (st.sidequests.luoxiao && st.sidequests.luoxiao.done && available.indexOf('luoxiaohei') < 0) available.push('luoxiaohei');
-    var animals = ['xiaoxueqiu', 'luoxiaohei', 'tangyuan'].filter(function (id) { return available.indexOf(id) >= 0; });
-    var preferred = (ENDING_PRIORITY[e.id] || []).filter(function (id) { return available.indexOf(id) >= 0 && animals.indexOf(id) < 0; });
-    var others = available.filter(function (id) { return animals.indexOf(id) < 0 && preferred.indexOf(id) < 0; });
-    return animals.concat(preferred, others).filter(function (id, i, all) { return all.indexOf(id) === i; }).slice(0, limit);
+    var preferred = endingPriority(e.id).filter(function (id) { return available.indexOf(id) >= 0; });
+    var others = available.filter(function (id) { return preferred.indexOf(id) < 0; });
+    return preferred.concat(others).filter(function (id, i, all) { return all.indexOf(id) === i; }).slice(0, limit);
   }
   function endingCameos(companions) {
     return companions.map(function (id) {
@@ -576,9 +725,9 @@
     var tiers = (global.Book && global.Book.statTiers) ? global.Book.statTiers(st.stats) : {};
     var rate = Math.round(State.collectRate() * 100);
     var companions = endingCompanions(e, rate);
-    var cg = e.cg ? '<figure class="ending-cg"><div class="ending-cg-frame"><img class="ending-cg-image" src="' + U.esc(e.cg) + '" alt="' + U.esc(e.name + ' · 李杜结局主画面') + '">' +
+    var cg = e.cg ? '<figure class="ending-cg"><div class="ending-cg-frame"><img class="ending-cg-image" src="' + U.esc(e.cg) + '" alt="' + U.esc(e.name + ' · 结局主画面') + '">' +
       (companions.length ? '<div class="ending-cg-cameos" aria-label="同游入镜角色">' + endingCameos(companions) + '</div>' : '') + '</div>' +
-      '<figcaption>' + (companions.length ? '同游入镜 · ' + U.esc(companions.map(function (id) { return Data.portraits[id].name; }).join('、')) + '　收集率越高，最多可有五位故人与灵宠同框。' : '结局主画面 · 继续收集故人与灵宠，即可邀他们同游入镜。') + '</figcaption></figure>' : '';
+      '<figcaption>' + (companions.length ? '同游入镜 · ' + U.esc(companions.map(function (id) { return Data.portraits[id].name; }).join('、')) + '　收集率越高，越多故人与你同框。' : '结局主画面 · 继续收集故人行迹，即可邀他们同游入镜。') + '</figcaption></figure>' : '';
     ov.innerHTML = '<div class="ending-inner"><div class="ending-card">' +
       '<div class="ending-seal">终</div>' +
       '<h2 class="ending-name">' + U.esc(e.name) + '</h2>' +
@@ -587,8 +736,8 @@
       '<div class="ending-poem">' + U.esc(e.lastPoem || '') + '</div>' +
       '<div class="ending-stats">' +
       '<span>诗名 · ' + U.esc(tiers.shiming || '') + '</span><span>财力 · ' + U.esc(tiers.qian || '') + '</span>' +
-      '<span>体魄 · ' + U.esc(tiers.ti || '') + '</span><span>收集 ' + rate + '%</span>' +
-      '<span>诗章 ' + st.poems.length + '</span><span>支线 ' + Object.keys(st.sidequests).filter(function (k) { return st.sidequests[k].done; }).length + '/' + Data.sidequests.length + '</span>' +
+      '<span>体魄 · ' + U.esc(tiers.ti || '') + '</span><span>诗文收集 ' + rate + '%</span>' +
+      '<span>诗章 ' + st.poems.length + '</span><span>食货 ' + (st.foods || []).length + '</span><span>支线 ' + Object.keys(st.sidequests).filter(function (k) { return st.sidequests[k].done; }).length + '/' + Data.sidequests.length + '</span>' +
       '</div>' +
       (newly ? '<p class="hint" style="margin-top:14px">结局已收入图鉴。</p>' : '') +
       '<div class="ending-foot">' +
