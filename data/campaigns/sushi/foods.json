@@ -4,14 +4,30 @@
     {
       "id": "meishan_jiashi",
       "name": "眉山家食：米粥与园蔬",
-      "category": ["home", "staple", "veg"],
+      "category": [
+        "home",
+        "staple",
+        "veg"
+      ],
       "era": "北宋·嘉祐以前",
       "date": "约景祐至嘉祐初",
       "season": "四时",
       "place": "meishan",
-      "people": ["sushi", "suzhe", "suxun"],
-      "diners": ["sushi", "suzhe"],
-      "ingredients": ["稻米", "蔓菁一类园蔬", "盐", "酱"],
+      "people": [
+        "sushi",
+        "suzhe",
+        "suxun"
+      ],
+      "diners": [
+        "sushi",
+        "suzhe"
+      ],
+      "ingredients": [
+        "稻米",
+        "蔓菁一类园蔬",
+        "盐",
+        "酱"
+      ],
       "method": "依宋代川西耕读人家常食作克制复原：晨起煮粥，佐以腌菹与当季园蔬；不添珍异，不编造具体菜谱。",
       "taste": "米气厚，菜根淡，咸鲜在后。",
       "occasion": "苏家读书日课与出蜀前行旅之备。",
@@ -24,21 +40,34 @@
       },
       "certainty": "一说",
       "gameReconstruction": true,
-      "unlock": { "chapter": "v1c1" },
-      "reward": { "stats": { "ti": 2 } },
+      "unlock": {
+        "chapter": "v1c1"
+      },
+      "reward": {
+        "stats": {
+          "ti": 2
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "可确认的是苏轼出身眉山书香之家、父洵课子；具体每日粥菜单无文献可征，故标复原，不写市价与克数。"
+      "note": "可确认的是苏轼出身眉山书香之家、父洵课子；具体每日粥菜单无文献可征，故标复原，不写市价与克数。",
+      "image": "assets/campaigns/sushi/foods/meishan_jiashi.jpg"
     },
     {
       "id": "jiayou_qionglin_yan",
       "name": "嘉祐二年琼林宴（新进士赐宴背景）",
-      "category": ["banquet"],
+      "category": [
+        "banquet"
+      ],
       "era": "北宋·嘉祐二年",
       "date": "1057年",
       "season": "春",
       "place": "bianjing",
-      "people": ["sushi", "suzhe", "ouyangxiu"],
+      "people": [
+        "sushi",
+        "suzhe",
+        "ouyangxiu"
+      ],
       "diners": [],
       "ingredients": [],
       "method": "琼林宴为朝廷赐新科进士的宴会，苏轼、苏辙兄弟同榜及第，例当与宴；宴上具体菜品、座位与同桌人物名单无可靠记载，一概留空，不安排欧阳修与苏轼同桌食某菜。",
@@ -53,23 +82,38 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v1c2" },
-      "reward": { "stats": { "shiming": 2 } },
+      "unlock": {
+        "chapter": "v1c2"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 2
+        }
+      },
       "relatedPoem": "xingShangZhiLun",
       "relatedQuest": "",
-      "note": "确证的是科举与赐宴制度及苏轼及第；不可把后世戏曲里的琼林宴菜单、师生同桌细节当作史实。"
+      "note": "确证的是科举与赐宴制度及苏轼及第；不可把后世戏曲里的琼林宴菜单、师生同桌细节当作史实。",
+      "image": "assets/campaigns/sushi/foods/jiayou_qionglin_yan.jpg"
     },
     {
       "id": "bianjing_guozi_yeshi",
       "name": "汴京果子与州桥夜市",
-      "category": ["snack", "folk"],
+      "category": [
+        "snack",
+        "folk"
+      ],
       "era": "北宋后期（追忆材料）",
       "date": "崇宁至宣和间汴京风物，南宋初追记",
       "season": "四时",
       "place": "bianjing",
       "people": [],
       "diners": [],
-      "ingredients": ["糖", "蜜煎果子", "冰雪冷饮", "市肆熟食"],
+      "ingredients": [
+        "糖",
+        "蜜煎果子",
+        "冰雪冷饮",
+        "市肆熟食"
+      ],
       "method": "据《东京梦华录》所记州桥夜市与都人食俗录名，只作北宋末年东京城市饮食的背景层；不据此证明苏轼样样尝过，也不编造他在某店消费。",
       "taste": "甜、咸、凉、热并陈，夜气中食物气味交杂。",
       "occasion": "汴京城市夜市与果子行铺。",
@@ -82,23 +126,40 @@
       },
       "certainty": "宋人笔记",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v1c2" },
-      "reward": { "stats": { "shiming": 1 } },
+      "unlock": {
+        "chapter": "v1c2"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 1
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "孟元老自序记崇宁以来汴京风物，书成于南宋绍兴十七年（1147），属北宋后期东京的追忆材料，晚于苏轼登第的嘉祐年间；只能呈现城市食风，不能系为苏轼个人食谱。"
+      "note": "孟元老自序记崇宁以来汴京风物，书成于南宋绍兴十七年（1147），属北宋后期东京的追忆材料，晚于苏轼登第的嘉祐年间；只能呈现城市食风，不能系为苏轼个人食谱。",
+      "image": "assets/campaigns/sushi/foods/bianjing_guozi_yeshi.jpg"
     },
     {
       "id": "mizhou_xinhuo_xincha",
       "name": "密州新火新茶",
-      "category": ["tea", "literati"],
+      "category": [
+        "tea",
+        "literati"
+      ],
       "era": "北宋·熙宁九年",
       "date": "1076年春（寒食后）",
       "season": "春",
       "place": "mizhou",
-      "people": ["sushi"],
-      "diners": ["sushi"],
-      "ingredients": ["新火（寒食后新取之火）", "当年新茶"],
+      "people": [
+        "sushi"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "新火（寒食后新取之火）",
+        "当年新茶"
+      ],
       "method": "依词境：寒食节后，酒醒嗟叹，对故人故国之思未消，仍以新火烹新茶自我宽解。不杜撰茶号、泉名与茶具品牌。",
       "taste": "新茶清苦，新火初温，诗酒趁年。",
       "occasion": "知密州、超然台成后的春日。",
@@ -111,23 +172,40 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v2c2" },
-      "reward": { "stats": { "shiming": 2 } },
+      "unlock": {
+        "chapter": "v2c2"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 2
+        }
+      },
       "relatedPoem": "wangjiangnanChao",
       "relatedQuest": "sq_mizhou_xincha",
-      "note": "确证的是词中『新火试新茶』的情境；宋代点茶的具体操作、茶品名称词中未言，不作添补。"
+      "note": "确证的是词中『新火试新茶』的情境；宋代点茶的具体操作、茶品名称词中未言，不作添补。",
+      "image": "assets/campaigns/sushi/foods/mizhou_xinhuo_xincha.jpg"
     },
     {
       "id": "mizhou_zhongqiu_jiu",
       "name": "密州中秋酒",
-      "category": ["wine", "literati"],
+      "category": [
+        "wine",
+        "literati"
+      ],
       "era": "北宋·熙宁九年",
       "date": "1076年中秋（丙辰）",
       "season": "秋",
       "place": "mizhou",
-      "people": ["sushi", "suzhe"],
-      "diners": ["sushi"],
-      "ingredients": ["酒（名目无考）"],
+      "people": [
+        "sushi",
+        "suzhe"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "酒（名目无考）"
+      ],
       "method": "词序自记欢饮达旦、大醉；只录中秋对月饮酒、思念苏辙的场景，不补酒名，不替作者安排未具名的共饮者。",
       "taste": "酒尽而月不落，醉中问天上今夕何年。",
       "occasion": "密州中秋通宵欢饮。",
@@ -140,23 +218,40 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v2c2" },
-      "reward": { "stats": { "shiming": 2 } },
+      "unlock": {
+        "chapter": "v2c2"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 2
+        }
+      },
       "relatedPoem": "shuidiaoGeTou",
       "relatedQuest": "",
-      "note": "『欢饮达旦，大醉』可证饮酒；酒的品类、同饮之人序中未具名，不得自行补上。"
+      "note": "『欢饮达旦，大醉』可证饮酒；酒的品类、同饮之人序中未具名，不得自行补上。",
+      "image": "assets/campaigns/sushi/foods/mizhou_zhongqiu_jiu.jpg"
     },
     {
       "id": "xuzhou_huanggua_wencha",
       "name": "徐州乡野黄瓜与敲门问茶",
-      "category": ["veg", "tea", "folk"],
+      "category": [
+        "veg",
+        "tea",
+        "folk"
+      ],
       "era": "北宋·元丰元年",
       "date": "1078年初夏",
       "season": "初夏",
       "place": "xuzhou",
-      "people": ["sushi"],
+      "people": [
+        "sushi"
+      ],
       "diners": [],
-      "ingredients": ["黄瓜", "枣花（物象）", "茶（仅『思茶』『试问』，未明言饮到）"],
+      "ingredients": [
+        "黄瓜",
+        "枣花（物象）",
+        "茶（仅『思茶』『试问』，未明言饮到）"
+      ],
       "method": "据徐州石潭谢雨道中组词录村野风物：枣花落衣、缫车声响、牛衣古柳卖黄瓜；日高人渴，敲门试问野人家。『试问』不等于已饮，故本条只录风土与一念之渴，不记『已尝』。",
       "taste": "黄瓜生鲜之气，困路中对一盏茶的想望。",
       "occasion": "徐州知州任上赴石潭谢雨，巡行乡村。",
@@ -169,23 +264,43 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v2c3" },
-      "reward": { "stats": { "ti": 1, "shiming": 1 } },
+      "unlock": {
+        "chapter": "v2c3"
+      },
+      "reward": {
+        "stats": {
+          "ti": 1,
+          "shiming": 1
+        }
+      },
       "relatedPoem": "huanxishaZaohua",
       "relatedQuest": "sq_xuzhou_shoushui",
-      "note": "原词只到『敲门试问』，是否受茶、饮何茶均无下文；本作严格停在『已录』，不自动标记『已尝』。"
+      "note": "原词只到『敲门试问』，是否受茶、饮何茶均无下文；本作严格停在『已录』，不自动标记『已尝』。",
+      "image": "assets/campaigns/sushi/foods/xuzhou_huanggua_wencha.jpg"
     },
     {
       "id": "huangzhou_caigeng",
       "name": "黄州菜羹（蔓菁芦菔苦荠）",
-      "category": ["staple", "veg", "home"],
+      "category": [
+        "staple",
+        "veg",
+        "home"
+      ],
       "era": "北宋·元丰年间",
       "date": "1080—1084年谪黄时期",
       "season": "四时",
       "place": "huangzhou",
-      "people": ["sushi"],
-      "diners": ["sushi"],
-      "ingredients": ["蔓菁", "芦菔（萝卜）", "苦荠"],
+      "people": [
+        "sushi"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "蔓菁",
+        "芦菔（萝卜）",
+        "苦荠"
+      ],
       "method": "依《菜羹赋》叙：贫不能致水陆之味，煮蔓菁、芦菔、苦荠而食；其法不用醯酱，而有自然之味。不擅自加肉、加珍料，不改作现代配方。",
       "taste": "菜根清苦，回甘在本味，不假醯酱。",
       "occasion": "黄州谪居、生计窘迫时的家常羹。",
@@ -198,23 +313,41 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v3c1" },
-      "reward": { "stats": { "ti": 2 } },
+      "unlock": {
+        "chapter": "v3c1"
+      },
+      "reward": {
+        "stats": {
+          "ti": 2
+        }
+      },
       "relatedPoem": "caigengFu",
       "relatedQuest": "sq_huangzhou_genggong",
-      "note": "确证的是三种菜蔬与『不用醯酱』的煮法；赋为文学书写，具体配比与今日某地『东坡羹』做法不可直接划等号。"
+      "note": "确证的是三种菜蔬与『不用醯酱』的煮法；赋为文学书写，具体配比与今日某地『东坡羹』做法不可直接划等号。",
+      "image": "assets/campaigns/sushi/foods/huangzhou_caigeng.jpg"
     },
     {
       "id": "huangzhou_zhurou_song",
       "name": "黄州猪肉与《猪肉颂》",
-      "category": ["meat", "home"],
+      "category": [
+        "meat",
+        "home"
+      ],
       "era": "北宋·元丰年间（传）",
       "date": "传谪黄时期",
       "season": "四时",
       "place": "huangzhou",
-      "people": ["sushi"],
-      "diners": ["sushi"],
-      "ingredients": ["黄州猪肉", "水", "柴薪（罨烟慢煨）"],
+      "people": [
+        "sushi"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "黄州猪肉",
+        "水",
+        "柴薪（罨烟慢煨）"
+      ],
       "method": "依颂文：净洗锅，少著水，柴头罨烟焰不起，待其自熟莫催，火候足时自美。此为传为苏轼所作的煮肉颂，不是今日『东坡肉』的定型菜谱。",
       "taste": "贱价猪肉慢火煨至酥烂，饱食自家。",
       "occasion": "黄州猪肉价贱、贫者不解煮的日常。",
@@ -227,23 +360,44 @@
       },
       "certainty": "争议",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v3c1" },
-      "reward": { "stats": { "ti": 2 } },
+      "unlock": {
+        "chapter": "v3c1"
+      },
+      "reward": {
+        "stats": {
+          "ti": 2
+        }
+      },
       "relatedPoem": "zhuroSong",
       "relatedQuest": "",
-      "note": "一、《猪肉颂》是否苏轼谪黄时亲笔、创作具体情境，学界与版本上有异说，故标『争议/传为苏轼作』；二、它不能证明今日杭州东坡肉、黄州东坡肉的完整做法与菜名在北宋已经成立，后者属后世层累（见『后世回响』条）。"
+      "note": "一、《猪肉颂》是否苏轼谪黄时亲笔、创作具体情境，学界与版本上有异说，故标『争议/传为苏轼作』；二、它不能证明今日杭州东坡肉、黄州东坡肉的完整做法与菜名在北宋已经成立，后者属后世层累（见『后世回响』条）。",
+      "image": "assets/campaigns/sushi/foods/huangzhou_zhurou_song.jpg"
     },
     {
       "id": "sizhou_chunpan",
       "name": "泗州午盏与春盘",
-      "category": ["tea", "veg", "seasonal"],
+      "category": [
+        "tea",
+        "veg",
+        "seasonal"
+      ],
       "era": "北宋·元丰七年",
       "date": "1084年十二月二十四日",
       "season": "立春前后",
       "place": "sizhou",
-      "people": ["sushi", "liuchianshu"],
-      "diners": ["sushi", "liuchianshu"],
-      "ingredients": ["午盏清茶（茶名无考）", "蓼茸", "蒿笋"],
+      "people": [
+        "sushi",
+        "liuchianshu"
+      ],
+      "diners": [
+        "sushi",
+        "liuchianshu"
+      ],
+      "ingredients": [
+        "午盏清茶（茶名无考）",
+        "蓼茸",
+        "蒿笋"
+      ],
       "method": "据与刘倩叔游南山所作词：盏中雪沫乳花，盘中蓼茸蒿笋，清欢有味。只还原词中可见的茶与春蔬意象，不扩写现代名菜配方与精确配比。",
       "taste": "茶香乳花轻，春蔬蓼蒿辛嫩，清欢淡出。",
       "occasion": "自黄州量移途中，与泗州友人刘倩叔游南山。",
@@ -256,23 +410,40 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v3c3" },
-      "reward": { "stats": { "shiming": 2 } },
+      "unlock": {
+        "chapter": "v3c3"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 2
+        }
+      },
       "relatedPoem": "huanxishaChunpan",
       "relatedQuest": "",
-      "note": "确证的是词中午盏、春盘与『清欢』体验；蓼、蒿、笋的具体品种与烹饪细节、午盏为何茶，词未详，不作现代菜谱式补全。"
+      "note": "确证的是词中午盏、春盘与『清欢』体验；蓼、蒿、笋的具体品种与烹饪细节、午盏为何茶，词未详，不作现代菜谱式补全。",
+      "image": "assets/campaigns/sushi/foods/sizhou_chunpan.jpg"
     },
     {
       "id": "huichong_jiangchun",
       "name": "蒌蒿、芦芽与河豚（题画中的春江风物）",
-      "category": ["aquatic", "veg"],
+      "category": [
+        "aquatic",
+        "veg"
+      ],
       "era": "北宋·元丰八年前后",
       "date": "约1085年",
       "season": "春",
       "place": "bianjing",
-      "people": ["sushi", "huichong"],
+      "people": [
+        "sushi",
+        "huichong"
+      ],
       "diners": [],
-      "ingredients": ["蒌蒿", "芦芽", "河豚（皆画中与诗中时令物象）"],
+      "ingredients": [
+        "蒌蒿",
+        "芦芽",
+        "河豚（皆画中与诗中时令物象）"
+      ],
       "method": "这是苏轼为题惠崇《春江晚景》画所作诗中的春江风物，属观画与诗性想象；不能据此记为苏轼亲食河豚，亦不演绎『拼死吃河豚』的情节。",
       "taste": "",
       "occasion": "题画。",
@@ -285,23 +456,39 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v3c4" },
-      "reward": { "stats": { "shiming": 1 } },
+      "unlock": {
+        "chapter": "v3c4"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 1
+        }
+      },
       "relatedPoem": "huichongChunjiang",
       "relatedQuest": "",
-      "note": "确证的是题画诗文本；『河豚欲上』是画境与节令联想，不是苏轼食河豚的证据，本条只录风物，不记『已尝』。惠崇为北宋僧人画家，非饮食人物。"
+      "note": "确证的是题画诗文本；『河豚欲上』是画境与节令联想，不是苏轼食河豚的证据，本条只录风物，不记『已尝』。惠崇为北宋僧人画家，非饮食人物。",
+      "image": "assets/campaigns/sushi/foods/huichong_jiangchun.jpg"
     },
     {
       "id": "zeng_chengjv",
       "name": "橙橘（赠刘景文诗中的秋冬物产）",
-      "category": ["fruit", "seasonal"],
+      "category": [
+        "fruit",
+        "seasonal"
+      ],
       "era": "北宋·元祐五年",
       "date": "1090年",
       "season": "秋冬",
       "place": "hangzhou",
-      "people": ["sushi", "liujingwen"],
+      "people": [
+        "sushi",
+        "liujingwen"
+      ],
       "diners": [],
-      "ingredients": ["橙", "橘"],
+      "ingredients": [
+        "橙",
+        "橘"
+      ],
       "method": "据《赠刘景文》『最是橙黄橘绿时』录浙西秋冬物产；此为寄赠劝勉诗中的物象，不自动记为苏轼当场采摘品尝。",
       "taste": "橙黄橘绿，经霜之后生意未尽。",
       "occasion": "知杭州时赠友人刘季孙（景文）。",
@@ -314,23 +501,38 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v3c4" },
-      "reward": { "stats": { "shiming": 1 } },
+      "unlock": {
+        "chapter": "v3c4"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 1
+        }
+      },
       "relatedPoem": "zengLiuJingwen",
       "relatedQuest": "",
-      "note": "刘景文即刘季孙，时为两浙兵马都监；橙橘是诗中兴象与地方物产，不等同食单。"
+      "note": "刘景文即刘季孙，时为两浙兵马都监；橙橘是诗中兴象与地方物产，不等同食单。",
+      "image": "assets/campaigns/sushi/foods/zeng_chengjv.jpg"
     },
     {
       "id": "huizhou_lizhi",
       "name": "惠州荔枝",
-      "category": ["fruit"],
+      "category": [
+        "fruit"
+      ],
       "era": "北宋·绍圣三年",
       "date": "1096年",
       "season": "夏",
       "place": "huizhou",
-      "people": ["sushi"],
-      "diners": ["sushi"],
-      "ingredients": ["荔枝"],
+      "people": [
+        "sushi"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "荔枝"
+      ],
       "method": "据《食荔枝》诗录岭南荔枝时节与谪居心境；『日啖荔枝三百颗』是诗人夸张之语，绝不做成每日三百颗的数值机制，也不考实具体品种。",
       "taste": "果肉莹白，甘汁消暑，岭南夏天的安慰。",
       "occasion": "再贬惠州，寓居期间。",
@@ -343,23 +545,41 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v4c2" },
-      "reward": { "stats": { "ti": 1, "shiming": 2 } },
+      "unlock": {
+        "chapter": "v4c2"
+      },
+      "reward": {
+        "stats": {
+          "ti": 1,
+          "shiming": 2
+        }
+      },
       "relatedPoem": "shilizhi",
       "relatedQuest": "sq_huizhou_lizhi",
-      "note": "荔枝为苏轼在惠州实际接触并吟咏之物可无疑；『三百颗』为夸张笔法，不可作食量、物价或养生功效的纪实，亦不宣传药效。"
+      "note": "荔枝为苏轼在惠州实际接触并吟咏之物可无疑；『三百颗』为夸张笔法，不可作食量、物价或养生功效的纪实，亦不宣传药效。",
+      "image": "assets/campaigns/sushi/foods/huizhou_lizhi.jpg"
     },
     {
       "id": "danzhou_jiancha",
       "name": "儋州汲江煎茶",
-      "category": ["tea"],
+      "category": [
+        "tea"
+      ],
       "era": "北宋·元符年间",
       "date": "1098—1100年谪儋时期",
       "season": "月夜",
       "place": "danzhou",
-      "people": ["sushi"],
-      "diners": ["sushi"],
-      "ingredients": ["江水（活⽔）", "茶", "活火"],
+      "people": [
+        "sushi"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "江水（活⽔）",
+        "茶",
+        "活火"
+      ],
       "method": "依《汲江煎茶》：亲自临钓石取深处清江，大瓢贮月、小杓分江，活火烹煎，听松风泻汤与荒城更声。保留取水、活火、煎茶的完整诗境，不改写成现代泡茶步骤。",
       "taste": "茶脚雪乳轻翻，江月入瓮，枯肠三碗。",
       "occasion": "儋州贬所月夜独自煎茶。",
@@ -372,23 +592,41 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v4c3" },
-      "reward": { "stats": { "ti": 1, "shiming": 2 } },
+      "unlock": {
+        "chapter": "v4c3"
+      },
+      "reward": {
+        "stats": {
+          "ti": 1,
+          "shiming": 2
+        }
+      },
       "relatedPoem": "jijiangJiancha",
       "relatedQuest": "",
-      "note": "诗中煎茶法是宋代煎茶/点茶语境下的文学书写；具体茶品、茶具与取水地点不可逐一坐实。"
+      "note": "诗中煎茶法是宋代煎茶/点茶语境下的文学书写；具体茶品、茶具与取水地点不可逐一坐实。",
+      "image": "assets/campaigns/sushi/foods/danzhou_jiancha.jpg"
     },
     {
       "id": "danzhou_shihao",
       "name": "儋州食蚝",
-      "category": ["aquatic"],
+      "category": [
+        "aquatic"
+      ],
       "era": "北宋·元符年间",
       "date": "传元符二年（1099）冬至前后",
       "season": "冬",
       "place": "danzhou",
-      "people": ["sushi", "suguo"],
-      "diners": ["sushi"],
-      "ingredients": ["海蚝（牡蛎）", "酒"],
+      "people": [
+        "sushi",
+        "suguo"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "海蚝（牡蛎）",
+        "酒"
+      ],
       "method": "据传世食蚝文字：海蛮献蚝，剖得数升，肉与浆入水、与酒并煮，食之甚美；并戏嘱苏过勿令北方士大夫知之，恐争求谪海南分此美味。文字归属与版本有异说，按笔记/传世帖文层处理。",
       "taste": "蚝肥浆鲜，与酒同煮，南荒意外之味。",
       "occasion": "儋州贬所，海人献蚝。",
@@ -401,23 +639,40 @@
       },
       "certainty": "争议",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v4c3" },
-      "reward": { "stats": { "ti": 2 } },
+      "unlock": {
+        "chapter": "v4c3"
+      },
+      "reward": {
+        "stats": {
+          "ti": 2
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "一、此条非苏轼严谨自记的诗文，传世文本与篇名有异说，玩笑语（恐朝士争谪海南）不可全作史实；二、苏过在材料中是受嘱的儿子与对话对象，是否与父亲同食蚝肉，文本未明写，故『明确食者』只列苏轼；三、不据此编出现代蚝菜谱系。"
+      "note": "一、此条非苏轼严谨自记的诗文，传世文本与篇名有异说，玩笑语（恐朝士争谪海南）不可全作史实；二、苏过在材料中是受嘱的儿子与对话对象，是否与父亲同食蚝肉，文本未明写，故『明确食者』只列苏轼；三、不据此编出现代蚝菜谱系。",
+      "image": "assets/campaigns/sushi/foods/danzhou_shihao.jpg"
     },
     {
       "id": "danzhou_yusang_geng",
       "name": "儋州玉糁羹（苏过以山芋作羹）",
-      "category": ["staple", "home"],
+      "category": [
+        "staple",
+        "home"
+      ],
       "era": "北宋·元符年间",
       "date": "1098—1100年谪儋时期",
       "season": "四时",
       "place": "danzhou",
-      "people": ["sushi", "suguo"],
-      "diners": ["sushi"],
-      "ingredients": ["山芋（薯蓣一类）"],
+      "people": [
+        "sushi",
+        "suguo"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "山芋（薯蓣一类）"
+      ],
       "method": "苏过巧出新意，以山芋作玉糁羹；苏轼品题，以为色香味皆奇绝，人间决无此味。分清制作者为苏过、品尝与题咏者为苏轼，不把创制权归给苏轼本人。",
       "taste": "香似龙涎而酽白，味如牛乳而全清。",
       "occasion": "儋州贬所，家人供食。",
@@ -430,23 +685,44 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v4c3" },
-      "reward": { "stats": { "ti": 2, "shiming": 1 } },
+      "unlock": {
+        "chapter": "v4c3"
+      },
+      "reward": {
+        "stats": {
+          "ti": 2,
+          "shiming": 1
+        }
+      },
       "relatedPoem": "yusangengShi",
       "relatedQuest": "sq_danzhou_yusang",
-      "note": "诗题已明言『过子忽出新意』，故苏过制羹、苏轼食而赋诗；『玉糁羹』后世做法变迁，不可以今配方倒填北宋。"
+      "note": "诗题已明言『过子忽出新意』，故苏过制羹、苏轼食而赋诗；『玉糁羹』后世做法变迁，不可以今配方倒填北宋。",
+      "image": "assets/campaigns/sushi/foods/danzhou_yusang_geng.jpg"
     },
     {
       "id": "sanbaifan",
       "name": "三白饭（皛饭轶事）",
-      "category": ["literati", "home"],
+      "category": [
+        "literati",
+        "home"
+      ],
       "era": "北宋（轶事相传）",
       "date": "具体年份无考",
       "season": "四时",
       "place": "bianjing",
-      "people": ["sushi", "liuban"],
-      "diners": ["sushi", "liuban"],
-      "ingredients": ["白盐", "白萝卜", "白米饭"],
+      "people": [
+        "sushi",
+        "liuban"
+      ],
+      "diners": [
+        "sushi",
+        "liuban"
+      ],
+      "ingredients": [
+        "白盐",
+        "白萝卜",
+        "白米饭"
+      ],
       "method": "宋人笔记载苏轼与刘攽（贡父）往来的『皛饭』『毳饭』戏谑：所谓三白，不过一撮白盐、一碟白萝卜、一碗白饭。按笔记轶事层呈现，不写成正式宴会或确定某年之事。",
       "taste": "清贫本味，佐以故人笑谑。",
       "occasion": "文人之间以俭食为名的玩笑招待。",
@@ -459,23 +735,40 @@
       },
       "certainty": "宋人笔记",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v1c3" },
-      "reward": { "stats": { "ti": 1 } },
+      "unlock": {
+        "chapter": "v1c3"
+      },
+      "reward": {
+        "stats": {
+          "ti": 1
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "此为南宋人记录的北宋文人轶事，细节（皛饭/毳饭机锋、招待者与时间）各本不一，只能作轶事层；不可当作苏轼食谱或确证的汴京生活记录。"
+      "note": "此为南宋人记录的北宋文人轶事，细节（皛饭/毳饭机锋、招待者与时间）各本不一，只能作轶事层；不可当作苏轼食谱或确证的汴京生活记录。",
+      "image": "assets/campaigns/sushi/foods/sanbaifan.jpg"
     },
     {
       "id": "chuzhou_taishou_yan",
       "name": "滁州太守宴：溪鱼、酿泉酒与山肴野蔌",
-      "category": ["banquet", "folk", "literati"],
+      "category": [
+        "banquet",
+        "folk",
+        "literati"
+      ],
       "era": "北宋·庆历年间",
       "date": "1045—1048年欧阳修知滁州时",
       "season": "四时",
       "place": null,
-      "people": ["ouyangxiu"],
+      "people": [
+        "ouyangxiu"
+      ],
       "diners": [],
-      "ingredients": ["溪鱼", "酿泉酒", "山肴野蔌"],
+      "ingredients": [
+        "溪鱼",
+        "酿泉酒",
+        "山肴野蔌"
+      ],
       "method": "据欧阳修《醉翁亭记》录滁州山野宴饮的食物格局：临溪而渔、酿泉为酒、山肴野蔌杂陈。这是苏轼座主欧阳修的文字背景；苏轼从未出席此次太守宴，本作不把他放进席间。",
       "taste": "溪鱼肥，泉酒洌，野蔌交错，宾欢而太守醉。",
       "occasion": "欧阳修知滁州，与滁人游琅琊山。",
@@ -488,21 +781,33 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v1c2" },
-      "reward": { "stats": { "shiming": 1 } },
+      "unlock": {
+        "chapter": "v1c2"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 1
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "滁州不在苏轼本卷二十一处行迹之内；此条作为嘉祐座主文章与宋代士大夫饮食观的背景附入，明确不是苏轼亲历，diners 留空。"
+      "note": "滁州不在苏轼本卷二十一处行迹之内；此条作为嘉祐座主文章与宋代士大夫饮食观的背景附入，明确不是苏轼亲历，diners 留空。",
+      "image": "assets/campaigns/sushi/foods/chuzhou_taishou_yan.jpg"
     },
     {
       "id": "shanjia_qinggong_fubian",
       "name": "宋代食风附编：《山家清供》",
-      "category": ["appendix", "literati"],
+      "category": [
+        "appendix",
+        "literati"
+      ],
       "era": "南宋",
       "date": "13世纪（林洪生活年代）",
       "season": "四时",
       "place": null,
-      "people": ["linhong"],
+      "people": [
+        "linhong"
+      ],
       "diners": [],
       "ingredients": [],
       "method": "林洪《山家清供》记山林清供、蔬食茶点与文人食事，是宋代饮食文化的重要文献；但其人其书皆晚于苏轼约一二百年，只能作为『宋代食风附编』与未来『林洪篇』的边界说明，不让北宋苏轼提前体验书中菜式。",
@@ -517,23 +822,34 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "type": "appendix" },
+      "unlock": {
+        "type": "appendix"
+      },
       "reward": {},
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "时代边界条目：林洪为南宋中后期人，《山家清供》不得作为苏轼饮食的史料；该条同时是预留篇目『林洪的山家清供』的契约占位，本篇不编写其章节与菜谱内容。"
+      "note": "时代边界条目：林洪为南宋中后期人，《山家清供》不得作为苏轼饮食的史料；该条同时是预留篇目『林洪的山家清供』的契约占位，本篇不编写其章节与菜谱内容。",
+      "image": "assets/campaigns/sushi/foods/shanjia_qinggong_fubian.jpg"
     },
     {
       "id": "dongpo_rou_houshi",
       "name": "东坡肉（后世回响）",
-      "category": ["later", "meat"],
+      "category": [
+        "later",
+        "meat"
+      ],
       "era": "后世（宋元明清层累）",
       "date": "得名与定型年代待考",
       "season": "四时",
       "place": "huangzhou",
-      "people": ["sushi"],
+      "people": [
+        "sushi"
+      ],
       "diners": [],
-      "ingredients": ["猪肉", "酒、酱油/酱料（后世做法）"],
+      "ingredients": [
+        "猪肉",
+        "酒、酱油/酱料（后世做法）"
+      ],
       "method": "后世以东坡为名的烧猪肉菜，在杭州、黄州、徐州等地各有传说与做法，现代菜谱与北宋《猪肉颂》之间存在漫长的层累。本条只作『后世回响』图鉴，不写成苏轼在黄州一次发明并当场得名。",
       "taste": "后世定型口味：酥烂浓香、色泽红亮（属现代菜谱描述）。",
       "occasion": "后世地方饮食与纪念菜。",
@@ -546,23 +862,34 @@
       },
       "certainty": "后世传说",
       "gameReconstruction": false,
-      "unlock": { "chapter": "finale" },
+      "unlock": {
+        "chapter": "finale"
+      },
       "reward": {},
       "relatedPoem": "zhuroSong",
       "relatedQuest": "",
-      "note": "与『黄州猪肉与《猪肉颂》』分立：前者是传世苏轼文本（有争议），本条是后世纪念菜。玩家在终章合卷时可录得此条作为文化回响，不计为苏轼『已尝』的宋代菜品。"
+      "note": "与『黄州猪肉与《猪肉颂》』分立：前者是传世苏轼文本（有争议），本条是后世纪念菜。玩家在终章合卷时可录得此条作为文化回响，不计为苏轼『已尝』的宋代菜品。",
+      "image": "assets/campaigns/sushi/foods/dongpo_rou_houshi.jpg"
     },
     {
       "id": "dongpo_bing_houshi",
       "name": "东坡饼（后世回响）",
-      "category": ["later", "snack"],
+      "category": [
+        "later",
+        "snack"
+      ],
       "era": "后世（明清以来地方传说）",
       "date": "得名年代待考",
       "season": "四时",
       "place": "huangzhou",
-      "people": ["sushi"],
+      "people": [
+        "sushi"
+      ],
       "diners": [],
-      "ingredients": ["麦面", "油、糖等（后世配方）"],
+      "ingredients": [
+        "麦面",
+        "油、糖等（后世配方）"
+      ],
       "method": "黄州等地流传的东坡饼传说，把当地油炸酥饼与苏轼谪黄故事相连；属地方风物与纪念命名，非苏轼自记，也不见于宋代可靠食单。",
       "taste": "后世传说中的酥香甜脆。",
       "occasion": "后世茶点与旅游风物。",
@@ -575,23 +902,36 @@
       },
       "certainty": "后世传说",
       "gameReconstruction": false,
-      "unlock": { "chapter": "finale" },
+      "unlock": {
+        "chapter": "finale"
+      },
       "reward": {},
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "与东坡肉同为纪念性命名，单列以区别于宋代史料；不写成苏轼发明。"
+      "note": "与东坡肉同为纪念性命名，单列以区别于宋代史料；不写成苏轼发明。",
+      "image": "assets/campaigns/sushi/foods/dongpo_bing_houshi.jpg"
     },
     {
       "id": "hangzhou_qinsun",
       "name": "新城道中 · 煮芹烧笋饷春耕",
-      "category": ["veg", "folk", "home"],
+      "category": [
+        "veg",
+        "folk",
+        "home"
+      ],
       "era": "北宋·熙宁六年",
       "date": "1073年春",
       "season": "春",
       "place": "hangzhou",
-      "people": ["sushi"],
+      "people": [
+        "sushi"
+      ],
       "diners": [],
-      "ingredients": ["野芹", "春笋", "田家饭食"],
+      "ingredients": [
+        "野芹",
+        "春笋",
+        "田家饭食"
+      ],
       "method": "苏轼行杭州属县新城道中所见：竹篱茅舍，西崦人家煮芹、烧笋，给春耕的农人送饭。只录诗中所见的农家春馔，不杜撰具体菜序与调料。",
       "taste": "芹香笋嫩，柴火饭气，带着春耕泥土味。",
       "occasion": "通判杭州，行属县新城道中。",
@@ -604,23 +944,40 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v2c1" },
-      "reward": { "stats": { "ti": 1 } },
+      "unlock": {
+        "chapter": "v2c1"
+      },
+      "reward": {
+        "stats": {
+          "ti": 1
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "确证的是诗中农家『煮芹烧笋』饷春耕的场景；苏轼是否亲口食用，诗未明言，故 diners 留空，不强行记为已尝。"
+      "note": "确证的是诗中农家『煮芹烧笋』饷春耕的场景；苏轼是否亲口食用，诗未明言，故 diners 留空，不强行记为已尝。",
+      "image": "assets/campaigns/sushi/foods/hangzhou_qinsun.jpg"
     },
     {
       "id": "wutai_songyu",
       "name": "乌台狱中 · 送饭与鱼谶",
-      "category": ["home"],
+      "category": [
+        "home"
+      ],
       "era": "北宋·元丰二年",
       "date": "1079年",
       "season": "秋冬",
       "place": "bianjing",
-      "people": ["sushi", "sumai"],
-      "diners": ["sushi"],
-      "ingredients": ["狱中日常饭食", "鱼（传说中的暗号食物）"],
+      "people": [
+        "sushi",
+        "sumai"
+      ],
+      "diners": [
+        "sushi"
+      ],
+      "ingredients": [
+        "狱中日常饭食",
+        "鱼（传说中的暗号食物）"
+      ],
       "method": "宋人笔记载苏轼系御史台狱时，与长子苏迈约定送饭只送菜肉，若闻凶讯则送鱼。苏迈外出托亲送饭，亲戚偶然送鱼，苏轼见而大惊，以为将死，遂作绝命诗。此事属笔记传闻层，狱中饭食细节不可详考。",
       "taste": "狱中饭食粗粝，鱼至而心惊。",
       "occasion": "乌台诗案系狱。",
@@ -633,23 +990,42 @@
       },
       "certainty": "宋人笔记",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v2c4" },
-      "reward": { "stats": { "ti": 1 } },
+      "unlock": {
+        "chapter": "v2c4"
+      },
+      "reward": {
+        "stats": {
+          "ti": 1
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "乌台诗案与苏轼下狱为史实；『送鱼误传凶信』的戏剧性细节属宋人笔记，不能写成确证。本章对审讯与羁押作克制处理，不游戏化酷刑。"
+      "note": "乌台诗案与苏轼下狱为史实；『送鱼误传凶信』的戏剧性细节属宋人笔记，不能写成确证。本章对审讯与羁押作克制处理，不游戏化酷刑。",
+      "image": "assets/campaigns/sushi/foods/wutai_songyu.jpg"
     },
     {
       "id": "yangzhou_tuwu",
       "name": "扬州土物 · 鲜鲫、紫蟹与莼姜",
-      "category": ["aquatic", "veg", "folk"],
+      "category": [
+        "aquatic",
+        "veg",
+        "folk"
+      ],
       "era": "北宋·元祐七年",
       "date": "1092年",
       "season": "春",
       "place": "yangzhou",
-      "people": ["sushi", "qinguan"],
+      "people": [
+        "sushi",
+        "qinguan"
+      ],
       "diners": [],
-      "ingredients": ["鲜鲫鱼", "团脐紫蟹", "莼菜", "姜芽"],
+      "ingredients": [
+        "鲜鲫鱼",
+        "团脐紫蟹",
+        "莼菜",
+        "姜芽"
+      ],
       "method": "苏轼知扬州时以当地土物寄友人秦观（少游），诗中记录鲜鲫经年秘于醯醢、紫蟹脂满、春莼如酥、姜芽胜肉。属寄赠诗中的方物书写，不编市场价格与具体筵席。",
       "taste": "鲫鲜蟹腴，莼滑姜辛，水土之味寄于远方。",
       "occasion": "知扬州，以土物寄秦观。",
@@ -662,11 +1038,18 @@
       },
       "certainty": "确证",
       "gameReconstruction": false,
-      "unlock": { "chapter": "v4c1" },
-      "reward": { "stats": { "shiming": 1 } },
+      "unlock": {
+        "chapter": "v4c1"
+      },
+      "reward": {
+        "stats": {
+          "shiming": 1
+        }
+      },
       "relatedPoem": "",
       "relatedQuest": "",
-      "note": "诗可证扬州土物与寄赠之事；『秘醯醢』等加工细节为文学书写，苏轼与秦观是否同食、何时品尝不可考，故 diners 留空。秦观（少游）为苏门四学士之一。"
+      "note": "诗可证扬州土物与寄赠之事；『秘醯醢』等加工细节为文学书写，苏轼与秦观是否同食、何时品尝不可考，故 diners 留空。秦观（少游）为苏门四学士之一。",
+      "image": "assets/campaigns/sushi/foods/yangzhou_tuwu.jpg"
     }
   ]
 }

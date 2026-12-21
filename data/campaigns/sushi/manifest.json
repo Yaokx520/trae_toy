@@ -22,10 +22,10 @@
   "mapTitle": "苏东坡的美食地图",
   "mapTip": "点朱印听守卷人讲山川、人物与食货；印色淡者为未至，实者为已行。可切换食单图层，按地点查看食货条目。",
   "map": {
-    "src": "assets/map/sushi-map.svg",
-    "width": 1600,
-    "height": 1120,
-    "sourceName": "底图原创重绘；政权大势参考谭其骧《中国历史地图集》第六册与 jiangshan-map（1038）",
+    "src": "assets/map/sushi-map.png",
+    "width": 1157,
+    "height": 704,
+    "sourceName": "底图底图：北宋形势图（公元1038年），参考谭其骧《中国历史地图集》第六册与 jiangshan-map 项目重绘",
     "sourceUrl": "https://github.com/DeanChensj/jiangshan-map",
     "guide": {
       "name": "守图人",
