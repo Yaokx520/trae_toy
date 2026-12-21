@@ -204,6 +204,7 @@
   /* ── 食货志 ── */
   var FOOD_CAT_LABEL = {
     staple: '主食·羹粥', meat: '肉肴', aquatic: '水产', veg: '蔬食', fruit: '水果·时令',
+    seasonal: '时令风物',
     tea: '茶', wine: '酒·饮品', snack: '果子·市肆小食', home: '家食', banquet: '宴席',
     literati: '文人简食', folk: '乡野百姓', later: '后世回响', appendix: '宋代食风附编'
   };
