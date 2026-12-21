@@ -110,8 +110,26 @@
   }
 
   function inline(s) {
-    return U.esc(s)
+    var out = U.esc(s)
       .replace(/\*\*(.+?)\*\*/g, '<span class="em">$1</span>');
+    // 食物引用 [[food:id]] → 可点击弹出
+    out = out.replace(/\[\[food:([a-zA-Z0-9_]+)\]\]/g, function (m, id) {
+      var fd = Data.foods.find(function (f) { return f.id === id; });
+      if (!fd) return '';
+      return '<a class="inline-food" data-food="' + id + '" href="#" title="' + U.esc(fd.name) + '">' + U.esc(fd.name) + '</a>';
+    });
+    return out;
+  }
+
+  /* 绑定食物引用点击 */
+  function bindInlineFoods(root) {
+    if (!root) return;
+    U.$$('.inline-food', root).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (global.Tools && global.Tools.openFood) global.Tools.openFood(a.dataset.food);
+      });
+    });
   }
 
   /* ── 插画 ── */
@@ -245,6 +263,7 @@
     }
     el.story.innerHTML = html;
     el.story.scrollTop = 0;
+    bindInlineFoods(el.story);
 
     el.choices.innerHTML = '';
     var branches = Data.branchesOfPage(pg.id);

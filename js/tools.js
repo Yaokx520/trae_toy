@@ -288,9 +288,13 @@
         return '<div class="mini-card food-card locked" data-food="' + f.id + '">' +
           '<b>待访 · ' + U.esc(pl.hist || pl.name || '') + '</b><span>食货未录</span></div>';
       }
-      return '<div class="mini-card food-card" data-food="' + f.id + '">' +
-        (f.image ? '<span class="food-card-art"><img src="' + U.esc(f.image) + '" alt="" loading="lazy"></span>' : '') +
-        '<b>' + U.esc(f.name) + '</b><span>' + U.esc(pl.hist || '') + ' · <i class="food-state state-' + state + '">' + foodStateLabel(state) + '</i> · ' + U.esc(f.certainty || '') + '</span></div>';
+      var hasImg = !!f.image;
+      return '<div class="mini-card food-card' + (hasImg ? ' has-img' : '') + '" data-food="' + f.id + '"' + (hasImg ? ' style="--food-img:url(\'' + U.esc(f.image) + '\')"' : '') + '>' +
+        '<div class="food-card-overlay"></div>' +
+        '<div class="food-card-text">' +
+        '<b>' + U.esc(f.name) + '</b><span>' + U.esc(pl.hist || '') + ' · <i class="food-state state-' + state + '">' + foodStateLabel(state) + '</i>' +
+        (f.certainty ? ' · ' + U.esc(f.certainty) : '') +
+        '</span></div></div>';
     }
     function render(root) {
       var list = Data.foods.filter(function (f) {

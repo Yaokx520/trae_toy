@@ -1049,17 +1049,59 @@ a { color: var(--cinnabar); }
   max-width: 100%;
 }
 .food-card b { font-family: var(--font-kai); font-size: 15px; }
-.food-card { display: flex; align-items: center; gap: 10px; text-align: left; }
+.food-card { display: block; position: relative; overflow: hidden; text-align: left; }
 .food-card > b, .food-card > span { display: block; }
 .food-card .food-state { font-style: normal; font-weight: 600; }
-.food-card-art {
-  flex-shrink: 0;
-  width: 46px; height: 46px;
-  border-radius: 5px; overflow: hidden;
+
+/* 新布局：图片嵌底框，文字浮图上 */
+.food-card.has-img {
+  background-image: var(--food-img);
+  background-size: cover;
+  background-position: center;
   border: 1px solid var(--rule);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+  border-radius: 8px;
+  min-height: 92px;
+  padding: 0;
+  color: #fff;
 }
-.food-card-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.food-card.has-img.locked { background: linear-gradient(135deg, rgba(60,30,20,.08), rgba(60,30,20,.04)); }
+.food-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.3) 55%, rgba(0,0,0,.05) 100%);
+  pointer-events: none;
+}
+.food-card-text {
+  position: relative; z-index: 2;
+  padding: 36px 10px 8px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+}
+.food-card-text b { display: block; font-size: 14px; font-weight: 700; color: #fff; }
+.food-card-text span { display: block; font-size: 11px; opacity: .88; line-height: 1.4; margin-top: 2px; }
+.food-card:not(.has-img) {
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* 正文食物引用链接 */
+.inline-food {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 0 1px;
+  font-family: var(--font-kai);
+  font-size: .95em;
+  color: var(--cinnabar);
+  background: linear-gradient(180deg, rgba(156,59,48,.08), rgba(156,59,48,0));
+  border: 1px solid rgba(156,59,48,.35);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .15s ease;
+}
+.inline-food:hover {
+  background: rgba(156,59,48,.14);
+  border-color: var(--cinnabar);
+  transform: translateY(-1px);
+}
 
 /* ── 食货志：详情弹窗 ── */
 .food-detail-art {
