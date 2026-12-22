@@ -73,9 +73,10 @@
       "sound": "pluck",
       "flag": "sq_fuzhou_zhoupeng_done",
       "mode": "救灾轶事",
-      "cond": {
+      "gate": {
         "ti": 40
       },
+      "gateText": "开仓放粮是要担性命的，身子骨撑得住，才压得住城外这几万人。",
       "rewards": [
         "抚州粥棚粥碗"
       ],
@@ -155,15 +156,16 @@
       "id": "sq_jiannan_yixiang",
       "name": "剑南遗响",
       "trigger": "shanyin",
-      "triggerText": "老学庵，陆游死后，儿子陆子虞整理父亲的诗稿。",
+      "triggerText": "剑南余响这一章，老学庵的灯还亮着，陆子虞在灯下整理父亲的诗稿。",
       "art": "assets/paintings/r_luyou_shier.jpg",
       "color": "#5b6b7a",
       "sound": "chime",
       "flag": "sq_jiannan_yixiang_done",
       "mode": "身后轶事",
-      "cond": {
+      "gate": {
         "shiming": 30
       },
+      "gateText": "《示儿》是八千卷诗里的最后一笔，诗名到了，才压得住这份身后事。",
       "rewards": [
         "剑南诗稿残页"
       ],

@@ -631,6 +631,16 @@
     if (!sq || !sq.gate) return '';
     return Object.keys(sq.gate).map(function (k) { return STAT_NAME[k] + sq.gate[k]; }).join(' · ');
   }
+  /* 单选项的数值门槛（与支线总门槛一致的三数值口径） */
+  function choiceLack(c) {
+    if (!c || !c.cond) return '';
+    var s = State.get().stats, out = [];
+    Object.keys(c.cond).forEach(function (k) {
+      var need = c.cond[k], have = s[k] || 0;
+      if (typeof need === 'number' && have < need) out.push(STAT_NAME[k] + '还差 ' + (need - have));
+    });
+    return out.join('、');
+  }
   T.openSidequest = function (id) {
     var sq = Data.sidequest(id); if (!sq) return;
     U.closeDrawer(); Data.encounterPeople('sidequest', id);
@@ -640,11 +650,24 @@
       else showSidequestCompletion(sq);
       return;
     }
-    var lack = gateLack(sq);
+    /* 兼容两种字段：data 里写 gate（推荐）或旧字段 cond */
+    var gate = sq.gate || sq.cond;
+    var gateText = sq.gateText || '这一步不是寻常路。';
+    var lack = '';
+    if (gate) {
+      var s = State.get().stats, out = [];
+      Object.keys(gate).forEach(function (k) {
+        var need = gate[k], have = s[k] || 0;
+        if (have < need) out.push(STAT_NAME[k] + '还差 ' + (need - have));
+      });
+      lack = out.join('、');
+    }
     if (lack) {
+      var label = '';
+      if (gate) label = Object.keys(gate).map(function (k) { return STAT_NAME[k] + gate[k]; }).join(' · ');
       U.modal({ title: '火候未到 · ' + sq.name,
-        body: '<p>' + U.esc(sq.gateText || '这一步不是寻常路。') + '</p>' +
-          '<p class="hint">门槛：' + U.esc(gateLabel(sq)) + '</p>' +
+        body: '<p>' + U.esc(gateText) + '</p>' +
+          '<p class="hint">门槛：' + U.esc(label) + '</p>' +
           '<p class="hint">眼下' + U.esc(lack) + '。先去行路、读书、攒些盘缠，再来。</p>',
         actions: [{ text: '再去走走', kind: 'ghost' }] });
       return;
@@ -657,8 +680,17 @@
       '每次关键选择都可留下纪念卡。</p>';
     var api = U.modal({ title: '支线 · ' + sq.name, body: body, actions: [{ text: '先离开', kind: 'ghost' }] }), box = body.querySelector('#sqChoices');
     (ch.choices || []).forEach(function (c, i) {
-      var b = U.el('button', 'choice', '<span class="c-idx">' + (i + 1) + '</span><span class="c-text">' + U.esc(c.text) + '</span>'); b.type = 'button';
+      var cLack = choiceLack(c);
+      var cLabel = '';
+      if (c.cond) cLabel = Object.keys(c.cond).map(function (k) { return STAT_NAME[k] + c.cond[k]; }).join(' · ');
+      var b = U.el('button', 'choice', '<span class="c-idx">' + (i + 1) + '</span><span class="c-text">' + U.esc(c.text) + '</span>' +
+        (cLabel ? '<span class="c-cond">' + U.esc(cLabel) + (cLack ? '（' + U.esc(cLack) + '）' : '') + '</span>' : '')); b.type = 'button';
+      if (cLack) b.classList.add('disabled');
       b.addEventListener('click', function () {
+        if (choiceLack(c)) {
+          U.toast('火候未到：' + choiceLack(c));
+          return;
+        }
         U.$$('button', box).forEach(function (x) { x.disabled = true; });
         State.apply(c.effect); q.step++; q.picks.push(c.text);
         if (q.step >= sq.chapters.length) {
