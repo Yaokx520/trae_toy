@@ -12,6 +12,46 @@
       "next": "#stay"
     },
     {
+      "id": "b_v1c1_duchuang",
+      "chapter": "v1c1",
+      "page": "v1c1p1",
+      "text": "在老梅树下读苏轼《赤壁赋》，读到半夜",
+      "reply": "油灯如豆，窗外梅影横斜。陆游把《东坡七集》翻到卷边起毛，觉得人虽小，事不能小。",
+      "cond": { "notFlags": ["done_v1c1_duchuang"] },
+      "effect": { "shiming": 2, "flags": ["done_v1c1_duchuang"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c1_jishi",
+      "chapter": "v1c1",
+      "page": "v1c1p1",
+      "text": "随父亲在书房听论中原，把汴京沦陷之事记在心里",
+      "reply": "陆宰说到二帝北狩时声音发颤。陆游握着笔，把这些话一字不漏地记在麻纸上。",
+      "cond": { "notFlags": ["done_v1c1_jishi"] },
+      "effect": { "ti": 2, "flags": ["done_v1c1_jishi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c1_shizuo",
+      "chapter": "v1c1",
+      "page": "v1c1p3",
+      "text": "与唐琬在梅树下对诗，红酥手黄縢酒",
+      "reply": "唐琬的诗递过来时，窗外的春水正暖。陆游把这一幕记了一辈子。",
+      "cond": { "notFlags": ["done_v1c1_shizuo"] },
+      "effect": { "shiming": 1, "flags": ["done_v1c1_shizuo"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c1_liyan",
+      "chapter": "v1c1",
+      "page": "v1c1p4",
+      "text": "把「上马击狂胡，下马草军书」写在书房墙上",
+      "reply": "墨迹未干，陆游每天早上看一遍。这个誓言，他守到八十二岁。",
+      "cond": { "notFlags": ["done_v1c1_liyan"] },
+      "effect": { "ti": 2, "shiming": 1, "flags": ["done_v1c1_liyan"] },
+      "next": "#stay"
+    },
+    {
       "id": "b_v1c2_zhuyu",
       "chapter": "v1c2",
       "page": "v1c2p3",
