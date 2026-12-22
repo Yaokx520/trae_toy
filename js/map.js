@@ -6,8 +6,10 @@
 
   var M = {};
   var selected = null;
+  var selectedRegion = null;
   var scale = 1;
   var userZoomed = false;
+  var HAS_REGIONS = false;
 
   function plateCfg() {
     var cfg = (Data.campaign && Data.campaign.map) || {};
@@ -22,6 +24,7 @@
   }
 
   function placeById(id) { return Data.place(id); }
+  function regionById(id) { return Data.region(id); }
   function isVisited(id) { return State.get().places.indexOf(id) >= 0; }
 
   /* 坐标：places[].map 归一化坐标（0—1）优先；manifest.map.pins 像素坐标可覆盖 */
@@ -124,17 +127,28 @@
   }
 
   function renderSide(p) {
+    /* 如果选了路，则优先显示路级侧栏；点路时调用 renderRegionSide */
     var side = U.$('#mapSide');
     if (!p) {
+      /* 未选州郡：若有选中路则显示路，否则显示总览 */
+      if (selectedRegion) { renderRegionSide(selectedRegion); return; }
       var guide = (Data.campaign && Data.campaign.map && Data.campaign.map.guide) || {
         name: '守卷人',
         sub: '展图卷，考地名，记食单。',
-        intro: '「图上朱印，点一个，便讲一处的山川、人物与食货。印色淡的，是还未走到的地方。」'
+        intro: HAS_REGIONS
+          ? '「图上的蓝色方印是北宋的各路，红色朱印是苏子瞻一生走过的州郡。先点击一路，听这一路的山川与食货；再点击州郡，看具体城邑的故事。」'
+          : '「图上朱印，点一个，便讲一处的山川、人物与食货。印色淡的，是还未走到的地方。」'
       };
       side.innerHTML = '<h3>' + U.esc(guide.name) + '</h3>' +
         '<p class="ms-sub">' + U.esc(guide.sub) + '</p>' +
         '<p>' + U.esc(guide.intro) + '</p>' +
         '<p class="hint">已行 ' + State.get().places.length + ' / ' + Data.places.length + ' 处；食货 ' + (State.get().foods || []).length + ' / ' + Data.foods.length + ' 条。</p>' +
+        (HAS_REGIONS ?
+          '<div class="ms-regions">' + Data.regions.map(function (r) {
+            var places = Data.placesOfRegion(r.id);
+            var foods = Data.foodsOfRegion(r.id);
+            return '<button class="btn ghost small" data-region="' + r.id + '">' + U.esc(r.hist) + ' · ' + places.length + ' 州郡 · ' + foods.length + ' 食货</button>';
+          }).join('') + '</div>' : '') +
         '<div class="ms-actions">' +
         (Data.names.length ? '  <button class="btn ghost small" id="sideGame">舆图考校</button>' : '') +
         '  <button class="btn ghost small" id="sideFoods">翻开食货志</button>' +
@@ -143,13 +157,25 @@
       if (g) g.addEventListener('click', function () { global.Games.pick(); });
       var f = U.$('#sideFoods');
       if (f) f.addEventListener('click', function () { global.Tools.foods(); });
+      U.$$('#mapSide [data-region]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          Audio.play('click');
+          selectedRegion = b.dataset.region;
+          selected = null;
+          M.render();
+        });
+      });
       return;
     }
+    /* 已选州郡：先显示路概览，再显示州郡详情按钮 */
+    var region = HAS_REGIONS ? Data.regionOfPlace(p.id) : null;
     var visited = isVisited(p.id);
     var realms = Data.realmsOfPlace(p.id);
     var sqs = Data.sidequestsOfPlace(p.id);
     var foods = Data.foodsOfPlace(p.id);
     side.innerHTML = '' +
+      (region ? '<div class="ms-region-header"><span class="ms-region-tag">属「' + U.esc(region.hist) + '」</span>' +
+        '<button class="btn ghost tiny" data-region="' + region.id + '">看全路 →</button></div>' : '') +
       '<h3>' + U.esc(p.hist) + ' <span style="font-size:13px;color:var(--ink-3)">今 ' + U.esc(p.modern || '') + '</span></h3>' +
       '<p class="ms-sub">' + U.esc(adminText(p)) + '</p>' +
       '<p style="font-family:var(--font-kai)">「' + U.esc(placeIntro(p)) + '」</p>' +
@@ -184,11 +210,69 @@
         else global.Tools.foods(b.dataset.foods);
       });
     });
+    U.$$('#mapSide [data-region]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        Audio.play('click');
+        selectedRegion = b.dataset.region;
+        selected = null;
+        M.render();
+      });
+    });
     U.$$('#mapSide [data-games]').forEach(function (b) {
       b.addEventListener('click', function () { global.Games.pick(); });
     });
     U.$$('#mapSide [data-go]').forEach(function (b) {
       b.addEventListener('click', function () { jumpToPlace(b.dataset.go); });
+    });
+  }
+
+  /* 路级侧栏：显示路概览 + 这一路下的州郡列表 + 食货列表 */
+  function renderRegionSide(regionId) {
+    var r = Data.region(regionId);
+    if (!r) { renderSide(null); return; }
+    var side = U.$('#mapSide');
+    var places = Data.placesOfRegion(regionId);
+    var foods = Data.foodsOfRegion(regionId);
+
+    side.innerHTML = '' +
+      '<div class="ms-region-header"><span class="ms-region-tag active">「' + U.esc(r.hist) + '」</span>' +
+        '<button class="btn ghost tiny" id="regionClear">返回全图</button></div>' +
+      '<h3>' + U.esc(r.hist) + '</h3>' +
+      (r.seat ? '<p class="ms-sub">治所 · ' + U.esc(r.seat) + '</p>' : '') +
+      (r.note ? '<p class="ms-note">' + U.esc(r.note) + '</p>' : '') +
+      (r.intro ? '<p style="font-family:var(--font-kai)">「' + U.esc(r.intro) + '」</p>' : '') +
+      '<h5 style="margin-top:12px">辖下州郡（' + places.length + '）</h5>' +
+      (places.length ? '<div class="ms-place-list">' + places.map(function (p) {
+        var visited = isVisited(p.id);
+        return '<button class="btn ghost tiny' + (visited ? ' done' : '') + '" data-place="' + p.id + '">' +
+          U.esc(p.hist) + (p.modern ? '（今 ' + U.esc(p.modern) + '）' : '') +
+          (visited ? ' ✓' : '') + '</button>';
+      }).join('') + '</div>' : '<p class="hint">（本卷未收录州郡）</p>') +
+      (foods.length ? '<h5 style="margin-top:12px">这一路的食货（' + foods.length + '）</h5>' +
+        '<div class="ms-food-list">' + foods.map(function (f) {
+          return '<button class="btn ghost tiny" data-food="' + f.id + '">' + U.esc(f.name) + '</button>';
+        }).join('') + '</div>' : '');
+
+    /* 绑定返回全图 */
+    U.$('#regionClear', side).addEventListener('click', function () {
+      Audio.play('click');
+      selectedRegion = null;
+      M.render();
+    });
+    /* 绑定州郡点击 */
+    U.$$('#mapSide [data-place]', side).forEach(function (b) {
+      b.addEventListener('click', function () {
+        Audio.play('click');
+        selected = b.dataset.place;
+        M.render();
+      });
+    });
+    /* 绑定食货点击 */
+    U.$$('#mapSide [data-food]', side).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var fid = b.dataset.food;
+        if (global.Tools.openFood) global.Tools.openFood(fid);
+      });
     });
   }
 
@@ -208,10 +292,31 @@
       (realms.length ? ' · 诗境 ' + realms.length + ' 处' : '') +
       (sqs.length ? ' · 支线 ' + sqs.length + ' 条' : '');
     var name = p.short || String(p.hist || '').replace(/[（(].*$/, '').slice(0, 3);
+    /* 选中路后，非该路的州郡 pin 淡化 */
+    var regionFade = '';
+    if (selectedRegion && HAS_REGIONS) {
+      var r = Data.regionOfPlace(p.id);
+      if (!r || r.id !== selectedRegion) regionFade = ' region-fade';
+    }
     return '<button type="button" class="map-dot' + (visited ? '' : ' upcoming') +
-      (selected === p.id ? ' sel' : '') + '" data-place="' + p.id + '" style="' + style + '"' +
+      (selected === p.id ? ' sel' : '') + regionFade + '" data-place="' + p.id + '" style="' + style + '"' +
       ' title="' + U.esc(label) + '" aria-label="' + U.esc(label) + '">' +
       '<span class="map-dot-label">' + name.split('').map(function (c) { return '<i>' + U.esc(c) + '</i>'; }).join('') + '</span>' +
+      '</button>';
+  }
+
+  /* 路 pin：更大的圆形 + 楷体路名标签，叠在州郡 pin 之上 */
+  function regionDotHtml(r) {
+    var cfg = plateCfg();
+    var x = Math.round((r.x || 0) * cfg.w);
+    var y = Math.round((r.y || 0) * cfg.h);
+    var style = 'left:' + ((r.x || 0) * 100).toFixed(3) + '%;top:' + ((r.y || 0) * 100).toFixed(3) + '%';
+    var places = Data.placesOfRegion(r.id);
+    var foods = Data.foodsOfRegion(r.id);
+    var title = r.hist + ' · ' + places.length + ' 州郡 · ' + foods.length + ' 食货';
+    return '<button type="button" class="map-region' + (selectedRegion === r.id ? ' sel' : '') + '" data-region="' + r.id + '" style="' + style + '"' +
+      ' title="' + U.esc(title) + '" aria-label="' + U.esc(title) + '">' +
+      '<span class="map-region-label">' + U.esc(r.short || r.hist) + '</span>' +
       '</button>';
   }
 
@@ -276,9 +381,17 @@
     var box = U.$('#mapSvgBox');
     var foodOn = State.settings().mapFoodLayer === true;
     box.classList.toggle('food-on', foodOn);
+
+    /* 初始化：加载后检测是否有 regions */
+    if (!HAS_REGIONS && Data.regions && Data.regions.length) HAS_REGIONS = true;
+
     var base = cfg.src
       ? '<img class="map-base-img" src="' + cfg.src + '" alt="' + U.esc(cfg.alt) + '" draggable="false">'
       : '<div class="map-base-blank" aria-hidden="true"><span>本卷舆图待绘</span></div>';
+
+    var regionPins = HAS_REGIONS ? Data.regions.map(regionDotHtml).join('') : '';
+    var placePins = Data.places.map(dotHtml).join('');
+
     box.innerHTML =
       '<div class="map-zoom-ctl" id="mapZoomCtl">' +
       '<button type="button" id="mapZoomOut" aria-label="缩小">−</button>' +
@@ -288,9 +401,31 @@
       '<div class="map-plate' + (foodOn ? ' food-layer-on' : '') + '">' +
       base +
       routesHtml(cfg) +
-      Data.places.map(dotHtml).join('') +
+      (HAS_REGIONS ? regionPins + '</div>' : '') +  /* regions 叠放在上层 */
+      (!HAS_REGIONS ? '' : '<div class="map-plate-lower">') +
+      placePins +
       (foodOn ? foodLayerHtml() : '') +
+      (HAS_REGIONS ? '</div>' : '') +
       '</div>';
+
+    /* 路 pin 点击绑定 */
+    U.$$('.map-region', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        Audio.play('click');
+        selectedRegion = b.dataset.region;
+        selected = null;
+        M.render();
+      });
+    });
+    /* 路 pin：点击空处（选中路状态下点击非路 pin 的图面）取消选中 */
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target.classList.contains('map-base-img')) {
+        if (selectedRegion) {
+          selectedRegion = null;
+          M.render();
+        }
+      }
+    }, { once: false });
 
     U.$$('.map-dot', box).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -298,6 +433,7 @@
         Audio.play('click');
         U.$$('.map-dot', box).forEach(function (x) { x.classList.toggle('sel', x === b); });
         U.$$('.food-dot', box).forEach(function (x) { x.classList.remove('sel'); });
+        U.$$('.map-region', box).forEach(function (x) { x.classList.remove('sel'); });
         var p = placeById(selected);
         renderSide(p);
         if (p) placeDetail(p);

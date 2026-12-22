@@ -13,6 +13,8 @@
     endings: [],
     poems: [],
     places: [],
+    regions: [],
+    regionById: {},
     names: [],
     geo: {},
     people: [],
@@ -77,6 +79,10 @@
         D.places = (raw.places || {}).places || [];
         D.places.forEach(function (p) { idx.place[p.id] = p; });
 
+        /* 路级行政区划（regions），用于地图路 pin 与路级概览 */
+        D.regions = (raw.regions || {}).regions || [];
+        D.regions.forEach(function (r) { D.regionById[r.id] = r; });
+
         /* 地名册：优先使用 manifest.files.names 显式数据；缺省时由 places 派生，
            字段统一为 hist（历史地名）/modern（今名），不再存在 tang 兼容别名。 */
         D.names = (raw.names || {}).names || [];
@@ -138,6 +144,25 @@
   D.page = function (id) { return D.pageIndex[id] || null; };
   D.place = function (id) { return idx.place[id] || null; };
   D.poem = function (id) { return idx.poem[id] || null; };
+  /* 路级行政区划方法 */
+  D.region = function (id) { return D.regionById[id] || null; };
+  D.placesOfRegion = function (regionId) {
+    var r = D.region(regionId); if (!r) return [];
+    return (r.places || []).map(function (pid) { return D.place(pid); }).filter(Boolean);
+  };
+  D.foodsOfRegion = function (regionId) {
+    var r = D.region(regionId); if (!r) return [];
+    return (r.foods || []).map(function (fid) { return D.food(fid); }).filter(Boolean);
+  };
+  D.regionOfPlace = function (placeId) {
+    var p = D.place(placeId); if (!p) return null;
+    var rid = p.region;
+    if (rid) return D.region(rid);
+    /* fallback：遍历 regions.find */
+    return D.regions.filter(function (r) {
+      return (r.places || []).indexOf(placeId) >= 0;
+    })[0] || null;
+  };
   D.person = function (id) { return idx.person[id] || null; };
   D.protagonists = function () {
     return (D.campaign && D.campaign.protagonists) || ['sushi'];

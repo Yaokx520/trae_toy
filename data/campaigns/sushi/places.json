@@ -46,8 +46,8 @@
         }
       ],
       "map": {
-        "x": 0.245,
-        "y": 0.5
+        "x": 0.265,
+        "y": 0.595
       },
       "unlockChapter": "v1c1",
       "interactives": [
@@ -56,7 +56,8 @@
         "出蜀渡口"
       ],
       "source": "《元丰九域志》卷七成都府路眉州；孔凡礼《苏轼年谱》嘉祐元年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "chengdufu"
     },
     {
       "id": "chengdu",
@@ -101,8 +102,8 @@
         }
       ],
       "map": {
-        "x": 0.25,
-        "y": 0.44
+        "x": 0.268,
+        "y": 0.555
       },
       "unlockChapter": "v1c1",
       "interactives": [
@@ -110,7 +111,8 @@
         "张方平府"
       ],
       "source": "《元丰九域志》卷七成都府路；《宋史·张方平传》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "chengdufu"
     },
     {
       "id": "mianchi",
@@ -151,8 +153,8 @@
         }
       ],
       "map": {
-        "x": 0.505,
-        "y": 0.26
+        "x": 0.555,
+        "y": 0.405
       },
       "unlockChapter": "v1c3",
       "interactives": [
@@ -160,7 +162,8 @@
         "崤山驿路"
       ],
       "source": "苏轼《和子由渑池怀旧》并苏辙《怀渑池寄子瞻兄》；孔凡礼《苏轼年谱》嘉祐六年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "jingxi"
     },
     {
       "id": "fengxiang",
@@ -211,8 +214,8 @@
         }
       ],
       "map": {
-        "x": 0.37,
-        "y": 0.275
+        "x": 0.435,
+        "y": 0.425
       },
       "unlockChapter": "v1c4",
       "interactives": [
@@ -221,7 +224,8 @@
         "旱田"
       ],
       "source": "苏轼《喜雨亭记》《凤翔八观》；《宋史·苏轼传》；孔凡礼《苏轼年谱》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "qin-feng"
     },
     {
       "id": "bianjing",
@@ -282,8 +286,8 @@
         }
       ],
       "map": {
-        "x": 0.575,
-        "y": 0.235
+        "x": 0.605,
+        "y": 0.38
       },
       "unlockChapter": "v1c2",
       "interactives": [
@@ -293,7 +297,8 @@
         "御史台"
       ],
       "source": "《宋史·苏轼传》；《宋会要辑稿》选举；孟元老《东京梦华录》；孔凡礼《苏轼年谱》",
-      "certainty": "确证（夜市细节为北宋后期追忆）"
+      "certainty": "确证（夜市细节为北宋后期追忆）",
+      "region": "jingji"
     },
     {
       "id": "hangzhou",
@@ -356,8 +361,8 @@
         }
       ],
       "map": {
-        "x": 0.795,
-        "y": 0.425
+        "x": 0.815,
+        "y": 0.625
       },
       "unlockChapter": "v2c1",
       "interactives": [
@@ -367,7 +372,8 @@
         "龙井"
       ],
       "source": "苏轼杭州诗文；《宋史·苏轼传》；《乾道临安志》；孔凡礼《苏轼年谱》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "liangzhe"
     },
     {
       "id": "mizhou",
@@ -431,8 +437,8 @@
         }
       ],
       "map": {
-        "x": 0.745,
-        "y": 0.215
+        "x": 0.765,
+        "y": 0.365
       },
       "unlockChapter": "v2c2",
       "interactives": [
@@ -442,7 +448,8 @@
         "中秋月台"
       ],
       "source": "苏轼《超然台记》《江城子》《水调歌头》词序；孔凡礼《苏轼年谱》熙宁八年、九年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "jingdong-east"
     },
     {
       "id": "xuzhou",
@@ -495,8 +502,8 @@
         }
       ],
       "map": {
-        "x": 0.67,
-        "y": 0.295
+        "x": 0.705,
+        "y": 0.435
       },
       "unlockChapter": "v2c3",
       "interactives": [
@@ -505,7 +512,8 @@
         "乡村枣花道"
       ],
       "source": "苏轼《浣溪沙·徐门石潭谢雨道上作五首》并序；《宋史·苏轼传》；苏辙《黄楼赋》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "jingdong-east"
     },
     {
       "id": "huzhou",
@@ -555,8 +563,8 @@
         }
       ],
       "map": {
-        "x": 0.775,
-        "y": 0.41
+        "x": 0.812,
+        "y": 0.605
       },
       "unlockChapter": "v2c4",
       "interactives": [
@@ -564,7 +572,8 @@
         "苕溪舟中"
       ],
       "source": "苏轼《湖州谢上表》；朋万九《乌台诗案》；孔凡礼《苏轼年谱》元丰二年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "liangzhe"
     },
     {
       "id": "huangzhou",
@@ -647,8 +656,8 @@
         }
       ],
       "map": {
-        "x": 0.595,
-        "y": 0.43
+        "x": 0.655,
+        "y": 0.575
       },
       "unlockChapter": "v3c1",
       "interactives": [
@@ -660,7 +669,8 @@
         "沙湖道"
       ],
       "source": "苏轼黄州诗文及书信；《东坡志林》；孔凡礼《苏轼年谱》元丰三至七年；王水照《苏轼选集》",
-      "certainty": "确证（《猪肉颂》系年有争议）"
+      "certainty": "确证（《猪肉颂》系年有争议）",
+      "region": "huainan-west"
     },
     {
       "id": "sizhou",
@@ -712,8 +722,8 @@
         }
       ],
       "map": {
-        "x": 0.705,
-        "y": 0.32
+        "x": 0.755,
+        "y": 0.54
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -722,7 +732,8 @@
         "春盘食案"
       ],
       "source": "苏轼《浣溪沙·元丰七年十二月二十四日从泗州刘倩叔游南山》；孔凡礼《苏轼年谱》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "huainan-east"
     },
     {
       "id": "lushan",
@@ -769,8 +780,8 @@
         }
       ],
       "map": {
-        "x": 0.635,
-        "y": 0.455
+        "x": 0.708,
+        "y": 0.615
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -778,7 +789,8 @@
         "香炉峰瀑布"
       ],
       "source": "苏轼《题西林壁》及《庐山记》；孔凡礼《苏轼年谱》元丰七年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "jiangnan-west"
     },
     {
       "id": "shizhongshan",
@@ -819,8 +831,8 @@
         }
       ],
       "map": {
-        "x": 0.645,
-        "y": 0.46
+        "x": 0.713,
+        "y": 0.623
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -828,7 +840,8 @@
         "石窍水声"
       ],
       "source": "苏轼《石钟山记》；孔凡礼《苏轼年谱》元丰七年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "jiangnan-west"
     },
     {
       "id": "jinling",
@@ -870,8 +883,8 @@
         }
       ],
       "map": {
-        "x": 0.735,
-        "y": 0.35
+        "x": 0.79,
+        "y": 0.585
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -880,7 +893,8 @@
         "秦淮舟中"
       ],
       "source": "苏轼《与王荆公》尺牍；《宋史·王安石传》；孔凡礼《苏轼年谱》元丰七年",
-      "certainty": "确证（具体对话见宋人笔记，细节有润色）"
+      "certainty": "确证（具体对话见宋人笔记，细节有润色）",
+      "region": "jiangnan-east"
     },
     {
       "id": "yingzhou",
@@ -924,8 +938,8 @@
         }
       ],
       "map": {
-        "x": 0.64,
-        "y": 0.325
+        "x": 0.67,
+        "y": 0.53
       },
       "unlockChapter": "v4c1",
       "interactives": [
@@ -934,7 +948,8 @@
         "赈灾粥场"
       ],
       "source": "苏轼《奏论八丈沟不可开状》；《宋史·苏轼传》；孔凡礼《苏轼年谱》元祐六年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "huainan-west"
     },
     {
       "id": "yangzhou",
@@ -979,8 +994,8 @@
         }
       ],
       "map": {
-        "x": 0.755,
-        "y": 0.355
+        "x": 0.78,
+        "y": 0.555
       },
       "unlockChapter": "v4c1",
       "interactives": [
@@ -989,7 +1004,8 @@
         "运河码头"
       ],
       "source": "苏轼《记以乐害民》（《东坡志林》）；《宋史·苏轼传》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "liangzhe"
     },
     {
       "id": "dingzhou",
@@ -1031,8 +1047,8 @@
         }
       ],
       "map": {
-        "x": 0.555,
-        "y": 0.115
+        "x": 0.595,
+        "y": 0.245
       },
       "unlockChapter": "v4c1",
       "interactives": [
@@ -1041,7 +1057,8 @@
         "军帐"
       ],
       "source": "苏轼《定州到任谢执政启》及奏议；《宋史·苏轼传》；孔凡礼《苏轼年谱》元祐八年、绍圣元年",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "hebei-west"
     },
     {
       "id": "huizhou",
@@ -1101,8 +1118,8 @@
         }
       ],
       "map": {
-        "x": 0.575,
-        "y": 0.655
+        "x": 0.755,
+        "y": 0.84
       },
       "unlockChapter": "v4c2",
       "interactives": [
@@ -1112,7 +1129,8 @@
         "罗浮山"
       ],
       "source": "苏轼《食荔枝二首》《朝云墓志铭》；孔凡礼《苏轼年谱》绍圣元年至四年；光绪《惠州府志》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "guangnan-east"
     },
     {
       "id": "danzhou",
@@ -1178,8 +1196,8 @@
         }
       ],
       "map": {
-        "x": 0.44,
-        "y": 0.775
+        "x": 0.58,
+        "y": 0.965
       },
       "unlockChapter": "v4c3",
       "interactives": [
@@ -1189,7 +1207,8 @@
         "蚝摊"
       ],
       "source": "苏轼儋州诗文及与苏过书；《东坡志林》；《宋史·苏轼传》；孔凡礼《苏轼年谱》绍圣四年至元符三年；certainty 食蚝帖文本有争议",
-      "certainty": "确证（食蚝细节含宋人轶事层）"
+      "certainty": "确证（食蚝细节含宋人轶事层）",
+      "region": "guangnan-west"
     },
     {
       "id": "jinshan",
@@ -1234,8 +1253,8 @@
         }
       ],
       "map": {
-        "x": 0.76,
-        "y": 0.365
+        "x": 0.782,
+        "y": 0.57
       },
       "unlockChapter": "v4c4",
       "interactives": [
@@ -1244,7 +1263,8 @@
         "画像壁"
       ],
       "source": "苏轼《自题金山画像》；孔凡礼《苏轼年谱》建中靖国元年；金山志",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "jiangnan-east"
     },
     {
       "id": "changzhou",
@@ -1288,8 +1308,8 @@
         }
       ],
       "map": {
-        "x": 0.77,
-        "y": 0.375
+        "x": 0.795,
+        "y": 0.595
       },
       "unlockChapter": "v4c4",
       "interactives": [
@@ -1297,7 +1317,8 @@
         "运河舟中"
       ],
       "source": "苏辙《亡兄子瞻端明墓志铭》；孔凡礼《苏轼年谱》建中靖国元年；《宋史·苏轼传》",
-      "certainty": "确证"
+      "certainty": "确证",
+      "region": "liangzhe"
     }
   ]
 }
