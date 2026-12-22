@@ -132,6 +132,66 @@
       "next": "#stay"
     },
     {
+      "id": "b_v1c3_xiangfeng",
+      "chapter": "v1c3",
+      "page": "v1c3p1",
+      "text": "沈园重逢，接过唐琬遣婢送来的黄縢酒",
+      "reply": "酒杯在手里发烫，十年离索都在这一杯里。陆游仰头饮尽，没有抬头。",
+      "cond": { "notFlags": ["done_v1c3_xiangfeng"] },
+      "effect": { "shiming": 1, "food": { "id": "shenyuan_meihua", "action": "tasted" }, "flags": ["done_v1c3_xiangfeng"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c3_shubi",
+      "chapter": "v1c3",
+      "page": "v1c3p1",
+      "text": "装作不认识赵士程，从园径另一侧低头走过",
+      "reply": "他绕开了唐琬夫妇，从假山另一侧走出园子。春光照在身上，却像结了霜。",
+      "cond": { "notFlags": ["done_v1c3_shubi"] },
+      "effect": { "ti": 1, "flags": ["done_v1c3_shubi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c3_heying",
+      "chapter": "v1c3",
+      "page": "v1c3p2",
+      "text": "看到唐琬和的《钗头凤》「世情薄」，在墙下站到天黑",
+      "reply": "他读了一遍又一遍，直到题壁上的字被暮色吞掉。这是他这辈子写过最痛的词。",
+      "cond": { "notFlags": ["done_v1c3_heying"] },
+      "effect": { "shiming": 3, "flags": ["done_v1c3_heying"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c3_jiangxing",
+      "chapter": "v1c3",
+      "page": "v1c3p4",
+      "text": "船到江陵，在城头看北岸中原原野",
+      "reply": "北风把衣袍吹得猎猎作响。陆游在日记最后写下：此生定当恢复中原。",
+      "cond": { "notFlags": ["done_v1c3_jiangxing"] },
+      "effect": { "ti": 2, "flags": ["done_v1c3_jiangxing"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c2_chongyou",
+      "chapter": "v3c2",
+      "page": "v3c2p1",
+      "text": "重游沈园，在伤心桥下独坐半日",
+      "reply": "桥下春波依旧绿，唐琬已不在人间。七十八年后的陆游，把一生的遗憾都沉在这桥下。",
+      "cond": { "notFlags": ["done_v3c2_chongyou"] },
+      "effect": { "shiming": 2, "flags": ["done_v3c2_chongyou"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c2_tiwei",
+      "chapter": "v3c2",
+      "page": "v3c2p2",
+      "text": "在沈园旧壁上补题一首《沈园二首》",
+      "reply": "壁上《钗头凤》的墨迹已淡，陆游补上「伤心桥下春波绿」。字写得歪了，手在抖。",
+      "cond": { "notFlags": ["done_v3c2_tiwei"] },
+      "effect": { "shiming": 3, "flags": ["done_v3c2_tiwei"] },
+      "next": "#stay"
+    },
+    {
       "id": "b_v2c1_jiang",
       "chapter": "v2c1",
       "page": "v2c1p2",
