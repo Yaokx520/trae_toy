@@ -27,7 +27,7 @@
   "startChapter": "v1c1",
   "introTracks": [],
   "mapTitle": "陆放翁的剑南食话",
-  "mapTip": "先点蓝色路印，听守图人讲这一路的山川与食货；再点州郡朱印，看陆游在这一城的故事。",
+  "mapTip": "点击地图上的路名（如「两浙东路」「利州路」），右侧栏将展开这一路的山川、州郡与食货。",
   "map": {
     "src": "assets/map/luyou-map.png",
     "width": 1400,
@@ -37,7 +37,7 @@
     "guide": {
       "name": "守图人",
       "sub": "展南宋舆图，考山川地名，记剑南食货源流。",
-      "intro": "这图上的朱印，是陆务观一生走过的州郡。印色淡的，他还没到；印色实的，已经落过脚、吃过饭、写过诗。"
+      "intro": "「这图上的路名是可点击的。点一个路名，右侧便展开这一路的州郡与食货。」"
     },
     "routes": [
       {
@@ -96,16 +96,20 @@
       }
     ]
   },
+  "volumes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4"
+  ],
   "files": {
+    "v1": "data/campaigns/luyou/chapters/vol1.json",
+    "v2": "data/campaigns/luyou/chapters/vol2.json",
+    "v3": "data/campaigns/luyou/chapters/vol3.json",
+    "v4": "data/campaigns/luyou/chapters/vol4.json",
     "places": "data/campaigns/luyou/places.json",
     "regions": "data/campaigns/luyou/regions.json",
     "foods": "data/campaigns/luyou/foods.json",
-    "chapters": {
-      "v1": "data/campaigns/luyou/chapters/vol1.json",
-      "v2": "data/campaigns/luyou/chapters/vol2.json",
-      "v3": "data/campaigns/luyou/chapters/vol3.json",
-      "v4": "data/campaigns/luyou/chapters/vol4.json"
-    },
     "people": "data/campaigns/luyou/people.json"
   }
 }

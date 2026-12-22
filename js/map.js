@@ -305,18 +305,15 @@
       '</button>';
   }
 
-  /* 路 pin：更大的圆形 + 楷体路名标签，叠在州郡 pin 之上 */
-  function regionDotHtml(r) {
-    var cfg = plateCfg();
-    var x = Math.round((r.x || 0) * cfg.w);
-    var y = Math.round((r.y || 0) * cfg.h);
+  /* 路名文字链接：透明背景，文字直接叠在底图上的路名位置，点击跳转到右侧栏 */
+  function regionLinkHtml(r) {
     var style = 'left:' + ((r.x || 0) * 100).toFixed(3) + '%;top:' + ((r.y || 0) * 100).toFixed(3) + '%';
     var places = Data.placesOfRegion(r.id);
     var foods = Data.foodsOfRegion(r.id);
     var title = r.hist + ' · ' + places.length + ' 州郡 · ' + foods.length + ' 食货';
-    return '<button type="button" class="map-region' + (selectedRegion === r.id ? ' sel' : '') + '" data-region="' + r.id + '" style="' + style + '"' +
+    return '<button type="button" class="map-region-link' + (selectedRegion === r.id ? ' sel' : '') + '" data-region="' + r.id + '" style="' + style + '"' +
       ' title="' + U.esc(title) + '" aria-label="' + U.esc(title) + '">' +
-      '<span class="map-region-label">' + U.esc(r.short || r.hist) + '</span>' +
+      U.esc(r.hist) +
       '</button>';
   }
 
@@ -389,8 +386,9 @@
       ? '<img class="map-base-img" src="' + cfg.src + '" alt="' + U.esc(cfg.alt) + '" draggable="false">'
       : '<div class="map-base-blank" aria-hidden="true"><span>本卷舆图待绘</span></div>';
 
-    var regionPins = HAS_REGIONS ? Data.regions.map(regionDotHtml).join('') : '';
-    var placePins = Data.places.map(dotHtml).join('');
+    /* 路名文字链接：直接叠在底图路名位置，透明可点击 */
+    var regionLinks = HAS_REGIONS ? Data.regions.map(regionLinkHtml).join('') : '';
+    /* 州郡朱印不再渲染（用户要求删除），仅保留食货图层（可选） */
 
     box.innerHTML =
       '<div class="map-zoom-ctl" id="mapZoomCtl">' +
@@ -401,23 +399,21 @@
       '<div class="map-plate' + (foodOn ? ' food-layer-on' : '') + '">' +
       base +
       routesHtml(cfg) +
-      (HAS_REGIONS ? regionPins + '</div>' : '') +  /* regions 叠放在上层 */
-      (!HAS_REGIONS ? '' : '<div class="map-plate-lower">') +
-      placePins +
-      (foodOn ? foodLayerHtml() : '') +
-      (HAS_REGIONS ? '</div>' : '') +
+      regionLinks +
+      (foodOn ? '<div class="map-plate-lower">' + foodLayerHtml() + '</div>' : '') +
       '</div>';
 
-    /* 路 pin 点击绑定 */
-    U.$$('.map-region', box).forEach(function (b) {
-      b.addEventListener('click', function () {
+    /* 路名文字链接点击绑定 */
+    U.$$('.map-region-link', box).forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
         Audio.play('click');
         selectedRegion = b.dataset.region;
         selected = null;
         M.render();
       });
     });
-    /* 路 pin：点击空处（选中路状态下点击非路 pin 的图面）取消选中 */
+    /* 点击底图空白处取消选中路 */
     box.addEventListener('click', function (e) {
       if (e.target === box || e.target.classList.contains('map-base-img')) {
         if (selectedRegion) {
@@ -426,19 +422,6 @@
         }
       }
     }, { once: false });
-
-    U.$$('.map-dot', box).forEach(function (b) {
-      b.addEventListener('click', function () {
-        selected = b.dataset.place;
-        Audio.play('click');
-        U.$$('.map-dot', box).forEach(function (x) { x.classList.toggle('sel', x === b); });
-        U.$$('.food-dot', box).forEach(function (x) { x.classList.remove('sel'); });
-        U.$$('.map-region', box).forEach(function (x) { x.classList.remove('sel'); });
-        var p = placeById(selected);
-        renderSide(p);
-        if (p) placeDetail(p);
-      });
-    });
     U.$$('.food-dot', box).forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.stopPropagation();
