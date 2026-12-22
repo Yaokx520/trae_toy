@@ -311,6 +311,8 @@
           if (!shownSq[sq.id]) addSqChoice(sq);
         });
         Data.realmsOfPlace(pid).forEach(function (rn) {
+          /* 只列出属于当前章节的诗境，避免同 place 多章重复 */
+          if (rn.chapter && rn.chapter !== ch.id) return;
           if (!shownRealm[rn.id]) addRealmChoice(rn);
         });
       });
