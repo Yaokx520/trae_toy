@@ -81,6 +81,195 @@
       "reward": { "poem": "you_shanyuan", "food": "emei_xueya", "soul": "柳暗花明", "stats": {"shiming": 4} },
       "failText": "山水回环，一时迷了路。慢慢走。",
       "echo": "重入此境：柳色依旧深暗，花明处又是一村。"
+    },
+    {
+      "id": "r_chaitoufeng",
+      "name": "沈园 · 钗头凤题壁",
+      "type": "故园忆旧",
+      "place": "kuaiji",
+      "art": "assets/paintings/r_luyou_chaitoufeng.jpg",
+      "entry": "沈园壁",
+      "scene": "绍兴二十五年春，陆游独坐沈园。唐琬携婿赵士程过桥，遣致黄縢酒一杯。陆游持杯怅然，在园壁上题下《钗头凤》。",
+      "prompt": "红酥黄縢之间，先题哪一笔？",
+      "lines": ["红酥手，黄縢酒，满城春色宫墙柳。", "东风恶，欢情薄，一怀愁绪，几年离索。"],
+      "cards": [
+        { "id": "shou", "name": "手", "text": "唐琬递来酒杯的手，红酥如温润的玉。", "color": "#9c3b30", "sound": "pluck" },
+        { "id": "jiu", "name": "酒", "text": "黄縢酒色金黄，入喉却比药还苦。", "color": "#c9a84f", "sound": "water" },
+        { "id": "liu", "name": "柳", "text": "宫墙柳色深绿，遮断了当年的去路。", "color": "#527f78", "sound": "wind" },
+        { "id": "bi", "name": "壁", "text": "园壁白粉墙，题诗的墨迹未干。", "color": "#a89a82", "sound": "chime" },
+        { "id": "dong", "name": "风", "text": "东风吹落残红，欢情被吹散了。", "color": "#6c7a5d", "sound": "goose" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "唐琬（遣婢）", "say": "夫人说，务观先生，请饮此杯。" },
+        { "card": "*", "who": "陆游", "say": "……她还好吗。" },
+        { "card": "jiu", "who": "画外", "say": "一杯黄縢，饮的是十年的离索。" },
+        { "card": "*", "who": "陆游", "say": "那就把这错，题在墙上。" }
+      ],
+      "reward": { "poem": "chaitoufeng", "soul": "题壁错错", "stats": {"shiming": 3} },
+      "failText": "壁上字迹被风雨蚀去一半，看不清。改日再来。",
+      "echo": "重入此境：沈园壁上的《钗头凤》，墨迹已淡了六十年。"
+    },
+    {
+      "id": "r_yeyu",
+      "name": "临安 · 春雨初霁",
+      "type": "触景生情",
+      "place": "linan",
+      "art": "assets/paintings/r_luyou_chunyu.jpg",
+      "entry": "临安客舍小楼",
+      "scene": "淳熙十三年，陆游奉诏赴临安任严州知州。寓居西湖边客舍，一夜春雨，次日清晨卖花声起。他已是六十二岁，鬓发先秋。",
+      "prompt": "小楼春雨之间，先听哪一声？",
+      "lines": ["世味年来薄似纱，谁令骑马客京华。", "小楼一夜听春雨，深巷明朝卖杏花。"],
+      "cards": [
+        { "id": "yu", "name": "雨", "text": "春雨淅沥一夜，打在瓦上如蚕食叶。", "color": "#3f7a78", "sound": "water" },
+        { "id": "lou", "name": "楼", "text": "客舍小楼，一夜无眠，听了一夜的雨。", "color": "#8a6d3b", "sound": "pluck" },
+        { "id": "xiang", "name": "巷", "text": "深巷寂寥，天未明已有卖花声。", "color": "#a89a82", "sound": "chime" },
+        { "id": "xing", "name": "杏", "text": "杏花沾雨，卖花人担上的白瓣带露。", "color": "#e8e0d0", "sound": "goose" },
+        { "id": "ma", "name": "马", "text": "京华尘土，谁令我这把年纪还骑马客居。", "color": "#7a5c3e", "sound": "horse" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "客舍主人", "say": "陆公，春雨听了一夜，可睡得好？" },
+        { "card": "*", "who": "陆游", "say": "世味薄似纱，不如这一夜春雨来得真。" },
+        { "card": "yu", "who": "画外", "say": "春雨听的不是雨，是一夜的世味。" },
+        { "card": "*", "who": "陆游", "say": "卖杏花的声音，我记下了。" }
+      ],
+      "reward": { "poem": "chunyu", "food": "linan_zhuyu", "soul": "小楼春雨", "stats": {"shiming": 3} },
+      "failText": "雨太大，深巷里听不清卖花声。等天晴。",
+      "echo": "重入此境：临安春雨依旧，深巷的卖花声换了几代人。"
+    },
+    {
+      "id": "r_jianmen",
+      "name": "剑门 · 微雨骑驴",
+      "type": "山野行旅",
+      "place": "nancheng",
+      "art": "assets/paintings/r_luyou_jianmen.jpg",
+      "entry": "剑门关道",
+      "scene": "乾道八年，陆游自南郑赴成都，道经剑门。微雨沾衣，征尘与酒痕交错。他骑在驴上，看着剑阁峥嵘，忽然失笑——自己岂非正是诗人？",
+      "prompt": "衣上征尘之间，先认哪一行？",
+      "lines": ["衣上征尘杂酒痕，远游无处不消魂。", "此身合是诗人未，细雨骑驴入剑门。"],
+      "cards": [
+        { "id": "chen", "name": "尘", "text": "征尘仆仆，从南郑一路带到剑门。", "color": "#a89a82", "sound": "wind" },
+        { "id": "hen", "name": "痕", "text": "酒痕染在衣襟上，一路的豪情与落寞。", "color": "#9c3b30", "sound": "pluck" },
+        { "id": "yu", "name": "雨", "text": "微雨濛濛，把剑阁笼在一层纱里。", "color": "#3f7a78", "sound": "water" },
+        { "id": "lv", "name": "驴", "text": "毛驴踏在石道上，嘚嘚作响。", "color": "#7a5c3e", "sound": "horse" },
+        { "id": "men", "name": "门", "text": "剑门关峥嵘，两侧壁立如削。", "color": "#5b6b7a", "sound": "chime" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "赶脚人", "say": "相公，前面就是剑门关了。雨小些再走？" },
+        { "card": "*", "who": "陆游", "say": "走。细雨骑驴，正好入画。" },
+        { "card": "lv", "who": "画外", "say": "此身合是诗人未？驴蹄给出了答案。" },
+        { "card": "*", "who": "陆游", "say": "这一身征尘酒痕，我记下了。" }
+      ],
+      "reward": { "poem": "jianmen", "soul": "骑驴入剑门", "stats": {"shiming": 3, "ti": 1} },
+      "failText": "雨太大，剑门关道看不清。回驿站。",
+      "echo": "重入此境：剑门细雨依旧，驴蹄踏过八百年还在石道上回响。"
+    },
+    {
+      "id": "r_fengyu",
+      "name": "山阴 · 风雨铁马",
+      "type": "边塞从军",
+      "place": "shanyin",
+      "art": "assets/paintings/r_luyou_fengyu.jpg",
+      "entry": "山阴旧屋",
+      "scene": "绍熙三年十一月四日夜，陆游六十八岁，山阴老屋僵卧。窗外风雨大作，他听着风声，梦见自己又在大散关的战场上。",
+      "prompt": "风雨如晦之间，先梦哪一境？",
+      "lines": ["僵卧孤村不自哀，尚思为国戍轮台。", "夜阑卧听风吹雨，铁马冰河入梦来。"],
+      "cards": [
+        { "id": "jiang", "name": "僵", "text": "老病僵卧，孤村的夜里寒气入骨。", "color": "#5b6b7a", "sound": "wind" },
+        { "id": "yu", "name": "雨", "text": "风雨拍窗，如千军万马踏过冰河。", "color": "#3f7a78", "sound": "water" },
+        { "id": "ma", "name": "马", "text": "铁马入梦，冰河在月光下寒光闪闪。", "color": "#7a5c3e", "sound": "horse" },
+        { "id": "he", "name": "河", "text": "冰河蜿蜒，梦中的北方故土。", "color": "#c9d6e0", "sound": "boat" },
+        { "id": "tai", "name": "台", "text": "轮台戍楼，梦里还站在关前。", "color": "#6c7a5d", "sound": "chime" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "王氏", "say": "官人，风雨大，早些安歇。" },
+        { "card": "*", "who": "陆游", "say": "我听见铁马了。在冰河上。" },
+        { "card": "ma", "who": "画外", "say": "老了，梦还年轻。" },
+        { "card": "*", "who": "陆游", "say": "这一夜的风雨铁马，我记下了。" }
+      ],
+      "reward": { "poem": "fengyu", "food": "dashan_guan", "soul": "铁马冰河", "stats": {"shiming": 4, "ti": 1} },
+      "failText": "风雨太大，梦被打散了。再睡。",
+      "echo": "重入此境：山阴风雨依旧，铁马在梦中又踏过冰河。"
+    },
+    {
+      "id": "r_meihua",
+      "name": "山园 · 梅花坼晓风",
+      "type": "触景生情",
+      "place": "shanyin",
+      "art": "assets/paintings/r_luyou_meihua.jpg",
+      "entry": "山园梅树",
+      "scene": "陆游山阴故居后院，老梅树一株。冬日清晨，晓风凛冽，梅花独自开放。他一生爱梅，写了上百首梅花诗，梅即他自己。",
+      "prompt": "晓风梅香之间，先嗅哪一枝？",
+      "lines": ["闻道梅花坼晓风，雪堆遍满四山中。", "何方可化身千亿，一树梅花一放翁。"],
+      "cards": [
+        { "id": "mei", "name": "梅", "text": "梅花在晓风里坼开，白瓣如雪。", "color": "#e8e0d0", "sound": "pluck" },
+        { "id": "xue", "name": "雪", "text": "积雪堆满四山，枝头的梅与雪难分。", "color": "#c9d6e0", "sound": "wind" },
+        { "id": "feng", "name": "风", "text": "晓风凛冽，吹落梅瓣在肩头。", "color": "#6c7a5d", "sound": "water" },
+        { "id": "shu", "name": "树", "text": "老梅树虬枝横斜，是陆家旧物。", "color": "#8a6d3b", "sound": "chime" },
+        { "id": "weng", "name": "翁", "text": "放翁站在梅下，人与梅早已合一。", "color": "#9c3b30", "sound": "goose" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "邻翁", "say": "放翁，这棵梅树比你还老。" },
+        { "card": "*", "who": "陆游", "say": "若有千亿化身，一树梅便是一个我。" },
+        { "card": "mei", "who": "画外", "say": "梅是放翁的魂，放翁是梅的骨。" },
+        { "card": "*", "who": "陆游", "say": "这一树晓风梅花，我记下了。" }
+      ],
+      "reward": { "poem": "meihua", "food": "shenyuan_meihua", "soul": "千亿放翁", "stats": {"shiming": 3} },
+      "failText": "风大雪密，梅瓣落满了眼睛。退一步再看。",
+      "echo": "重入此境：山园老梅依旧坼晓风，一树花一个放翁。"
+    },
+    {
+      "id": "r_dushu",
+      "name": "书斋 · 纸上得来",
+      "type": "怀古伤今",
+      "place": "shanyin",
+      "art": "assets/paintings/r_luyou_dushu.jpg",
+      "entry": "老学庵书斋",
+      "scene": "庆元元年冬，陆游在山阴老学庵教幼子子聿读书。窗外雪意沉沉，灯下父子对坐。他写这首诗告诫儿子：纸上得来终觉浅，绝知此事要躬行。",
+      "prompt": "灯下雪意之间，先读哪一卷？",
+      "lines": ["古人学问无遗力，少壮工夫老始成。", "纸上得来终觉浅，绝知此事要躬行。"],
+      "cards": [
+        { "id": "zhi", "name": "纸", "text": "麻纸上的字，是前人的学问。", "color": "#e8e0d0", "sound": "pluck" },
+        { "id": "deng", "name": "灯", "text": "油灯如豆，父子的影子投在墙上。", "color": "#c9a84f", "sound": "chime" },
+        { "id": "xue", "name": "雪", "text": "窗外雪意沉沉，压着老学庵的瓦。", "color": "#c9d6e0", "sound": "wind" },
+        { "id": "xing", "name": "行", "text": "躬行二字，要走万里路才懂得。", "color": "#7a5c3e", "sound": "water" },
+        { "id": "zi", "name": "子", "text": "子聿执笔恭听，记下父亲的话。", "color": "#527f78", "sound": "goose" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "陆子聿", "say": "父亲，这卷《左传》我读熟了。" },
+        { "card": "*", "who": "陆游", "say": "纸上得来终觉浅。你要亲自走过，才算读懂。" },
+        { "card": "xing", "who": "画外", "say": "学问不在纸上，在路上。" },
+        { "card": "*", "who": "陆游", "say": "这一盏灯下的告诫，我记下了。" }
+      ],
+      "reward": { "poem": "dushu", "soul": "躬行二字", "stats": {"shiming": 2, "ti": 1} },
+      "failText": "灯花爆了，字迹模糊。剪剪灯芯再读。",
+      "echo": "重入此境：老学庵的灯火还亮着，纸上的学问等后人躬行。"
+    },
+    {
+      "id": "r_shier",
+      "name": "山阴 · 示儿绝笔",
+      "type": "怀古伤今",
+      "place": "shanyin",
+      "art": "assets/paintings/r_luyou_shier.jpg",
+      "entry": "山阴病榻",
+      "scene": "嘉定二年十二月二十九日，陆游八十五岁病榻弥留。窗外雪光透进纸窗，他把儿子们叫到床前，写下最后一首诗。",
+      "prompt": "弥留雪光之间，先嘱哪一句？",
+      "lines": ["死去元知万事空，但悲不见九州同。", "王师北定中原日，家祭无忘告乃翁。"],
+      "cards": [
+        { "id": "kong", "name": "空", "text": "死去元知万事空，唯有一件事放不下。", "color": "#a89a82", "sound": "pluck" },
+        { "id": "tong", "name": "同", "text": "九州未同，中原还在金人手里。", "color": "#9c3b30", "sound": "water" },
+        { "id": "wang", "name": "王", "text": "王师北定，是他一生未竟的梦。", "color": "#6c7a5d", "sound": "horse" },
+        { "id": "ji", "name": "祭", "text": "家祭无忘，告诉他这一等就是千年。", "color": "#c9a84f", "sound": "chime" },
+        { "id": "weng", "name": "翁", "text": "乃翁八十五岁，笔握不住了，字要儿子代书。", "color": "#5b6b7a", "sound": "wind" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "陆子虞", "say": "父亲，您说。我们都在。" },
+        { "card": "*", "who": "陆游", "say": "……北定中原日，家祭，无忘，告乃翁。" },
+        { "card": "tong", "who": "画外", "say": "万事皆空，唯有「九州同」三个字不空。" },
+        { "card": "*", "who": "陆游", "say": "这最后一句……我记下了。" }
+      ],
+      "reward": { "poem": "shier", "soul": "九州同", "stats": {"shiming": 5} },
+      "failText": "笔握不住，字迹歪了。喘口气再写。",
+      "echo": "重入此境：山阴病榻的雪光还在，等一场北定中原的家祭。"
     }
   ]
 }

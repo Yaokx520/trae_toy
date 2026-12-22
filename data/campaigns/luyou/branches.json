@@ -62,6 +62,66 @@
       "next": "#stay"
     },
     {
+      "id": "b_v1c2_huxi",
+      "chapter": "v1c2",
+      "page": "v1c2p1",
+      "text": "在西湖断桥边散步，想到中原百姓仍在金人治下",
+      "reply": "湖光潋滟，陆游却没有游春的心思。他把这口不平之气，写进了策论。",
+      "cond": { "notFlags": ["done_v1c2_huxi"] },
+      "effect": { "ti": 2, "flags": ["done_v1c2_huxi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_celun",
+      "chapter": "v1c2",
+      "page": "v1c2p1",
+      "text": "锁厅试上写下恢复中原策论，直陈岳飞冤案",
+      "reply": "下笔千言，从童贯败绩谈到秦桧议和。陈之茂读到这份卷子，拍案叫绝。",
+      "cond": { "notFlags": ["done_v1c2_celun"] },
+      "effect": { "shiming": 3, "flags": ["done_v1c2_celun"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_zhitie",
+      "chapter": "v1c2",
+      "page": "v1c2p2",
+      "text": "在驿站喝一碗茶，想起唐琬最喜欢这里的茱萸",
+      "reply": "茶烟袅袅，陆游握着茶碗出了神。十年离思，都在这一碗茶里。",
+      "cond": { "notFlags": ["done_v1c2_zhitie"] },
+      "effect": { "shiming": 1, "flags": ["done_v1c2_zhitie"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_zhongdi",
+      "chapter": "v1c2",
+      "page": "v1c2p3",
+      "text": "老梅树下教儿子认字，灯下写《剑南诗稿》初稿",
+      "reply": "油灯下，陆游一笔一划教陆子虞。诗稿的第一叠，就在这三年闲居里攒成。",
+      "cond": { "notFlags": ["done_v1c2_zhongdi"] },
+      "effect": { "shiming": 2, "flags": ["done_v1c2_zhongdi"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_yuewang",
+      "chapter": "v1c2",
+      "page": "v1c2p4",
+      "text": "在宁德谒岳王祠，写下「埋骨何须桑梓地」",
+      "reply": "祠前松柏肃立，陆游在碑前站了很久。他把这首诗抄在麻纸上，贴在县衙壁上。",
+      "cond": { "notFlags": ["done_v1c2_yuewang"] },
+      "effect": { "ti": 2, "shiming": 1, "flags": ["done_v1c2_yuewang"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_shangzou",
+      "chapter": "v1c2",
+      "page": "v1c2p4",
+      "text": "写《上殿札子》，建议简练将帅、增强军备",
+      "reply": "札子写得恳切，可皇帝看了没有说话。陆游知道，这朝廷还没准备好。",
+      "cond": { "notFlags": ["done_v1c2_shangzou"] },
+      "effect": { "ti": 2, "flags": ["done_v1c2_shangzou"] },
+      "next": "#stay"
+    },
+    {
       "id": "b_v1c3_meihua",
       "chapter": "v1c3",
       "page": "v1c3p3",
