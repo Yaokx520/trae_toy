@@ -1,0 +1,29 @@
+{
+  "schema": "campaign-souls/v1",
+  "souls": [
+    {
+      "name": "惊鸿照影",
+      "place": "kuaiji",
+      "scene": "沈园 · 伤心桥下春波",
+      "verse": "伤心桥下春波绿，曾是惊鸿照影来。",
+      "text": "唐琬一闪而过的身影，被桥下春波收住，成了陆游一生挥之不去的倒影。",
+      "art": "assets/paintings/ink-snow.svg"
+    },
+    {
+      "name": "铁马秋风",
+      "place": "nancheng",
+      "scene": "大散关 · 雪压弓刀",
+      "verse": "楼船夜雪瓜洲渡，铁马秋风大散关。",
+      "text": "乾道八年的秋风，是陆游一生唯一真正站在战场上的记忆。此后六十年，全靠它取暖。",
+      "art": "assets/paintings/ink-mountain.svg"
+    },
+    {
+      "name": "柳暗花明",
+      "place": "shanyin",
+      "scene": "山西村 · 箫鼓春社",
+      "verse": "山重水复疑无路，柳暗花明又一村。",
+      "text": "罢官归乡的腊月，山水迂回处忽现一村。陆游学会在无路处看见出路。",
+      "art": "assets/paintings/ink-river.svg"
+    }
+  ]
+}

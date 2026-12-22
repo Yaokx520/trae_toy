@@ -1,0 +1,34 @@
+{
+  "characters": {
+    "luyou": {
+      "name": "陆游",
+      "default": "shàonian",
+      "companionText": "铁马冰河 · 家祭无忘",
+      "encounter": { "place": "shanyin" },
+      "variants": [
+        { "id": "shaonian", "label": "山阴少年", "scene": "鉴湖读书，梅树初发", "src": "assets/campaigns/luyou/shaonian.jpg" },
+        { "id": "congjun", "label": "南郑从军", "scene": "四十八年 · 铁马秋风", "src": "assets/campaigns/luyou/congjun.jpg" },
+        { "id": "canmou", "label": "成都参议", "scene": "蜀锦剑南诗稿，梅花醉眼", "src": "assets/campaigns/luyou/canmou.jpg" },
+        { "id": "weng", "label": "山园晚晴", "scene": "八十二岁 · 柳暗花明", "src": "assets/campaigns/luyou/weng.jpg" }
+      ]
+    }
+  },
+  "chapters": {
+    "v1c1": { "protagonist": "luyou", "luyou": "shaonian" },
+    "v1c2": { "protagonist": "luyou", "luyou": "shaonian" },
+    "v1c3": { "protagonist": "luyou", "luyou": "shaonian" },
+    "v1c4": { "protagonist": "luyou", "luyou": "shaonian" },
+    "v2c1": { "protagonist": "luyou", "luyou": "congjun" },
+    "v2c2": { "protagonist": "luyou", "luyou": "congjun" },
+    "v2c3": { "protagonist": "luyou", "luyou": "canmou" },
+    "v2c4": { "protagonist": "luyou", "luyou": "canmou" },
+    "v3c1": { "protagonist": "luyou", "luyou": "canmou" },
+    "v3c2": { "protagonist": "luyou", "luyou": "weng" },
+    "v3c3": { "protagonist": "luyou", "luyou": "weng" },
+    "v3c4": { "protagonist": "luyou", "luyou": "weng" },
+    "v4c1": { "protagonist": "luyou", "luyou": "weng" },
+    "v4c2": { "protagonist": "luyou", "luyou": "weng" },
+    "v4c3": { "protagonist": "luyou", "luyou": "weng" },
+    "v4c4": { "protagonist": "luyou", "luyou": "weng" }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "campaign-sidequests/v1",
+  "items": [
+    {
+      "name": "沈园题诗壁",
+      "icon": "scroll",
+      "color": "#9c3b30",
+      "sidequest": "sq_shenyuan_ti",
+      "stats": { "shiming": 3 },
+      "source": "支线「沈园题壁」",
+      "use": "诗名 +3：惊鸿照影，题在伤心桥下。",
+      "description": "沈园一面粉墙，上有陆游醉笔题《钗头凤》，字痕被风雨蚀去一半。"
+    },
+    {
+      "name": "大散关箭镞",
+      "icon": "keepsake",
+      "color": "#5b6b7a",
+      "sidequest": "sq_dashanguan_jian",
+      "stats": { "ti": 4 },
+      "source": "支线「关前拾箭」",
+      "use": "铁马 +4：关下拾得旧箭镞，锈迹里犹带秋风。",
+      "description": "大散关冻土中拾得的一枚旧箭镞，锈色青绿，触之犹寒。"
+    },
+    {
+      "name": "山西村春社鼓",
+      "icon": "page",
+      "color": "#6c7a5d",
+      "sidequest": "sq_shanyuan_gushe",
+      "stats": { "shiming": 3 },
+      "source": "支线「春社留饮」",
+      "use": "诗名 +3：箫鼓追随，衣冠简朴古风存。",
+      "description": "山西村春社日，老农塞给陆游一面小皮鼓，鼓声闷闷的。"
+    }
+  ]
+}

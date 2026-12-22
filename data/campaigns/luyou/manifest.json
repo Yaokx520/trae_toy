@@ -110,6 +110,10 @@
     "places": "data/campaigns/luyou/places.json",
     "regions": "data/campaigns/luyou/regions.json",
     "foods": "data/campaigns/luyou/foods.json",
-    "people": "data/campaigns/luyou/people.json"
+    "people": "data/campaigns/luyou/people.json",
+    "portraits": "data/campaigns/luyou/portraits.json",
+    "realms": "data/campaigns/luyou/realms.json",
+    "sidequests": "data/campaigns/luyou/sidequests.json",
+    "souls": "data/campaigns/luyou/souls.json"
   }
 }

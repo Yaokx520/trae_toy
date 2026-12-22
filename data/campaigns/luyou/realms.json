@@ -1,0 +1,86 @@
+{
+  "schema": "campaign-realms/v1",
+  "realms": [
+    {
+      "id": "r_shenyuan_chunbo",
+      "name": "沈园 · 惊鸿照影",
+      "type": "故园忆旧",
+      "place": "kuaiji",
+      "art": "assets/paintings/r_luyou_shenyuan.jpg",
+      "entry": "伤心桥",
+      "scene": "绍兴二十五年春，陆游独坐沈园。桥下春波碧绿，一树梅花落尽。他与唐琬离异已十年，忽见她携婿赵士程过桥，欲语还休。",
+      "prompt": "惊鸿一瞥之间，先留住哪一片春波？",
+      "lines": ["城上斜阳画角哀，沈园非复旧池台。", "伤心桥下春波绿，曾是惊鸿照影来。"],
+      "cards": [
+        { "id": "qiao", "name": "桥", "text": "石桥拱在春水之上，桥影也随波晃动。", "color": "#7a6a55", "sound": "pluck" },
+        { "id": "bo", "name": "波", "text": "春波绿得像一块旧玉，映着斜阳。", "color": "#3f7a78", "sound": "water" },
+        { "id": "hong", "name": "鸿", "text": "唐琬的身影一闪，像惊鸿掠过水面。", "color": "#9c3b30", "sound": "goose" },
+        { "id": "mei", "name": "梅", "text": "梅花开过了，枝上只剩残萼。", "color": "#a89a82", "sound": "wind" },
+        { "id": "she", "name": "舍", "text": "园中的亭榭还在，题诗的墙已换了主人。", "color": "#8a6d3b", "sound": "chime" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "唐琬（园中）", "say": "务观，你也来游春。" },
+        { "card": "*", "who": "陆游", "say": "……园好大，无处话旧。" },
+        { "card": "hong", "who": "画外", "say": "惊鸿照影，照见的是当年的你。" },
+        { "card": "*", "who": "陆游", "say": "那就把这一园春波，题在墙上。" }
+      ],
+      "reward": { "poem": "shenyuan", "soul": "惊鸿照影", "stats": {"shiming": 4} },
+      "failText": "春波晃眼，影影绰绰，看不真切。改日再来。",
+      "echo": "重入此境：伤心桥下春波依旧，惊鸿已飞过了绍兴二十五年。"
+    },
+    {
+      "id": "r_dashanguan_tie ma",
+      "name": "大散关 · 铁马秋风",
+      "type": "边塞从军",
+      "place": "nancheng",
+      "art": "assets/paintings/r_luyou_dashanguan.jpg",
+      "entry": "大散关",
+      "scene": "乾道八年秋，陆游四十入南郑幕。他随王炎巡逻大散关，秋风铁马，雪压弓刀。这是他一生唯一真真切切站在抗金前线的日子。",
+      "prompt": "秋风铁马之间，先取哪一声入诗？",
+      "lines": ["早岁那知世事艰，中原北望气如山。", "楼船夜雪瓜洲渡，铁马秋风大散关。"],
+      "cards": [
+        { "id": "feng", "name": "风", "text": "秋风从秦岭刮下来，卷起戈壁的砂石。", "color": "#6c7a5d", "sound": "wind" },
+        { "id": "ma", "name": "马", "text": "战马喷着白气，蹄铁踏在冻土上。", "color": "#7a5c3e", "sound": "horse" },
+        { "id": "guan", "name": "关", "text": "大散关的城堞在雪色里只剩一道黑线。", "color": "#5b6b7a", "sound": "chime" },
+        { "id": "xue", "name": "雪", "text": "夜雪落在弓刀上，结成薄冰。", "color": "#c9d6e0", "sound": "pluck" },
+        { "id": "shan", "name": "山", "text": "秦岭连绵，北望中原，气涌如山。", "color": "#3f5e7a", "sound": "boat" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "王炎", "say": "务观，此关以北，便是故国。" },
+        { "card": "*", "who": "陆游", "say": "我若战死于此，愿埋骨关下。" },
+        { "card": "ma", "who": "马嘶", "say": "北望！北望！" },
+        { "card": "*", "who": "陆游", "say": "这一夜的铁马秋风，我记下了。" }
+      ],
+      "reward": { "poem": "shufen", "soul": "铁马秋风", "stats": {"shiming": 4, "ti": 2} },
+      "failText": "风大雪急，关前看不清道。回营再议。",
+      "echo": "重入此境：铁马仍在秋风里，关下雪又厚了一层。"
+    },
+    {
+      "id": "r_shanyuan_liuan",
+      "name": "山园 · 柳暗花明",
+      "type": "山野行旅",
+      "place": "shanyin",
+      "art": "assets/paintings/r_luyou_shanyuan.jpg",
+      "entry": "山西村",
+      "scene": "乾道三年，陆游罢官归山阴。腊月里游山西村，山水迂回，疑无去路，忽见柳暗花明又一村。农家留客，鸡豚社酒。",
+      "prompt": "山重水复之间，先往哪一村走去？",
+      "lines": ["山重水复疑无路，柳暗花明又一村。", "箫鼓追随春社近，衣冠简朴古风存。"],
+      "cards": [
+        { "id": "shan", "name": "山", "text": "青山一重重，把来路遮断。", "color": "#6c7a5d", "sound": "wind" },
+        { "id": "shui", "name": "水", "text": "溪水回环，石跳而过。", "color": "#3f7a78", "sound": "water" },
+        { "id": "liu", "name": "柳", "text": "柳色深暗，藏着一村人家。", "color": "#527f78", "sound": "pluck" },
+        { "id": "hua", "name": "花", "text": "山花明发，照见篱门。", "color": "#c9a84f", "sound": "chime" },
+        { "id": "cun", "name": "村", "text": "箫鼓相随，春社将近，衣冠简朴。", "color": "#9c3b30", "sound": "boat" }
+      ],
+      "dialogue": [
+        { "card": "*", "who": "老农", "say": "相公，前面走不得了，随我回村喝一杯。" },
+        { "card": "*", "who": "陆游", "say": "山重水复，竟还有这一村。" },
+        { "card": "hua", "who": "画外", "say": "花明处，便是去路。" },
+        { "card": "*", "who": "陆游", "say": "这一村的箫鼓，我记下了。" }
+      ],
+      "reward": { "poem": "you_shanyuan", "soul": "柳暗花明", "stats": {"shiming": 4} },
+      "failText": "山水回环，一时迷了路。慢慢走。",
+      "echo": "重入此境：柳色依旧深暗，花明处又是一村。"
+    }
+  ]
+}
