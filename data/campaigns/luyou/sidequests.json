@@ -6,7 +6,9 @@
       "icon": "scroll",
       "color": "#9c3b30",
       "sidequest": "sq_shenyuan_ti",
-      "stats": { "shiming": 3 },
+      "stats": {
+        "shiming": 3
+      },
       "source": "支线「沈园题壁」",
       "use": "诗名 +3：惊鸿照影，题在伤心桥下。",
       "description": "沈园一面粉墙，上有陆游醉笔题《钗头凤》，字痕被风雨蚀去一半。"
@@ -16,7 +18,9 @@
       "icon": "keepsake",
       "color": "#5b6b7a",
       "sidequest": "sq_dashanguan_jian",
-      "stats": { "ti": 4 },
+      "stats": {
+        "ti": 4
+      },
       "source": "支线「关前拾箭」",
       "use": "铁马 +4：关下拾得旧箭镞，锈迹里犹带秋风。",
       "description": "大散关冻土中拾得的一枚旧箭镞，锈色青绿，触之犹寒。"
@@ -26,10 +30,209 @@
       "icon": "page",
       "color": "#6c7a5d",
       "sidequest": "sq_shanyuan_gushe",
-      "stats": { "shiming": 3 },
+      "stats": {
+        "shiming": 3
+      },
       "source": "支线「春社留饮」",
       "use": "诗名 +3：箫鼓追随，衣冠简朴古风存。",
       "description": "山西村春社日，老农塞给陆游一面小皮鼓，鼓声闷闷的。"
+    },
+    {
+      "name": "抚州粥棚粥碗",
+      "icon": "keepsake",
+      "color": "#9c3b30",
+      "sidequest": "sq_fuzhou_zhoupeng",
+      "stats": {
+        "shiming": 3
+      },
+      "source": "支线「抚州粥棚」",
+      "use": "诗名 +3：开仓放粮，救活几万人。",
+      "description": "抚州大水时用过的粗瓷粥碗，碗沿有一道裂纹。"
+    },
+    {
+      "name": "剑南诗稿残页",
+      "icon": "scroll",
+      "color": "#5b6b7a",
+      "sidequest": "sq_jiannan_yixiang",
+      "stats": {
+        "shiming": 4
+      },
+      "source": "支线「剑南遗响」",
+      "use": "诗名 +4：《示儿》那首诗，字是歪的。",
+      "description": "陆游最后一首诗的残页，墨迹已淡，字是歪的。"
+    }
+  ],
+  "sidequests": [
+    {
+      "id": "sq_fuzhou_zhoupeng",
+      "name": "抚州粥棚",
+      "trigger": "jiankang",
+      "triggerText": "抚州城外，大水刚退，粥棚还冒着热气。",
+      "art": "assets/paintings/r_luyou_chunyu.jpg",
+      "color": "#9c3b30",
+      "sound": "pluck",
+      "flag": "sq_fuzhou_zhoupeng_done",
+      "mode": "救灾轶事",
+      "cond": {
+        "ti": 40
+      },
+      "rewards": [
+        "抚州粥棚粥碗"
+      ],
+      "chapters": [
+        {
+          "title": "开仓",
+          "text": "幕僚劝你等朝廷批文，你看着城外白茫茫的水面，知道批文到了人也饿死了。",
+          "choices": [
+            {
+              "text": "强行开仓放粮",
+              "reply": "粮食一担担挑出粮仓，百姓排队领粥。你知道这一担粮，换的是罢官。",
+              "cond": {
+                "ti": 40
+              },
+              "effect": {
+                "ti": -5,
+                "shiming": 3
+              }
+            },
+            {
+              "text": "等批文，先设粥棚自救",
+              "reply": "粥棚用的是自家的粮。你把王氏的陪嫁也当了。",
+              "cond": {
+                "qian": 50
+              },
+              "effect": {
+                "qian": -20,
+                "shiming": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "粥棚",
+          "text": "老妇跪在你面前，说：官人，这碗粥，我们记一辈子。你扶起她，说：不用记，好好活着就是记。",
+          "choices": [
+            {
+              "text": "把自己的俸禄拿出来",
+              "reply": "俸禄不多，可粥棚多支了三天。",
+              "cond": {
+                "qian": 60
+              },
+              "effect": {
+                "qian": -10,
+                "shiming": 3
+              }
+            },
+            {
+              "text": "每日亲自盛粥",
+              "reply": "你的手在抖，百姓说：官人，你瘦了。",
+              "cond": {
+                "ti": 50
+              },
+              "effect": {
+                "ti": -3,
+                "shiming": 4
+              }
+            }
+          ]
+        },
+        {
+          "title": "罢官",
+          "text": "弹劾文书到了。罪名是擅权救灾。百姓在路边跪了一路，你没有回头。",
+          "choices": [
+            {
+              "text": "回头看一眼抚州城",
+              "reply": "城墙上的水痕还在退。你记住这一眼，后来写进了诗里。",
+              "effect": {
+                "shiming": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_jiannan_yixiang",
+      "name": "剑南遗响",
+      "trigger": "shanyin",
+      "triggerText": "老学庵，陆游死后，儿子陆子虞整理父亲的诗稿。",
+      "art": "assets/paintings/r_luyou_shier.jpg",
+      "color": "#5b6b7a",
+      "sound": "chime",
+      "flag": "sq_jiannan_yixiang_done",
+      "mode": "身后轶事",
+      "cond": {
+        "shiming": 30
+      },
+      "rewards": [
+        "剑南诗稿残页"
+      ],
+      "chapters": [
+        {
+          "title": "抄稿",
+          "text": "陆子虞把《剑南诗稿》抄了三份。一份藏在老学庵，一份寄给临安，一份埋在墓旁。",
+          "choices": [
+            {
+              "text": "抄到《示儿》那首，手抖了",
+              "reply": "父亲最后那首诗，字是歪的。你照着歪字抄，抄了三遍。",
+              "cond": {
+                "shiming": 30
+              },
+              "effect": {
+                "shiming": 3
+              }
+            },
+            {
+              "text": "把父亲常用的笔用布包好",
+              "reply": "笔杆上有父亲的手汗，你摸着它，像摸着父亲的手。",
+              "effect": {
+                "shiming": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "摆粥",
+          "text": "王氏每天还摆两碗粥。一碗自己喝，一碗放在对面。对面没有人。",
+          "choices": [
+            {
+              "text": "问母亲为什么摆两碗",
+              "reply": "母亲说：你父亲每天早上写一首诗。从今天起，你每天早上写一首。替他写。",
+              "effect": {
+                "shiming": 2
+              }
+            },
+            {
+              "text": "默默把对面那碗收走",
+              "reply": "母亲看了你一眼，没有说话。第二天，她还是摆两碗。",
+              "effect": {
+                "ti": 1
+              }
+            }
+          ]
+        },
+        {
+          "title": "梅下",
+          "text": "你在墓旁的梅树下坐了很久。风吹过梅枝，落了一肩的花瓣。",
+          "choices": [
+            {
+              "text": "把父亲的诗读一遍",
+              "reply": "从《钗头凤》读到《示儿》。读到「王师北定中原日」，你的眼泪掉在花瓣上。",
+              "cond": {
+                "shiming": 40
+              },
+              "effect": {
+                "shiming": 4,
+                "collect": {
+                  "poem": [
+                    "shier"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
