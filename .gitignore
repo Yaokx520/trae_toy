@@ -1,0 +1,4 @@
+.uploads/
+.trae-html-share-packages/
+*.zip
+.DS_Store
