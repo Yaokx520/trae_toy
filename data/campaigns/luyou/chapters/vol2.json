@@ -80,8 +80,11 @@
       "no": "第一章",
       "era": "南宋·乾道六年",
       "date": "1170",
-      "place": "kuaiji",
-      "art": "mountain"
+      "place": "jiankang",
+      "art": "mountain",
+      "places": [
+        "jiankang"
+      ]
     },
     {
       "id": "v2c2",
@@ -156,7 +159,11 @@
       "era": "南宋·乾道至淳熙",
       "date": "1171—1173",
       "place": "chengdu",
-      "art": "river"
+      "art": "river",
+      "places": [
+        "chengdu",
+        "emei"
+      ]
     },
     {
       "id": "v2c3",
@@ -233,7 +240,10 @@
       "era": "南宋·乾道八年",
       "date": "1172",
       "place": "nancheng",
-      "art": "mountain"
+      "art": "mountain",
+      "places": [
+        "nancheng"
+      ]
     }
   ]
 }

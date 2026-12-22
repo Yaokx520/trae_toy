@@ -88,7 +88,10 @@
       "era": "北宋·宣和七年至绍兴",
       "date": "1125—1145",
       "place": "shanyin",
-      "art": "bamboo"
+      "art": "bamboo",
+      "places": [
+        "shanyin"
+      ]
     },
     {
       "id": "v1c2",
@@ -167,7 +170,10 @@
       "era": "南宋·绍兴",
       "date": "约1140年代",
       "place": "linan",
-      "art": "river"
+      "art": "river",
+      "places": [
+        "linan"
+      ]
     },
     {
       "id": "v1c3",
@@ -249,7 +255,11 @@
       "era": "南宋·绍兴二十五年",
       "date": "1155",
       "place": "kuaiji",
-      "art": "bamboo"
+      "art": "bamboo",
+      "places": [
+        "kuaiji",
+        "jiankang"
+      ]
     }
   ]
 }
