@@ -114,6 +114,7 @@
     "portraits": "data/campaigns/luyou/portraits.json",
     "realms": "data/campaigns/luyou/realms.json",
     "sidequests": "data/campaigns/luyou/sidequests.json",
-    "souls": "data/campaigns/luyou/souls.json"
+    "souls": "data/campaigns/luyou/souls.json",
+    "branches": "data/campaigns/luyou/branches.json"
   }
 }

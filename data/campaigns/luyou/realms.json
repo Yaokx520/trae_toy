@@ -24,7 +24,7 @@
         { "card": "hong", "who": "画外", "say": "惊鸿照影，照见的是当年的你。" },
         { "card": "*", "who": "陆游", "say": "那就把这一园春波，题在墙上。" }
       ],
-      "reward": { "poem": "shenyuan", "soul": "惊鸿照影", "stats": {"shiming": 4} },
+      "reward": { "poem": "shenyuan", "food": "shenyuan_meihua", "soul": "惊鸿照影", "stats": {"shiming": 4} },
       "failText": "春波晃眼，影影绰绰，看不真切。改日再来。",
       "echo": "重入此境：伤心桥下春波依旧，惊鸿已飞过了绍兴二十五年。"
     },
@@ -51,7 +51,7 @@
         { "card": "ma", "who": "马嘶", "say": "北望！北望！" },
         { "card": "*", "who": "陆游", "say": "这一夜的铁马秋风，我记下了。" }
       ],
-      "reward": { "poem": "shufen", "soul": "铁马秋风", "stats": {"shiming": 4, "ti": 2} },
+      "reward": { "poem": "shufen", "food": "dashan_guan", "soul": "铁马秋风", "stats": {"shiming": 4, "ti": 2} },
       "failText": "风大雪急，关前看不清道。回营再议。",
       "echo": "重入此境：铁马仍在秋风里，关下雪又厚了一层。"
     },
@@ -78,7 +78,7 @@
         { "card": "hua", "who": "画外", "say": "花明处，便是去路。" },
         { "card": "*", "who": "陆游", "say": "这一村的箫鼓，我记下了。" }
       ],
-      "reward": { "poem": "you_shanyuan", "soul": "柳暗花明", "stats": {"shiming": 4} },
+      "reward": { "poem": "you_shanyuan", "food": "emei_xueya", "soul": "柳暗花明", "stats": {"shiming": 4} },
       "failText": "山水回环，一时迷了路。慢慢走。",
       "echo": "重入此境：柳色依旧深暗，花明处又是一村。"
     }

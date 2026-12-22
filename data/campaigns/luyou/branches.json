@@ -1,0 +1,95 @@
+{
+  "schema": "campaign-branches/v1",
+  "branches": [
+    {
+      "id": "b_v1c1_luyu",
+      "chapter": "v1c1",
+      "page": "v1c1p2",
+      "text": "陪母亲煮一碗鉴湖鲈鱼莼菜羹",
+      "reply": "莼菜滑入舌根，鲈鱼细如银丝。陆游七岁便知，这碗羹的来路要记一辈子。",
+      "cond": { "notFlags": ["done_v1c1_luyu"] },
+      "effect": { "ti": 1, "food": { "id": "shanyin_luyu", "action": "tasted" }, "flags": ["done_v1c1_luyu"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c2_zhuyu",
+      "chapter": "v1c2",
+      "page": "v1c2p3",
+      "text": "重阳日在临安街头买一束茱萸、一杯菊花酒",
+      "reply": "茱萸插鬓，菊花满头。陆游在临安应试的焦虑，被一杯酒冲淡了些。",
+      "cond": { "notFlags": ["done_v1c2_zhuyu"] },
+      "effect": { "shiming": 1, "food": { "id": "linan_zhuyu", "action": "bought" }, "flags": ["done_v1c2_zhuyu"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v1c3_meihua",
+      "chapter": "v1c3",
+      "page": "v1c3p3",
+      "text": "在沈园梅树下独饮一杯，题诗于壁",
+      "reply": "梅花落尽，春波依旧。陆游把《钗头凤》题在墙上，字痕被风雨蚀去一半。",
+      "cond": { "notFlags": ["done_v1c3_meihua"] },
+      "effect": { "shiming": 2, "food": { "id": "shenyuan_meihua", "action": "shared" }, "flags": ["done_v1c3_meihua"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c1_jiang",
+      "chapter": "v2c1",
+      "page": "v2c1p2",
+      "text": "夔州任上，就着峡江风饮一杯剑南烧春",
+      "reply": "酒色如琥珀，入喉温热。陆游在夔州的孤独，被这杯剑南酒稍稍安抚。",
+      "cond": { "notFlags": ["done_v2c1_jiang"] },
+      "effect": { "ti": 1, "food": { "id": "jiannan_jiu", "action": "tasted" }, "flags": ["done_v2c1_jiang"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c2_shujin",
+      "chapter": "v2c2",
+      "page": "v2c2p3",
+      "text": "在成都锦官城看织工织一匹鸳鸯蜀锦",
+      "reply": "锦面流光，鸳鸯欲飞。陆游在成都三年，蜀锦的纹理映在他的诗里。",
+      "cond": { "notFlags": ["done_v2c2_shujin"] },
+      "effect": { "shiming": 2, "collect": { "food": ["chengdu_shujin"] }, "flags": ["done_v2c2_shujin"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c3_larou",
+      "chapter": "v2c3",
+      "page": "v2c3p2",
+      "text": "军中伙夫切一盘南郑腊肉下酒",
+      "reply": "腊肉肥瘦相间，蘸料辛辣。陆游在南郑的军营里，第一次尝到西北的粗粝风味。",
+      "cond": { "notFlags": ["done_v2c3_larou"] },
+      "effect": { "ti": 2, "food": { "id": "nancheng_larou", "action": "cooked" }, "flags": ["done_v2c3_larou"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v2c3_dashanguan",
+      "chapter": "v2c3",
+      "page": "v2c3p4",
+      "text": "大散关前拾一枚旧箭镞，系在腰间",
+      "reply": "箭镞锈色青绿，触之犹寒。陆游把它当作战地纪念，此后六十年常常摩挲。",
+      "cond": { "notFlags": ["done_v2c3_dashan"] },
+      "effect": { "ti": 1, "collect": { "food": ["dashan_guan"], "item": "dashan_arrow" }, "flags": ["done_v2c3_dashan"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c1_xueya",
+      "chapter": "v3c1",
+      "page": "v3c1p2",
+      "text": "山阴闲居时，泡一碗峨眉雪芽茶",
+      "reply": "茶叶在青瓷杯中舒展，汤色清澈。陆游二十年闲居，这碗茶陪他写了上万首诗。",
+      "cond": { "notFlags": ["done_v3c1_xueya"] },
+      "effect": { "shiming": 1, "food": { "id": "emei_xueya", "action": "tasted" }, "flags": ["done_v3c1_xueya"] },
+      "next": "#stay"
+    },
+    {
+      "id": "b_v3c2_qinhuai",
+      "chapter": "v3c2",
+      "page": "v3c2p1",
+      "text": "回忆建康秦淮河畔，一盘薄切鱼鲙",
+      "reply": "鱼片如纸透亮，姜丝葱丝铺面。陆游晚年忆及建康，只记得这一味秦淮鱼鲙。",
+      "cond": { "notFlags": ["done_v3c2_qinhuai"] },
+      "effect": { "shiming": 1, "collect": { "food": ["jiankang_qinhuai"] }, "flags": ["done_v3c2_qinhuai"] },
+      "next": "#stay"
+    }
+  ]
+}
