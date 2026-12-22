@@ -703,6 +703,39 @@ a { color: var(--cinnabar); }
   text-shadow: 0 1px 2px rgba(0,0,0,.3);
   box-shadow: 0 2px 10px rgba(30, 90, 160, .4);
 }
+
+/* ── 定位锚点：链接跳转后在底图对应位置落下一枚轻量朱印 ── */
+.map-focus-mark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 0;
+  background: color-mix(in srgb, var(--paper) 88%, #fff 12%);
+  border: 2px solid #9C3B30;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(60, 30, 20, .3);
+  pointer-events: none;
+  animation: mapFocusPulse 1.8s ease-out infinite;
+}
+.map-focus-mark::before {
+  content: ''; position: absolute; inset: 3px;
+  border: 1px solid rgba(156, 59, 48, .55);
+  border-radius: 1px;
+}
+.map-focus-mark i {
+  font-style: normal;
+  font-family: var(--font-map);
+  font-size: 14px; line-height: 1;
+  letter-spacing: .02em;
+  color: #9C3B30; font-weight: 700;
+}
+@keyframes mapFocusPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(156, 59, 48, .45), 0 2px 8px rgba(60,30,20,.3); }
+  70%  { box-shadow: 0 0 0 14px rgba(156, 59, 48, 0), 0 2px 8px rgba(60,30,20,.3); }
+  100% { box-shadow: 0 0 0 0 rgba(156, 59, 48, 0), 0 2px 8px rgba(60,30,20,.3); }
+}
+
 .map-plate-lower { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
 .map-plate-lower .map-dot,
 .map-plate-lower .food-dot { pointer-events: auto; }

@@ -277,9 +277,12 @@
   }
 
   function jumpToPlace(placeId) {
-    var ch = Data.chapters.filter(function (c) { return c.place === placeId; })[0];
-    if (!ch) { U.toast('这条路上还没有写下的章回'); return; }
-    global.App.toGame(ch.id);
+    /* 直接定位到舆图上对应位置：选中该地、展开右侧栏、滚动居中到标记 */
+    selected = placeId;
+    selectedRegion = null;
+    M.render();
+    var b = U.$('.map-focus-mark', U.$('#mapSvgBox'));
+    if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
   }
 
   function dotHtml(p) {
@@ -317,23 +320,6 @@
       '</button>';
   }
 
-  /* 路线层：有据可画实线，仅起讫可考画虚线（route.dash）并注明路线示意 */
-  function routesHtml(cfg) {
-    if (!cfg.routes || !cfg.routes.length) return '';
-    var paths = cfg.routes.map(function (r) {
-      var a = pinXY(r.from), b = pinXY(r.to);
-      if (!a || !b) return '';
-      var cls = 'map-route' + (r.dash ? ' dash' : '') + (r.kind ? ' route-' + r.kind : '');
-      var title = r.label || (r.dash ? '路线示意' : '行旅路线');
-      return '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) +
-        '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"><title>' + U.esc(title) + '</title></line>';
-    }).join('');
-    var hasDash = cfg.routes.some(function (r) { return r.dash; });
-    return '<svg class="map-routes" viewBox="0 0 ' + cfg.w + ' ' + cfg.h + '" preserveAspectRatio="none" aria-hidden="true">' +
-      paths + '</svg>' +
-      (hasDash ? '<p class="map-route-legend"><i class="lg-solid"></i>有据路线　<i class="lg-dash"></i>路线示意（仅知起讫）</p>' : '');
-  }
-
   function foodDotHtml(p, agg) {
     var style = pinStyle(p.id);
     if (!style || !agg) return '';
@@ -348,6 +334,17 @@
   function foodLayerHtml() {
     var agg = foodAgg();
     return Data.places.map(function (p) { return foodDotHtml(p, agg[p.id]); }).join('');
+  }
+
+  /* 定位锚点：链接跳转/「走到这里」时，在底图对应位置落一枚轻量标记并滚动居中 */
+  function focusMarkHtml(id) {
+    if (!id) return '';
+    var p = placeById(id);
+    if (!p) return '';
+    var style = pinStyle(id);
+    if (!style) return '';
+    var name = p.short || String(p.hist || '').replace(/[（(].*$/, '').slice(0, 3);
+    return '<span class="map-focus-mark" style="' + style + '" aria-hidden="true"><i>' + U.esc(name) + '</i></span>';
   }
 
   function applyZoom() {
@@ -367,7 +364,7 @@
   M.focusPlace = function (id) {
     selected = id;
     M.render();
-    var b = U.$('.map-dot[data-place="' + id + '"]', U.$('#mapSvgBox'));
+    var b = U.$('.map-focus-mark', U.$('#mapSvgBox'));
     if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
     var p = placeById(id);
     if (p) { renderSide(p); placeDetail(p); }
@@ -398,8 +395,8 @@
       '<button type="button" id="mapZoomFit" aria-label="整图">整</button></div>' +
       '<div class="map-plate' + (foodOn ? ' food-layer-on' : '') + '">' +
       base +
-      routesHtml(cfg) +
       regionLinks +
+      focusMarkHtml(selected) +
       (foodOn ? '<div class="map-plate-lower">' + foodLayerHtml() + '</div>' : '') +
       '</div>';
 
@@ -429,7 +426,6 @@
         selected = pid;
         Audio.play('click');
         U.$$('.food-dot', box).forEach(function (x) { x.classList.toggle('sel', x === b); });
-        U.$$('.map-dot', box).forEach(function (x) { x.classList.toggle('sel', x.dataset.place === pid); });
         var list = Data.foodsOfPlace(pid);
         renderSide(placeById(pid));
         if (list.length === 1 && global.Tools.openFood) global.Tools.openFood(list[0].id);
