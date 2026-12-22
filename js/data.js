@@ -57,7 +57,11 @@
         list.forEach(function (item) { raw[item.k] = item.json; });
 
         volumes.forEach(function (v) {
-          (((raw[v] || {}).chapters) || []).forEach(function (ch) {
+          var volDoc = raw[v] || {};
+          ((volDoc.chapters) || []).forEach(function (ch) {
+            /* 章节级缺 volume/volumeTitle 时，从卷文件级字段回退补全 */
+            if (!ch.volume) ch.volume = volDoc.volume || ('卷' + ({ v1: '一', v2: '二', v3: '三', v4: '四' }[v] || v));
+            if (!ch.volumeTitle) ch.volumeTitle = volDoc.volumeTitle || volDoc.volTitle || '';
             D.chapters.push(ch);
             D.chapterOrder.push(ch.id);
             D.chapterById[ch.id] = ch;
