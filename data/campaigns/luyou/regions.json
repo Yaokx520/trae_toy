@@ -1,0 +1,90 @@
+{
+  "regions": [
+    {
+      "id": "liangzhe-dong",
+      "hist": "两浙东路",
+      "short": "两浙东路",
+      "x": 0.55,
+      "y": 0.53,
+      "seat": "绍兴府",
+      "note": "南宋时越州升为绍兴府，陆游故里。",
+      "intro": "陆游的山阴故里，鉴湖、若耶溪、沈园都在这里。他一生八次返乡，最爱的还是这里的鲈鱼与莼菜。",
+      "places": [
+        "shanyin",
+        "kuaiji"
+      ],
+      "foods": [
+        "shanyin_luyu",
+        "shenyuan_meihua"
+      ]
+    },
+    {
+      "id": "liangzhe-xi",
+      "hist": "两浙西路",
+      "short": "两浙西路",
+      "x": 0.52,
+      "y": 0.48,
+      "seat": "临安府",
+      "note": "南宋行在，政治中心。",
+      "intro": "临安是陆游初入仕途的起点，也是他两次被罢官的地方。西湖的藕花、断桥的残雪，都在他诗里。",
+      "places": [
+        "linan"
+      ],
+      "foods": [
+        "linan_zhuyu"
+      ]
+    },
+    {
+      "id": "lizhou",
+      "hist": "利州路",
+      "short": "利州路",
+      "x": 0.28,
+      "y": 0.35,
+      "seat": "兴元府",
+      "note": "南宋西北边防前线，陆游从军之地。",
+      "intro": "南郑是陆游一生唯一从军的地方。他在汉中巡逻大散关，骑马射猎，写下《书愤》《诉衷情》。",
+      "places": [
+        "nancheng"
+      ],
+      "foods": [
+        "nancheng_larou",
+        "dashan_guan"
+      ]
+    },
+    {
+      "id": "chengdufu-lu",
+      "hist": "成都府路",
+      "short": "成都府路",
+      "x": 0.17,
+      "y": 0.5,
+      "seat": "成都府",
+      "note": "南宋西南重镇，陆游参议蜀中。",
+      "intro": "成都的蜀锦、峨眉的雪、剑南的酒，是陆游中年最快乐的三年。他在成都写《剑南诗稿》。",
+      "places": [
+        "chengdu",
+        "emei"
+      ],
+      "foods": [
+        "chengdu_shujin",
+        "emei_xueya",
+        "jiannan_jiu"
+      ]
+    },
+    {
+      "id": "jiangnan-dong",
+      "hist": "江南东路",
+      "short": "江南东路",
+      "x": 0.48,
+      "y": 0.42,
+      "seat": "建康府",
+      "note": "南宋陪都，陆游严州任上。",
+      "intro": "建康是陆游晚年任职的地方。他在严州编《剑南诗稿》，在秦淮河边想中原。",
+      "places": [
+        "jiankang"
+      ],
+      "foods": [
+        "jiankang_qinhuai"
+      ]
+    }
+  ]
+}

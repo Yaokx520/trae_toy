@@ -16,8 +16,11 @@
       "id": "luyou",
       "name": "陆游篇",
       "title": "陆放翁的剑南食话",
-      "blurb": "预留位",
-      "status": "planned"
+      "blurb": "剑南万里，铁马冰河，家祭无忘告乃翁",
+      "meta": "四卷十六章 · 五处路印 · 九味食货",
+      "quote": "王师北定中原日，家祭无忘告乃翁",
+      "coverImage": "assets/campaigns/luyou-cover.jpg",
+      "status": "playable"
     },
     {
       "id": "linhong",

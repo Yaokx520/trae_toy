@@ -565,7 +565,7 @@ a { color: var(--cinnabar); }
 .map-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .map-head h2 { font-size: 20px; letter-spacing: .3em; }
 .map-head-actions { display: flex; gap: 8px; }
-.map-wrap { flex: 1; display: flex; gap: 18px; margin-top: 14px; min-height: 0; }
+.map-wrap { flex: 1; display: flex; gap: 14px; margin-top: 14px; min-height: 0; }
 .map-svg-box {
   flex: 1 1 auto;
   border: 1px solid var(--rule); border-radius: var(--r);
@@ -573,23 +573,38 @@ a { color: var(--cinnabar); }
   position: relative; overflow: auto; padding: 0; min-width: 0;
   -webkit-overflow-scrolling: touch;
 }
+/* 右侧竖排印章列表 */
 .map-side {
-  flex: 0 0 340px;
+  flex: 0 0 220px;
   border: 1px solid var(--rule); border-radius: var(--r);
   background: color-mix(in srgb, var(--paper) 90%, #fff 10%);
-  padding: 16px; overflow: auto; font-size: 13.5px; line-height: 1.85;
+  padding: 14px 10px; overflow-y: auto; overflow-x: hidden;
+  font-size: 13px; line-height: 1.8;
+  display: flex; flex-direction: column; gap: 4px;
 }
-.map-side h3 { font-size: 16px; letter-spacing: .1em; margin-bottom: 2px; }
-.map-side .ms-sub { color: var(--ink-3); font-size: 12px; letter-spacing: .08em; margin-bottom: 10px; }
-.map-side dl { display: grid; grid-template-columns: 4.2em 1fr; gap: 4px 10px; margin: 10px 0 12px; font-size: 13px; }
+.map-side h3 { font-size: 15px; letter-spacing: .1em; margin-bottom: 4px; text-align: center; }
+.map-side .ms-sub { color: var(--ink-3); font-size: 11px; letter-spacing: .06em; margin-bottom: 8px; text-align: center; }
+.map-side dl { display: grid; grid-template-columns: 3.8em 1fr; gap: 3px 8px; margin: 8px 0 10px; font-size: 12px; }
 .map-side dt { color: var(--ink-3); }
 .map-side dd { margin: 0; color: var(--ink-2); }
-.map-side .ms-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.map-side .ms-stories { margin-top: 14px; display: grid; gap: 10px; }
-.map-side .ms-story { border-top: 1px dashed var(--rule); padding-top: 8px; }
+.map-side .ms-actions { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+.map-side .ms-actions .btn { width: 100%; text-align: center; margin: 0; font-size: 12px; padding: 6px 8px; }
+.map-side .ms-stories { margin-top: 12px; display: grid; gap: 8px; }
+.map-side .ms-story { border-top: 1px dashed var(--rule); padding-top: 6px; }
 .map-side .ms-story b { color: var(--cinnabar); font-weight: 600; }
-.map-side .ms-story p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
-.map-tip { text-align: center; color: var(--ink-3); font-size: 12px; margin-top: 12px; letter-spacing: .06em; }
+.map-side .ms-story p { margin: 3px 0 0; font-size: 12px; color: var(--ink-2); }
+.map-tip { text-align: center; color: var(--ink-3); font-size: 11px; margin-top: 10px; letter-spacing: .06em; }
+
+/* 右侧路列表竖排按钮 */
+.ms-regions {
+  display: flex; flex-direction: column; gap: 3px;
+  margin: 6px 0;
+}
+.ms-regions .btn { font-size: 11px; padding: 4px 6px; text-align: left; }
+.ms-place-list { display: flex; flex-direction: column; gap: 3px; }
+.ms-place-list .btn { font-size: 11px; padding: 4px 6px; text-align: left; margin: 0; }
+.ms-food-list { display: flex; flex-direction: column; gap: 3px; }
+.ms-food-list .btn { font-size: 11px; padding: 4px 6px; text-align: left; margin: 0; }
 
 .map-source {
   margin: 10px 0 0; text-align: center;

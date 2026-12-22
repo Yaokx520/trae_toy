@@ -1,0 +1,111 @@
+{
+  "schema": "campaign-manifest/v1",
+  "id": "luyou",
+  "name": "陆游篇",
+  "title": "陆放翁的剑南食话",
+  "subtitle": "剑南万里，铁马冰河，家祭无忘告乃翁",
+  "coverSub": "绍兴初遇，蜀道从军，山园晚晴，剑南诗稿八千卷。跟着陆游的足迹，行南宋路，尝剑南味，读心底诗。",
+  "kicker": "择一卷 · 入一生",
+  "tocTip": "卷一 剑南初声　卷二 蜀道从军　卷三 山园晚晴　卷四 老学庵诗",
+  "coverQuote": "王师北定中原日，家祭无忘告乃翁",
+  "coverImage": "assets/campaigns/luyou-cover.jpg",
+  "coverImageAlt": "水墨南宋山水：雨巷、石桥、乌篷船与一盏灯",
+  "coverTitle": {
+    "leadA": "陆",
+    "join": "·",
+    "leadB": "务观",
+    "tail": "的剑南食话"
+  },
+  "coverFoot": "南宋 · 山阴至蜀中 · 四卷十六章",
+  "dynasty": "宋",
+  "storageKey": "luyou.v1",
+  "campaignKey": "luyou",
+  "protagonists": [
+    "luyou"
+  ],
+  "startWho": "luyou",
+  "startChapter": "v1c1",
+  "introTracks": [],
+  "mapTitle": "陆放翁的剑南食话",
+  "mapTip": "先点蓝色路印，听守图人讲这一路的山川与食货；再点州郡朱印，看陆游在这一城的故事。",
+  "map": {
+    "src": "assets/map/luyou-map.png",
+    "width": 1400,
+    "height": 797,
+    "sourceName": "南宋行政区划图（公元1208年）",
+    "sourceUrl": "",
+    "guide": {
+      "name": "守图人",
+      "sub": "展南宋舆图，考山川地名，记剑南食货源流。",
+      "intro": "这图上的朱印，是陆务观一生走过的州郡。印色淡的，他还没到；印色实的，已经落过脚、吃过饭、写过诗。"
+    },
+    "routes": [
+      {
+        "from": "shanyin",
+        "to": "kuaiji",
+        "dash": false,
+        "label": "山阴故里"
+      },
+      {
+        "from": "kuaiji",
+        "to": "linan",
+        "dash": true,
+        "label": "临安应试"
+      },
+      {
+        "from": "linan",
+        "to": "kuaiji",
+        "dash": true,
+        "label": "被迫返乡"
+      },
+      {
+        "from": "kuaiji",
+        "to": "nancheng",
+        "dash": true,
+        "label": "蜀道从军"
+      },
+      {
+        "from": "nancheng",
+        "to": "chengdu",
+        "dash": false,
+        "label": "成都参议"
+      },
+      {
+        "from": "chengdu",
+        "to": "emei",
+        "dash": true,
+        "label": "峨眉游历"
+      },
+      {
+        "from": "emei",
+        "to": "kuaiji",
+        "dash": true,
+        "label": "东归山阴"
+      },
+      {
+        "from": "kuaiji",
+        "to": "jiankang",
+        "dash": true,
+        "label": "严州任上"
+      },
+      {
+        "from": "jiankang",
+        "to": "kuaiji",
+        "dash": false,
+        "label": "晚年归越"
+      }
+    ]
+  },
+  "files": {
+    "places": "data/campaigns/luyou/places.json",
+    "regions": "data/campaigns/luyou/regions.json",
+    "foods": "data/campaigns/luyou/foods.json",
+    "chapters": {
+      "v1": "data/campaigns/luyou/chapters/vol1.json",
+      "v2": "data/campaigns/luyou/chapters/vol2.json",
+      "v3": "data/campaigns/luyou/chapters/vol3.json",
+      "v4": "data/campaigns/luyou/chapters/vol4.json"
+    },
+    "people": "data/campaigns/luyou/people.json"
+  }
+}

@@ -46,8 +46,8 @@
         }
       ],
       "map": {
-        "x": 0.265,
-        "y": 0.595
+        "x": 0.13,
+        "y": 0.62
       },
       "unlockChapter": "v1c1",
       "interactives": [
@@ -102,8 +102,8 @@
         }
       ],
       "map": {
-        "x": 0.268,
-        "y": 0.555
+        "x": 0.14,
+        "y": 0.58
       },
       "unlockChapter": "v1c1",
       "interactives": [
@@ -153,8 +153,8 @@
         }
       ],
       "map": {
-        "x": 0.555,
-        "y": 0.405
+        "x": 0.3,
+        "y": 0.35
       },
       "unlockChapter": "v1c3",
       "interactives": [
@@ -214,8 +214,8 @@
         }
       ],
       "map": {
-        "x": 0.435,
-        "y": 0.425
+        "x": 0.24,
+        "y": 0.34
       },
       "unlockChapter": "v1c4",
       "interactives": [
@@ -286,8 +286,8 @@
         }
       ],
       "map": {
-        "x": 0.605,
-        "y": 0.38
+        "x": 0.38,
+        "y": 0.33
       },
       "unlockChapter": "v1c2",
       "interactives": [
@@ -361,8 +361,8 @@
         }
       ],
       "map": {
-        "x": 0.815,
-        "y": 0.625
+        "x": 0.54,
+        "y": 0.57
       },
       "unlockChapter": "v2c1",
       "interactives": [
@@ -437,8 +437,8 @@
         }
       ],
       "map": {
-        "x": 0.765,
-        "y": 0.365
+        "x": 0.48,
+        "y": 0.28
       },
       "unlockChapter": "v2c2",
       "interactives": [
@@ -502,8 +502,8 @@
         }
       ],
       "map": {
-        "x": 0.705,
-        "y": 0.435
+        "x": 0.46,
+        "y": 0.36
       },
       "unlockChapter": "v2c3",
       "interactives": [
@@ -563,8 +563,8 @@
         }
       ],
       "map": {
-        "x": 0.812,
-        "y": 0.605
+        "x": 0.53,
+        "y": 0.54
       },
       "unlockChapter": "v2c4",
       "interactives": [
@@ -656,8 +656,8 @@
         }
       ],
       "map": {
-        "x": 0.655,
-        "y": 0.575
+        "x": 0.43,
+        "y": 0.53
       },
       "unlockChapter": "v3c1",
       "interactives": [
@@ -722,8 +722,8 @@
         }
       ],
       "map": {
-        "x": 0.755,
-        "y": 0.54
+        "x": 0.47,
+        "y": 0.45
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -780,8 +780,8 @@
         }
       ],
       "map": {
-        "x": 0.708,
-        "y": 0.615
+        "x": 0.45,
+        "y": 0.54
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -831,8 +831,8 @@
         }
       ],
       "map": {
-        "x": 0.713,
-        "y": 0.623
+        "x": 0.46,
+        "y": 0.55
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -883,8 +883,8 @@
         }
       ],
       "map": {
-        "x": 0.79,
-        "y": 0.585
+        "x": 0.51,
+        "y": 0.49
       },
       "unlockChapter": "v3c3",
       "interactives": [
@@ -938,8 +938,8 @@
         }
       ],
       "map": {
-        "x": 0.67,
-        "y": 0.53
+        "x": 0.42,
+        "y": 0.44
       },
       "unlockChapter": "v4c1",
       "interactives": [
@@ -994,8 +994,8 @@
         }
       ],
       "map": {
-        "x": 0.78,
-        "y": 0.555
+        "x": 0.5,
+        "y": 0.46
       },
       "unlockChapter": "v4c1",
       "interactives": [
@@ -1047,8 +1047,8 @@
         }
       ],
       "map": {
-        "x": 0.595,
-        "y": 0.245
+        "x": 0.4,
+        "y": 0.22
       },
       "unlockChapter": "v4c1",
       "interactives": [
@@ -1118,8 +1118,8 @@
         }
       ],
       "map": {
-        "x": 0.755,
-        "y": 0.84
+        "x": 0.48,
+        "y": 0.82
       },
       "unlockChapter": "v4c2",
       "interactives": [
@@ -1196,8 +1196,8 @@
         }
       ],
       "map": {
-        "x": 0.58,
-        "y": 0.965
+        "x": 0.32,
+        "y": 0.96
       },
       "unlockChapter": "v4c3",
       "interactives": [
@@ -1253,8 +1253,8 @@
         }
       ],
       "map": {
-        "x": 0.782,
-        "y": 0.57
+        "x": 0.5,
+        "y": 0.51
       },
       "unlockChapter": "v4c4",
       "interactives": [
@@ -1308,8 +1308,8 @@
         }
       ],
       "map": {
-        "x": 0.795,
-        "y": 0.595
+        "x": 0.52,
+        "y": 0.52
       },
       "unlockChapter": "v4c4",
       "interactives": [

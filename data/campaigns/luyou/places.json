@@ -1,0 +1,102 @@
+{
+  "places": [
+    {
+      "id": "shanyin",
+      "hist": "山阴（越州）",
+      "short": "山阴",
+      "modern": "今浙江绍兴",
+      "lu": "两浙东路",
+      "luName": "两浙东路",
+      "admin": "两浙东路 · 越州会稽郡",
+      "map": {
+        "x": 0.55,
+        "y": 0.52
+      },
+      "region": "liangzhe-dong"
+    },
+    {
+      "id": "kuaiji",
+      "hist": "会稽",
+      "short": "会稽",
+      "modern": "今浙江绍兴东南",
+      "lu": "两浙东路",
+      "luName": "两浙东路",
+      "admin": "两浙东路 · 越州会稽郡",
+      "map": {
+        "x": 0.56,
+        "y": 0.54
+      },
+      "region": "liangzhe-dong"
+    },
+    {
+      "id": "linan",
+      "hist": "临安（行在）",
+      "short": "临安",
+      "modern": "今浙江杭州",
+      "lu": "两浙西路",
+      "luName": "两浙西路",
+      "admin": "两浙西路 · 临安府",
+      "map": {
+        "x": 0.52,
+        "y": 0.48
+      },
+      "region": "liangzhe-xi"
+    },
+    {
+      "id": "nancheng",
+      "hist": "南郑（兴元府）",
+      "short": "南郑",
+      "modern": "今陕西汉中",
+      "lu": "利州路",
+      "luName": "利州路",
+      "admin": "利州路 · 兴元府",
+      "map": {
+        "x": 0.28,
+        "y": 0.35
+      },
+      "region": "lizhou"
+    },
+    {
+      "id": "chengdu",
+      "hist": "成都府",
+      "short": "成都",
+      "modern": "今四川成都",
+      "lu": "成都府路",
+      "luName": "成都府路",
+      "admin": "成都府路 · 成都府",
+      "map": {
+        "x": 0.18,
+        "y": 0.48
+      },
+      "region": "chengdufu-lu"
+    },
+    {
+      "id": "emei",
+      "hist": "峨眉",
+      "short": "峨眉",
+      "modern": "今四川峨眉",
+      "lu": "成都府路",
+      "luName": "成都府路",
+      "admin": "成都府路 · 嘉定府",
+      "map": {
+        "x": 0.17,
+        "y": 0.55
+      },
+      "region": "chengdufu-lu"
+    },
+    {
+      "id": "jiankang",
+      "hist": "建康府",
+      "short": "建康",
+      "modern": "今江苏南京",
+      "lu": "江南东路",
+      "luName": "江南东路",
+      "admin": "江南东路 · 建康府",
+      "map": {
+        "x": 0.48,
+        "y": 0.42
+      },
+      "region": "jiangnan-dong"
+    }
+  ]
+}
